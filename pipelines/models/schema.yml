@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: bus_power
+    description: "Derived channel PWR_BUS_P (W)."
+    columns:
+      - name: scet
+        data_tests: [unique, not_null]
+      - name: eu
+        data_tests: [not_null]
+  - name: alarms
+    description: "Alarm state transitions for every alarmable channel."
+  - name: det_threshold
+    columns: [{name: t_start, data_tests: [unique, not_null]}]
+  - name: det_outlier
+    columns: [{name: minute, data_tests: [unique, not_null]}]
+  - name: pass_summary
+    columns: [{name: pass_id, data_tests: [unique, not_null]}]

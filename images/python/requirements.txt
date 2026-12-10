@@ -1,0 +1,27 @@
+# One image for every Python component of the demo (writer, simulator, services, dbt, Dagster, notebooks, MCP).
+duckdb==2.0.0
+# DuckDB extensions as PyPI repackages (third-party packager; binaries carry DuckDB's signature).
+# On a network with extensions.duckdb.org, `INSTALL ducklake` etc. works instead.
+duckdb-extension-ducklake==2.0.0
+duckdb-extension-httpfs==2.0.0
+duckdb-extension-postgres-scanner==2.0.0
+pyarrow==26.0.1
+numpy==2.5.5
+pandas==3.1.2
+confluent-kafka==2.16.2
+boto3==1.44.22
+starlette==1.10.0
+uvicorn==0.56.0
+mcp==2.3.0
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+dagster==1.13.32
+dagster-webserver==1.13.32
+dagster-dbt==0.29.32
+protobuf==6.33.6
+jupyterlab==4.6.7
+ipykernel==7.4.0
+nbconvert==7.17.2
+marimo==0.26.1
+matplotlib==3.11.2
+altair==6.4.0

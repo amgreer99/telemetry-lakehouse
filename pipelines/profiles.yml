@@ -1,0 +1,24 @@
+# ops: the deploy job's target. Read-write on the shared lake (PostgreSQL catalog role lake_writer).
+lake:
+  target: ops
+  outputs:
+    ops:
+      type: duckdb
+      path: ':memory:'
+      extensions: [httpfs, ducklake, postgres_scanner]
+      settings: {TimeZone: UTC}
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('S3_KEY', 'rootkey') }}"
+          secret: "{{ env_var('S3_SECRET', 'rootsecret123') }}"
+          endpoint: "{{ env_var('S3_ENDPOINT', '127.0.0.1:7070') }}"
+          url_style: path
+          use_ssl: false
+          region: us-east-1
+      attach:
+        - path: "ducklake:postgres:dbname=lake host={{ env_var('PG_HOST', '127.0.0.1') }} port={{ env_var('PG_PORT', '5433') }} user=lake_writer password=writer-demo"
+          alias: lake
+          options: {data_path: "s3://lake/flight/", data_inlining_row_limit: 0}
+      database: lake
+      schema: main
+      threads: 1

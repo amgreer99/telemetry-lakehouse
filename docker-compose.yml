@@ -1,0 +1,148 @@
+# Example telemetry lakehouse: every component of the design, on one machine, with synthetic data.
+# Start with ./lake.sh up  (see README.md). All passwords here are throwaway demo values.
+name: telemetry-lakehouse
+
+x-lake: &lake
+  image: telemetry-lakehouse/lake:dev
+  build: {context: images/python}
+  environment: &lake-env
+    PG_HOST: postgres
+    PG_PORT: "5432"
+    S3_ENDPOINT: versity:7070          # writers go straight to the store
+    S3_READ_ENDPOINT: apache:8080      # readers go through the Apache front door, as in the design
+    S3_KEY: rootkey
+    S3_SECRET: rootsecret123
+    KAFKA: kafka:9092
+    HISTORY_DAYS: ${HISTORY_DAYS:-7}
+    TZ: UTC
+  volumes:
+    - ./lake:/opt/lake/lake:ro
+    - ./pipelines:/opt/lake/pipelines
+    - ./notebooks:/opt/lake/notebooks
+  networks: [lab]
+  restart: unless-stopped
+
+networks:
+  lab: {}
+
+volumes:
+  pgdata: {}
+  s3data: {}
+  kafkadata: {}
+  dagster: {}
+
+services:
+  postgres:            # DuckLake catalog (shared lake + personal lakes)
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: pg-admin-demo
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 40}
+    networks: [lab]
+    restart: unless-stopped
+
+  versity:             # S3-compatible object store, POSIX backend (D16, open)
+    image: versity/versitygw:v1.12.0
+    command: ["--port", ":7070", "--access", "rootkey", "--secret", "rootsecret123", "posix", "/data"]
+    volumes: ["s3data:/data"]
+    ports: ["127.0.0.1:7070:7070"]
+    networks: [lab]
+    restart: unless-stopped
+
+  kafka:               # stand-in for the existing Kafka VM: tlm.rt + compacted tlm.dict
+    image: apache/kafka:4.1.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,HOST://:29092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes: ["kafkadata:/var/lib/kafka/data"]
+    ports: ["127.0.0.1:29092:29092"]
+    networks: [lab]
+    restart: unless-stopped
+
+  apache:              # the single front door: Open MCT, tiles (with cache), live edge (SSE), S3 proxy at /lake
+    build: {context: images/apache}
+    image: telemetry-lakehouse/apache:dev
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [lab]
+    depends_on: [versity]
+    restart: unless-stopped
+
+  init:                # one-shot: bucket, topics, catalog, dictionary, contact plan, history as closed days, first dbt build
+    <<: *lake
+    command: ["sh", "-c", "python -m lakectl init && cd /opt/lake/pipelines && dbt build --profiles-dir . --quiet && echo 'init: dbt build done'"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      versity: {condition: service_started}
+      kafka: {condition: service_started}
+    restart: "no"
+
+  c2-sim:              # the C2 unpacker + producer: typed frames to tlm.rt, layouts to tlm.dict
+    <<: *lake
+    command: ["python", "-m", "c2sim"]
+    depends_on: {init: {condition: service_completed_successfully}}
+
+  lakectl:             # the lake writer: minute batches from Kafka into live/, offsets in the same catalog commit
+    <<: *lake
+    command: ["python", "-m", "lakectl", "ingest"]
+    depends_on: {init: {condition: service_completed_successfully}}
+
+  live-edge:           # last 2 h per channel in RAM, pushed to displays over SSE
+    <<: *lake
+    command: ["uvicorn", "live_edge.app:app", "--host", "0.0.0.0", "--port", "8082", "--log-level", "warning"]
+    depends_on: {init: {condition: service_completed_successfully}}
+
+  tile-service:        # Arrow M4 tiles from static keys and rollups, no catalog
+    <<: *lake
+    command: ["uvicorn", "tile_service.app:app", "--host", "0.0.0.0", "--port", "8081", "--log-level", "warning"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+      apache: {condition: service_started}
+
+  dagster:             # dbt assets + schedules (dbt every 10 min, close past days hourly)
+    <<: *lake
+    working_dir: /opt/lake/pipelines
+    environment:
+      <<: *lake-env
+      DAGSTER_HOME: /dagster
+    command: ["sh", "-c", "cp orchestration/dagster.yaml /dagster/ && dbt parse --profiles-dir . --quiet && exec dagster dev -h 0.0.0.0 -p 3000 -f orchestration/defs.py"]
+    volumes:
+      - ./lake:/opt/lake/lake:ro
+      - ./pipelines:/opt/lake/pipelines
+      - dagster:/dagster
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: {init: {condition: service_completed_successfully}}
+
+  jupyter:             # JupyterLab with lakekit (no token: bound to localhost only)
+    <<: *lake
+    working_dir: /opt/lake/notebooks
+    command: ["jupyter", "lab", "--ip", "0.0.0.0", "--port", "8888", "--no-browser", "--allow-root",
+              "--IdentityProvider.token=", "--ServerApp.password=", "--ServerApp.root_dir=/opt/lake/notebooks"]
+    ports: ["127.0.0.1:8888:8888"]
+    depends_on: {init: {condition: service_completed_successfully}, apache: {condition: service_started}}
+
+  marimo:              # marimo notebooks
+    <<: *lake
+    working_dir: /opt/lake/notebooks/marimo
+    command: ["marimo", "edit", "--host", "0.0.0.0", "--port", "2718", "--headless", "--no-token", "--skip-update-check", "/opt/lake/notebooks/marimo"]
+    ports: ["127.0.0.1:2718:2718"]
+    depends_on: {init: {condition: service_completed_successfully}, apache: {condition: service_started}}
+
+  lake-mcp:            # read-only MCP server over lakekit, streamable HTTP at http://localhost:8000/mcp
+    <<: *lake
+    command: ["python", "-m", "lake_mcp.server", "--http", "8000"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {init: {condition: service_completed_successfully}, apache: {condition: service_started}}

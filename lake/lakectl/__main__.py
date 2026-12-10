@@ -1,0 +1,378 @@
+"""lakectl: the one writer of telemetry (D5, D7).
+
+  python -m lakectl init        create bucket, topics, catalog, dictionary, passes, runs; load history as closed days
+  python -m lakectl ingest      consume tlm.rt, commit minute batches to live/ with the Kafka offsets in the same commit
+  python -m lakectl close-due   close every past day that is still live ("replay arrived": replay beats realtime)
+  python -m lakectl close-day D close one day (add --force to reprocess a day that is already closed: same keys)
+  python -m lakectl status      day states and table sizes
+
+The replay that closes a day is produced by the deterministic simulator (lakecore.sim) instead of real replay
+files; everything after that (dedup, day x packet files, rollups, one commit, live cleanup) is the designed path.
+"""
+import datetime as dt
+import os
+import sys
+import time
+
+import boto3
+from botocore.config import Config
+
+from lakecore import catalog, config, duck, keys, sim
+
+AUTHOR = "lakectl"
+PARQUET = "FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 122880, PARQUET_VERSION v2"
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def s3():
+    return boto3.client("s3", endpoint_url=f"http://{config.S3_ENDPOINT}", aws_access_key_id=config.S3_KEY,
+                        aws_secret_access_key=config.S3_SECRET, region_name="us-east-1",
+                        config=Config(signature_version="s3v4", s3={"addressing_style": "path"}))
+
+
+def wait_for_services():
+    import socket
+    for host, port in [(config.PG_HOST, int(config.PG_PORT)), tuple(config.S3_ENDPOINT.split(":")),
+                       config.KAFKA.split(",")[0].split(":")]:
+        for _ in range(120):
+            try:
+                socket.create_connection((host, int(port)), timeout=2).close()
+                break
+            except OSError:
+                time.sleep(1)
+        else:
+            sys.exit(f"{host}:{port} not reachable")
+
+
+def writer():
+    c = duck.connect()
+    duck.attach_writer(c)
+    sim.install(c)
+    return c
+
+
+def today():
+    return dt.datetime.now(dt.timezone.utc).date()
+
+
+def day_ms(day):
+    return int(dt.datetime(day.year, day.month, day.day, tzinfo=dt.timezone.utc).timestamp() * 1000)
+
+
+def load_dict_from_lake(c):
+    c.execute("CREATE OR REPLACE TEMP TABLE sim_dict AS SELECT * FROM lake.ref.channels WHERE dict_version = 1")
+
+
+def write_rollups(c, src_table, day):
+    """60 s and 1 h M4 rollups (first/min/max/last with their times) for one closed day."""
+    k60, k1h = keys.rollup_key("60s", day), keys.rollup_key("1h", day)
+    c.execute(f"""CREATE OR REPLACE TEMP TABLE r60 AS
+      SELECT channel_id, time_bucket(INTERVAL 60 SECOND, scet) AS bucket, count(*)::INTEGER AS n,
+             min(scet) AS t_first, arg_min(v, scet) AS eu_first, arg_min(scet, v) AS t_min, min(v) AS eu_min,
+             arg_max(scet, v) AS t_max, max(v) AS eu_max, max(scet) AS t_last, arg_max(v, scet) AS eu_last,
+             avg(v) AS eu_avg, max(alarm) AS alarm_max, now()::TIMESTAMP AS loaded_at
+      FROM (SELECT channel_id, scet, coalesce(eu, dn::DOUBLE) AS v, alarm FROM {src_table}) GROUP BY ALL""")
+    c.execute(f"COPY (SELECT * FROM r60 ORDER BY channel_id, bucket) TO '{k60}' ({PARQUET})")
+    c.execute(f"""COPY (SELECT channel_id, time_bucket(INTERVAL 1 HOUR, bucket) AS bucket, sum(n)::INTEGER AS n,
+             min(t_first) AS t_first, arg_min(eu_first, t_first) AS eu_first, arg_min(t_min, eu_min) AS t_min, min(eu_min) AS eu_min,
+             arg_max(t_max, eu_max) AS t_max, max(eu_max) AS eu_max, max(t_last) AS t_last, arg_max(eu_last, t_last) AS eu_last,
+             sum(eu_avg * n) / sum(n) AS eu_avg, max(alarm_max) AS alarm_max, now()::TIMESTAMP AS loaded_at
+      FROM r60 GROUP BY ALL ORDER BY channel_id, bucket) TO '{k1h}' ({PARQUET})""")
+    return k60, k1h
+
+
+def set_day_state(c, day, state, files, rows):
+    c.execute("DELETE FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, day])
+    c.execute("INSERT INTO lake.ops.day_state VALUES (?, ?, ?, ?, ?, now())", [config.DATASET, day, state, files, rows])
+
+
+def close_day(c, day, force=False):
+    """Replay closes the day (D7)."""
+    st = c.execute("SELECT state FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, day]).fetchall()
+    if st and st[0][0] in ("promoted", "verified") and not force:
+        log(f"{day} already {st[0][0]}; skip (use --force to reprocess in place)")
+        return
+    t = time.time()
+    t0 = day_ms(day)
+    load_dict_from_lake(c)
+    # replay (src 2) plus whatever realtime/C2-file rows are in live/ for the day; replay beats C2 file beats Kafka
+    c.execute(f"CREATE OR REPLACE TEMP TABLE rp AS {sim.rows_sql(t0, t0 + 86_400_000, src=2)}")
+    c.execute(f"""CREATE OR REPLACE TEMP TABLE day_rows AS
+      SELECT u.*, d.packet FROM (
+        SELECT * EXCLUDE (packet) FROM rp
+        UNION ALL BY NAME
+        SELECT * FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY AND src < 2) u
+      JOIN sim_dict d USING (channel_id)
+      QUALIFY row_number() OVER (PARTITION BY channel_id, scet ORDER BY src DESC, loaded_at DESC) = 1""", [day, day])
+    n = c.execute("SELECT count(*) FROM day_rows").fetchall()[0][0]
+    packets = [r[0] for r in c.execute("SELECT DISTINCT packet FROM day_rows ORDER BY 1").fetchall()]
+    live_files = [r[0] for r in c.execute(f"""SELECT path FROM __ducklake_metadata_lake.ducklake_data_file
+                   WHERE end_snapshot IS NULL AND path LIKE '%/live/{config.DATASET}/day={day}/%'""").fetchall()]
+    c.execute("BEGIN")
+    catalog.commit_message(c, AUTHOR, f"close day {day}: {len(packets)} day x packet files, {n} rows" + (" (reprocess)" if force else ""))
+    # End the day's current files first (DuckLake ends whole files; no delete files). This must run before the
+    # files below are written: on a reprocess they overwrite the same keys, and the catalog still holds the old sizes.
+    c.execute("DELETE FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY", [day, day])
+    for tbl in ("rollup_60s", "rollup_1h"):
+        c.execute(f"DELETE FROM lake.tlm.{tbl} WHERE bucket >= ?::TIMESTAMP AND bucket < ?::TIMESTAMP + INTERVAL 1 DAY", [day, day])
+    paths = []
+    for p in packets:
+        k = keys.day_key(day, p)
+        c.execute(f"""COPY (SELECT * EXCLUDE (packet) FROM day_rows WHERE packet = {p} ORDER BY channel_id, scet)
+                      TO '{k}' ({PARQUET})""")
+        paths.append(k)
+    k60, k1h = write_rollups(c, "day_rows", day)
+    for k in paths:
+        catalog.register(c, k)
+    catalog.register(c, k60, "rollup_60s")
+    catalog.register(c, k1h, "rollup_1h")
+    set_day_state(c, day, "promoted", len(paths), n)
+    c.execute("COMMIT")
+    # only after the commit: remove the live batches from the store (never catalog cleanup on telemetry)
+    if live_files:
+        cl = s3()
+        for f in live_files:
+            cl.delete_object(Bucket=config.BUCKET, Key=f.split(f"s3://{config.BUCKET}/", 1)[1])
+    verify_day(c, day, n)
+    log(f"closed {day}: {n:,} rows in {len(paths)} files, live batches removed: {len(live_files)}, {time.time() - t:.1f}s")
+
+
+def verify_day(c, day, expect):
+    """lakectl verify: the static keys alone (no catalog) must return the same row count as the commit."""
+    pk = [r[0] for r in c.execute("SELECT DISTINCT packet FROM sim_dict ORDER BY 1").fetchall()]
+    files = [keys.day_key(day, p) for p in pk]
+    got = c.execute(f"SELECT count(*) FROM read_parquet({files!r})").fetchall()[0][0]
+    if got != expect:
+        raise SystemExit(f"verify {day}: static keys hold {got} rows, expected {expect}")
+    c.execute("UPDATE lake.ops.day_state SET state = 'verified', updated_at = now() WHERE dataset = ? AND day = ?",
+              [config.DATASET, day])
+
+
+def close_due(c):
+    t = today()
+    due = c.execute("SELECT day FROM lake.ops.day_state WHERE dataset = ? AND state = 'live' AND day < ? ORDER BY day",
+                    [config.DATASET, t]).fetchall()
+    for (d,) in due:
+        close_day(c, d)
+    if not due:
+        log("no live day before", t)
+
+
+# ------------------------------------------------------------------------------------------------ init
+def init():
+    wait_for_services()
+    cl = s3()
+    for _ in range(60):
+        try:
+            if config.BUCKET not in [b["Name"] for b in cl.list_buckets().get("Buckets", [])]:
+                cl.create_bucket(Bucket=config.BUCKET)
+            break
+        except Exception as e:      # store still starting
+            log("waiting for S3:", e)
+            time.sleep(2)
+    create_topics()
+    c = writer()
+    catalog.create(c)
+    # index the catalog's per-file stats from day one (D4)
+    c.execute(f"ATTACH IF NOT EXISTS '{config.WRITER_DSN}' AS pgcat (TYPE postgres)")
+    c.execute("CALL postgres_execute('pgcat', 'CREATE INDEX IF NOT EXISTS ducklake_file_column_stats_tc ON ducklake_file_column_stats (table_id, column_id)')").fetchall()
+    c.execute("DETACH pgcat")
+    if c.execute("SELECT count(*) FROM lake.ref.channels").fetchall()[0][0] == 0:
+        sim.load_dictionary(c, "d0")
+        c.execute("BEGIN")
+        catalog.commit_message(c, AUTHOR, f"dictionary v{sim.DICT_VERSION}: {len(sim.CHANNELS)} channels")
+        c.execute("INSERT INTO lake.ref.channels SELECT * FROM d0")
+        c.execute("COMMIT")
+        c.execute(f"COPY (SELECT * FROM d0 ORDER BY channel_id) TO '{keys.DICT_KEY}' ({PARQUET})")
+        log(f"dictionary: {len(sim.CHANNELS)} channels in {len(sim.PACKETS)} packets -> ref.channels and {keys.DICT_KEY}")
+    t = today()
+    first = t - dt.timedelta(days=config.HISTORY_DAYS)
+    # contact plan for the history, today and the next three days (rewritten; it is a plan, not telemetry)
+    c.execute("BEGIN")
+    catalog.commit_message(c, AUTHOR, "contact plan")
+    c.execute("DELETE FROM lake.ref.passes")
+    c.execute(f"INSERT INTO lake.ref.passes {sim.passes_sql(first, config.HISTORY_DAYS + 4)}")
+    c.execute("COMMIT")
+    seed_runs_and_annotations(c, first, t)
+    # history: every missing past day becomes a closed day, as if its replay had arrived
+    have = {r[0] for r in c.execute("SELECT day FROM lake.ops.day_state WHERE dataset = ?", [config.DATASET]).fetchall()}
+    for i in range(config.HISTORY_DAYS):
+        d = first + dt.timedelta(days=i)
+        if d not in have:
+            close_day(c, d)
+    close_due(c)
+    log("init done:", c.execute("SELECT count(*), min(day), max(day) FROM lake.ops.day_state").fetchall())
+
+
+def seed_runs_and_annotations(c, first, t):
+    if c.execute("SELECT count(*) FROM lake.ref.runs").fetchall()[0][0]:
+        return
+    c.execute("BEGIN")
+    catalog.commit_message(c, AUTHOR, "seed runs and annotations (demo)")
+    c.execute(f"""INSERT INTO lake.ref.runs VALUES
+      ('RUN-001', 'Instrument calibration campaign', 'campaign', TIMESTAMP '{first}' + INTERVAL 2 HOUR, TIMESTAMP '{first + dt.timedelta(days=2)}' + INTERVAL 4 HOUR, 'analyst1', 'Detector HV and count-rate stability'),
+      ('RUN-002', 'Battery thermal characterisation', 'test', TIMESTAMP '{first + dt.timedelta(days=3)}', TIMESTAMP '{first + dt.timedelta(days=4)}', 'baseline', 'Watch BATT_TEMP warming episodes'),
+      ('RUN-003', 'Nominal operations', 'ops', TIMESTAMP '{first + dt.timedelta(days=4)}', NULL, 'ops', 'Open-ended')""")
+    c.execute(f"""INSERT INTO lake.ref.annotations
+      SELECT 'ANN-' || lpad((row_number() OVER ())::VARCHAR, 3, '0'), 'PWR_BUS_V', aos, los, 'ops',
+             'Over-voltage seen during ' || pass_id || ' (demo annotation)', ['power', 'review'], now()
+      FROM lake.ref.passes WHERE aos < TIMESTAMP '{t}' ORDER BY aos LIMIT 3""")
+    c.execute("COMMIT")
+
+
+def create_topics():
+    from confluent_kafka.admin import AdminClient, NewTopic
+    a = AdminClient({"bootstrap.servers": config.KAFKA})
+    want = [NewTopic(config.TOPIC_RT, 1, 1, config={"retention.ms": str(3 * 86400 * 1000)}),   # >= 2 h for the live edge refill
+            NewTopic(config.TOPIC_DICT, 1, 1, config={"cleanup.policy": "compact"})]
+    for _ in range(60):
+        try:
+            have = a.list_topics(timeout=5).topics
+            break
+        except Exception as e:
+            log("waiting for Kafka:", e)
+            time.sleep(2)
+    new = [t for t in want if t.topic not in have]
+    if new:
+        for t, f in a.create_topics(new).items():
+            f.result()
+            log("created topic", t)
+
+
+# ------------------------------------------------------------------------------------------------ ingest
+def ingest():
+    """Consume tlm.rt with assign() and offsets from the lake; one commit per batch holds the files and the offsets."""
+    import numpy as np
+    import pyarrow as pa
+    from confluent_kafka import Consumer, TopicPartition
+    from lakecore import frames
+    wait_for_services()
+    c = writer()
+    load_dict_from_lake(c)
+    layouts = load_layouts()
+    r = c.execute("SELECT next_offset FROM lake.ops.kafka_offsets WHERE topic = ? AND part = 0", [config.TOPIC_RT]).fetchall()
+    start = r[0][0] if r else 0
+    cons = Consumer({"bootstrap.servers": config.KAFKA, "group.id": "lakectl", "enable.auto.commit": False})
+    cons.assign([TopicPartition(config.TOPIC_RT, 0, start)])
+    log(f"ingest from offset {start}")
+    buf, first_off, last_off, t_flush, parked = [], None, None, time.time(), []
+    FLUSH_S, MAX_ROWS = 60, 2_000_000
+    nrows = 0
+    while True:
+        msgs = cons.consume(5000, timeout=1.0)
+        for m in msgs:
+            if m.error():
+                log("kafka error", m.error()); continue
+            d = frames.decode(m.value(), layouts)
+            if d is None:                       # unknown layout: park it and reload the dictionary, never guess
+                parked.append(m); layouts = load_layouts(); continue
+            lay, scet, dn, eu = d
+            ert = m.timestamp()[1]
+            buf.append((lay.cids, scet, ert, dn, eu, lay.dict_version))
+            nrows += len(dn)
+            if first_off is None:
+                first_off = m.offset()
+            last_off = m.offset()
+        if parked:
+            still = []
+            for m in parked:
+                d = frames.decode(m.value(), layouts)
+                if d is None:
+                    still.append(m); continue
+                lay, scet, dn, eu = d
+                buf.append((lay.cids, scet, m.timestamp()[1], dn, eu, lay.dict_version)); nrows += len(dn)
+            parked = still
+        if buf and (time.time() - t_flush >= FLUSH_S or nrows >= MAX_ROWS):
+            n = len(buf)
+            tbl = pa.table({
+                "channel_id": np.concatenate([b[0] for b in buf]),
+                "scet_ms": np.concatenate([np.full(len(b[0]), b[1], dtype=np.int64) for b in buf]),
+                "ert_ms": np.concatenate([np.full(len(b[0]), b[2], dtype=np.int64) for b in buf]),
+                "dn": np.concatenate([b[3] for b in buf]),
+                "eu": pa.array(np.concatenate([b[4] for b in buf]), from_pandas=True),
+                "dict_version": np.concatenate([np.full(len(b[0]), b[5], dtype=np.int16) for b in buf])})
+            write_live_batch(c, tbl, first_off, last_off)
+            buf, first_off, nrows, t_flush = [], None, 0, time.time()
+            log(f"batch: {n} frames, {tbl.num_rows} rows, offsets to {last_off}")
+
+
+def load_layouts():
+    """Read every layout ever published on the compacted tlm.dict topic."""
+    from confluent_kafka import Consumer, TopicPartition
+    from lakecore import frames
+    cons = Consumer({"bootstrap.servers": config.KAFKA, "group.id": f"dict-{os.getpid()}", "enable.auto.commit": False})
+    lo, hi = cons.get_watermark_offsets(TopicPartition(config.TOPIC_DICT, 0), timeout=10)
+    out = {}
+    if hi > lo:
+        cons.assign([TopicPartition(config.TOPIC_DICT, 0, lo)])
+        got = 0
+        while got < hi - lo:
+            for m in cons.consume(1000, timeout=2.0):
+                got += 1
+                if m.error() or m.value() is None or b"manifest" in m.key():
+                    continue
+                lay = frames.Layout.from_json(m.value())
+                out[lay.layout_id] = lay
+    cons.close()
+    return out
+
+
+def write_live_batch(c, tbl, first_off, last_off):
+    c.register("batch_in", tbl)
+    c.execute(f"""CREATE OR REPLACE TEMP TABLE batch AS
+      SELECT b.channel_id::INTEGER AS channel_id, make_timestamp_ms(scet_ms) AS scet, make_timestamp_ms(ert_ms) AS ert,
+             b.dn, CASE WHEN d.type = 'FLOAT' THEN round(b.eu, 6) WHEN d.type = 'STATUS' THEN NULL ELSE b.dn::DOUBLE END AS eu,
+             0::UTINYINT AS status,
+             {sim.alarm_case('b.dn', "CASE WHEN d.type = 'FLOAT' THEN b.eu ELSE b.dn::DOUBLE END")} AS alarm,
+             0::UTINYINT AS src, b.dict_version::SMALLINT AS dict_version, now()::TIMESTAMP AS loaded_at
+      FROM batch_in b JOIN sim_dict d ON d.channel_id = b.channel_id""")
+    c.unregister("batch_in")
+    days = [r[0] for r in c.execute("SELECT DISTINCT scet::DATE FROM batch ORDER BY 1").fetchall()]
+    paths = []
+    for d in days:
+        k = keys.live_key(d, f"{first_off:012d}-{last_off:012d}")
+        c.execute(f"""COPY (SELECT * FROM batch WHERE scet >= '{d}'::TIMESTAMP AND scet < '{d}'::TIMESTAMP + INTERVAL 1 DAY
+                      ORDER BY channel_id, scet) TO '{k}' ({PARQUET})""")
+        paths.append((d, k))
+    c.execute("BEGIN")
+    catalog.commit_message(c, AUTHOR, f"live batch {config.TOPIC_RT} offsets {first_off}-{last_off}")
+    for d, k in paths:
+        catalog.register(c, k)
+        if not c.execute("SELECT 1 FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, d]).fetchall():
+            set_day_state(c, d, "live", 0, 0)
+    c.execute("DELETE FROM lake.ops.kafka_offsets WHERE topic = ? AND part = 0", [config.TOPIC_RT])
+    c.execute("INSERT INTO lake.ops.kafka_offsets VALUES (?, 0, ?, now())", [config.TOPIC_RT, last_off + 1])
+    c.execute("COMMIT")
+
+
+def status():
+    c = duck.connect()
+    duck.attach_reader(c)
+    print(c.sql("SELECT * FROM lake.ops.day_state ORDER BY day"))
+    print(c.sql("SELECT * FROM lake.ops.kafka_offsets"))
+    print(c.sql("""SELECT count(*) AS files, sum(record_count) AS rows, round(sum(file_size_bytes) / 1e6) AS mb
+                   FROM __ducklake_metadata_lake.ducklake_data_file WHERE end_snapshot IS NULL"""))
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "init":
+        init()
+    elif cmd == "ingest":
+        ingest()
+    elif cmd == "close-due":
+        close_due(writer())
+    elif cmd == "close-day":
+        close_day(writer(), dt.date.fromisoformat(sys.argv[2]), force="--force" in sys.argv)
+    elif cmd == "status":
+        status()
+    else:
+        print(__doc__)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

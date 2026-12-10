@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Example telemetry lakehouse</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; color: #1d2733; }
+  h1 { font-size: 1.6rem; margin-bottom: .2rem; } .sub { color: #5b6773; margin-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: .8rem; margin: 1.2rem 0; }
+  a.card { display: block; border: 1px solid #d5dbe1; border-radius: 8px; padding: .8rem 1rem; text-decoration: none; color: inherit; }
+  a.card:hover { border-color: #2b6cb0; background: #f5f9ff; } a.card b { color: #2b6cb0; }
+  code { background: #f1f3f5; padding: 1px 4px; border-radius: 3px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; } td, th { border-bottom: 1px solid #e5e8eb; padding: 4px 6px; text-align: left; }
+  #status td:last-child { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h1>Example telemetry lakehouse</h1>
+<p class="sub">DuckLake on a PostgreSQL catalog, Parquet at static keys on Versity S3, Kafka ingest, dbt + Dagster, live edge, tiles behind Apache, Open MCT, notebooks and an MCP server. <b>All data is synthetic.</b></p>
+
+<div class="grid">
+  <a class="card" href="/openmct/"><b>Open MCT displays</b><br>Channels by subsystem, prebuilt plots and a status table. Realtime over SSE, history from cached Arrow tiles.</a>
+  <a class="card" data-port="8888" href="#"><b>JupyterLab</b><br>Notebooks: quick start, investigate an over-voltage event, your personal DuckLake.</a>
+  <a class="card" data-port="2718" href="#"><b>marimo</b><br>Interactive telemetry explorer.</a>
+  <a class="card" data-port="3000" href="#"><b>Dagster</b><br>dbt models as assets: derived channel, alarms, detections, pass report. Schedules and run logs.</a>
+  <a class="card" data-port="8000" data-path="/mcp" href="#"><b>MCP server</b><br>Read-only tools for an AI assistant: <code id="mcpurl"></code></a>
+  <a class="card" href="/api/v1/stats"><b>Tile service stats</b><br>Tiles computed, from rollups or base data; closed days.</a>
+</div>
+
+<h2>Right now</h2>
+<table id="status"><tbody><tr><td>loading…</td><td></td></tr></tbody></table>
+
+<h2>Connect from your own Python</h2>
+<p>From the repository root: <code>pip install -r images/python/requirements.txt</code>, then</p>
+<pre><code>PYTHONPATH=lake S3_READ_ENDPOINT=localhost:8080 PG_HOST=localhost PG_PORT=5433 python
+&gt;&gt;&gt; import lakekit; con = lakekit.connect()
+&gt;&gt;&gt; con.sql("FROM chan(['PWR_BUS_V'], now() - INTERVAL 1 HOUR, now())")</code></pre>
+
+<script>
+  for (const a of document.querySelectorAll('a[data-port]')) {
+    a.href = `${location.protocol}//${location.hostname}:${a.dataset.port}${a.dataset.path || '/'}`;
+  }
+  document.getElementById('mcpurl').textContent = `${location.protocol}//${location.hostname}:8000/mcp`;
+  async function refresh() {
+    const rows = [];
+    try {
+      const s = await (await fetch('/live/v1/status')).json();
+      rows.push(['Live edge: channels / points in the 2 h ring', `${s.channels} / ${s.points_in_ring.toLocaleString()}`]);
+      rows.push(['Newest frame from Kafka', s.last_scet_ms ? `${new Date(s.last_scet_ms).toISOString().replace('T', ' ').slice(0, 19)} UTC (lag ${s.lag_s} s)` : '-']);
+      const a = await (await fetch('/live/v1/alerts')).json();
+      rows.push(['Provisional live alerts (PWR_BUS_V > 29.2 V for 30 s)', a.length ? `${a.length}, last at ${new Date(a[a.length - 1].t_start).toISOString().slice(11, 19)} UTC` : 'none yet']);
+    } catch (e) { rows.push(['Live edge', 'not reachable yet']); }
+    try {
+      const t = await (await fetch('/api/v1/stats')).json();
+      rows.push(['Closed days (static keys)', t.closed_days.length ? `${t.closed_days[0]} … ${t.closed_days[t.closed_days.length - 1]} (${t.closed_days.length})` : 'none yet']);
+    } catch (e) { rows.push(['Tile service', 'not reachable yet']); }
+    document.querySelector('#status tbody').innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  }
+  refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

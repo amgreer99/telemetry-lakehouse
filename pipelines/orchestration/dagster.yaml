@@ -1,0 +1,6 @@
+# Dagster instance settings for the demo (copied into DAGSTER_HOME by the container command)
+concurrency:
+  runs:
+    max_concurrent_runs: 1
+telemetry:
+  enabled: false

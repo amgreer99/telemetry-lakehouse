@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Telemetry lakehouse - Open MCT</title>
+  <link rel="icon" type="image/png" href="dist/favicons/favicon-32x32.png" sizes="32x32">
+  <script src="dist/openmct.js"></script>
+  <script src="vendor/Arrow.es2015.min.js"></script>
+  <script src="lake-plugin.js"></script>
+</head>
+<body>
+<script>
+  const THIRTY_MIN = 30 * 60 * 1000;
+  openmct.setAssetPath('dist');
+  openmct.install(openmct.plugins.LocalStorage());     // your own layouts and folders stay in this browser
+  openmct.install(openmct.plugins.MyItems());
+  openmct.install(openmct.plugins.UTCTimeSystem());
+  openmct.install(openmct.plugins.Espresso());
+  openmct.install(openmct.plugins.SummaryWidget());
+  openmct.install(openmct.plugins.LADTable());
+  openmct.install(openmct.plugins.Conductor({
+    menuOptions: [
+      { name: 'Realtime', timeSystem: 'utc', clock: 'local', clockOffsets: { start: -THIRTY_MIN, end: 15000 } },
+      { name: 'Fixed', timeSystem: 'utc', bounds: { start: Date.now() - 24 * 3600 * 1000, end: Date.now() } }
+    ]
+  }));
+  openmct.install(LakePlugin({ api: '/api/v1', live: '/live/v1' }));
+  openmct.start();
+</script>
+</body>
+</html>

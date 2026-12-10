@@ -1,0 +1,15 @@
+# Plain dbt-core + dbt-duckdb over the shared DuckLake.
+name: lake_pipelines
+version: '1.0'
+profile: lake
+model-paths: ["models"]
+macro-paths: ["macros"]
+flags:
+  send_anonymous_usage_stats: false
+models:
+  lake_pipelines:
+    derived: {+schema: derived}
+    detect:  {+schema: detect}
+    reports: {+schema: reports}
+on-run-end:
+  - "{{ register_derived_channels() }}"

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+pipelines/target/
+pipelines/logs/
+pipelines/dbt_packages/
+notebooks/**/__marimo__/

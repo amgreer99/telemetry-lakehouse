@@ -1,0 +1,13 @@
+version: 2
+sources:
+  - name: tlm
+    database: lake
+    schema: tlm
+    tables:
+      - name: telemetry
+        description: "Narrow typed telemetry. Closed days are day x packet files at static keys; the open day is live batches."
+        loaded_at_field: loaded_at
+  - name: ref
+    database: lake
+    schema: ref
+    tables: [{name: channels}, {name: passes}, {name: runs}, {name: annotations}]
