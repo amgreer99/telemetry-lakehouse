@@ -9,6 +9,8 @@ S3_KEY = os.environ.get("S3_KEY", "rootkey")
 S3_SECRET = os.environ.get("S3_SECRET", "rootsecret123")
 KAFKA = os.environ.get("KAFKA", "127.0.0.1:29092")
 HISTORY_DAYS = int(os.environ.get("HISTORY_DAYS", "7"))
+MEMORY_LIMIT = os.environ.get("LAKE_MEMORY_LIMIT", "2GB")    # per lakekit connection; beyond it DuckDB spills to TEMP_DIR
+TEMP_DIR = os.environ.get("LAKE_TEMP_DIR", "/tmp/lakekit_spill")
 
 BUCKET = "lake"
 SCOPE = "flight"                     # <scope> comes first in every key: permissions are granted by prefix
@@ -20,6 +22,8 @@ TOPIC_DICT = "tlm.dict"
 
 WRITER_DSN = f"dbname=lake host={PG_HOST} port={PG_PORT} user=lake_writer password=writer-demo"
 READER_DSN = f"dbname=lake host={PG_HOST} port={PG_PORT} user=lake_reader password=reader-demo"
+# Other mission databases analysts may join with telemetry, attached read-only by lakekit.attach(con, name).
+MISSION_DBS = {"ops": f"dbname=mission_ops host={PG_HOST} port={PG_PORT} user=ops_reader password=ops-demo"}
 
 
 def personal_dsn(user):

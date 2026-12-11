@@ -25,3 +25,9 @@ nbconvert==7.17.2
 marimo==0.26.1
 matplotlib==3.11.2
 altair==6.4.0
+# Python layer for non-SQL users and derived channels (lakekit.derive): Polars syntax, DuckDB executes.
+narwhals==2.31.0
+polars==2.2.0
+pytest==9.2.0
+# marimo's AI panel talks to any OpenAI-compatible endpoint through pydantic-ai (no model or key is bundled).
+pydantic-ai-slim[openai]==2.80.0

@@ -8,6 +8,20 @@
 | `refresh(con)` | Re-lists closed and live days |
 | `search(con, text)` | Channels matching a name, subsystem or description |
 | `channel(con, name)` | One dictionary row |
+| `frame(con, names, t0, t1)` | `chan()` as a lazy Narwhals frame |
+| `wide(con, names, t0, t1, every='1m')` | Resampled means, one column per channel, plus `t` |
+| `table(con, name)` | A catalog or attached table as a lazy Narwhals frame |
+| `attach(con, name)` | A mission database from `config.MISSION_DBS`, read-only (`ops`: the command log) |
+
+`connect()` sets `memory_limit` (`LAKE_MEMORY_LIMIT`, default 2GB) and spills beyond it.
+
+| `lakekit.derive` | Does |
+|---|---|
+| `@channel(name, units, inputs, lookback=, tolerance_s=2)` | Registers a channel function: frame `t` + one column per input → `value` |
+| `run_local(ch, **cols)` | Runs it on a small Polars frame |
+| `inputs(con, ch, t0, t1)`, `preview(...)`, `sql_of(...)` | The aligned input frame; the result as Polars; the SQL DuckDB runs |
+| `promote(ch, tests=[...])` | Writes `channels/<fn>.py`, `channels/tests/test_<fn>.py`, `pipelines/models/derived/<fn>.py` |
+| `test(ch)`, `build_dev(ch)`, `compare(con, ch, t0, t1)` | pytest; dbt into `me` (target `dev`); build against preview |
 
 | SQL macro | Returns |
 |---|---|
@@ -27,12 +41,14 @@
 | `ref.annotations` | `annotation_id, channel, t_start, t_end, author, text, tags, created_at` |
 | `ref.derived_channels` | Registry of models tagged `derived_channel` |
 | `derived.bus_power` | `PWR_BUS_P` = V × I |
+| `derived.batt_temp_rate`, `derived.batt_warming` | `BATT_TEMP_RATE` (°C/h over 30 min), `BATT_WARMING` (flag above 1 °C/h), from `channels/` |
 | `derived.alarms` | Alarm transitions |
 | `detect.det_threshold` | Over-voltage windows |
 | `detect.det_outlier` | Residual-sigma outlier minutes |
 | `detect.det_trend_mk` | Mann-Kendall temperature trends |
 | `reports.pass_summary` | Per-pass statistics |
 | `ops.day_state`, `ops.kafka_offsets` | Writer state |
+| `ops.public.commands` (database `mission_ops`) | The synthetic command log: `cmd_id, sent_at, mnemonic, args, operator, result`, one every 47 min |
 
 ## HTTP
 
@@ -57,11 +73,12 @@
 | `list_alarms(start, end, channel)` | Alarm transitions |
 | `list_detections(start, end)` | Detection rows |
 | `list_derived_channels()` | Registry |
+| prompt / resource `lakekit_rules` | [RULES.md](../lake/lakekit/RULES.md) |
 | `query(sql)` | One read-only statement, up to 500 rows |
 
 ## Credentials (demo only)
 
 | Account | Password |
 |---|---|
-| PostgreSQL `lake_writer` / `lake_reader` / `analyst1` | `writer-demo` / `reader-demo` / `analyst1-demo` |
+| PostgreSQL `lake_writer` / `lake_reader` / `analyst1` / `ops_reader` | `writer-demo` / `reader-demo` / `analyst1-demo` / `ops-demo` |
 | S3 | `rootkey` / `rootsecret123` |
