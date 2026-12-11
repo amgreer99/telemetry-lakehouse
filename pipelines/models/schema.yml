@@ -7,6 +7,12 @@ models:
         data_tests: [unique, not_null]
       - name: eu
         data_tests: [not_null]
+  - name: batt_temp_rate
+    description: "Derived channel BATT_TEMP_RATE (degC/h), Python: channels/batt_temp_rate.py."
+    columns: [{name: scet, data_tests: [unique, not_null]}]
+  - name: batt_warming
+    description: "Derived channel BATT_WARMING (flag), Python: channels/batt_warming.py."
+    columns: [{name: scet, data_tests: [unique, not_null]}]
   - name: alarms
     description: "Alarm state transitions for every alarmable channel."
   - name: det_threshold

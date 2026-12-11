@@ -12,7 +12,7 @@
 | `live-edge` | Keeps a 2 h in-memory ring per channel, streams over SSE, evaluates a live rule | `lake/live_edge` |
 | `tile-service` | Serves Arrow M4 tiles for displays | `lake/tile_service` |
 | `apache` | Front door: Open MCT, the tile cache, and proxies for SSE and S3 | `images/apache` |
-| `dagster` | Schedules dbt every 10 min and day close hourly | `pipelines/orchestration` |
+| `dagster` | Schedules dbt every 10 min (SQL models and the Python derived channels in `channels/`) and day close hourly | `pipelines/orchestration`, `channels` |
 | `jupyter`, `marimo` | Notebooks using `lakekit` | `notebooks`, `lake/lakekit` |
 | `lake-mcp` | Read-only tools for AI assistants | `lake/lake_mcp` |
 | `init` | One-shot setup: bucket, topics, catalog, dictionary, history, first dbt build | `lake/lakectl` |

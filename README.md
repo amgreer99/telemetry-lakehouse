@@ -4,7 +4,7 @@ A complete spacecraft-telemetry lakehouse on one machine. One command starts it.
 
 ```bash
 ./lake.sh up      # build, start, load history (3–6 min first time)
-./lake.sh test    # 12 end-to-end checks
+./lake.sh test    # 13 end-to-end checks
 ./lake.sh down    # stop; ./lake.sh reset also deletes data
 ```
 
@@ -14,14 +14,15 @@ Needs Docker Compose v2, 4 GB of RAM for Docker, and 3 GB of disk.
 |---|---|
 | http://localhost:8080/openmct/ | Displays: live and historical plots, limits |
 | http://localhost:8888/ | JupyterLab: start with `01-quickstart.ipynb` |
-| http://localhost:2718/ | marimo explorer |
+| http://localhost:2718/ | marimo: `derive-a-channel.py` (exercises: analysis to a merged derived channel), `battery-warming.py`, `explore.py` |
 | http://localhost:3000/ | Dagster: pipelines, schedules, runs |
-| http://localhost:8000/mcp | MCP server for AI assistants |
+| http://localhost:8000/mcp | MCP server for AI assistants ([connect your own model](docs/howto.md#connect-an-ai-assistant)) |
 
 ```python
 import lakekit
 con = lakekit.connect()
 con.sql("FROM chan(['PWR_BUS_V', 'BATT_SOC'], now() - INTERVAL 2 HOUR, now())")
+lakekit.wide(con, ['PWR_BUS_V', 'BATT_SOC'], '2026-12-08', '2026-12-09', every='1m')   # the same without SQL (Narwhals)
 ```
 
 ```mermaid
@@ -46,7 +47,7 @@ The object store is dashed amber because its location is an open decision ([D16]
 |---|---|
 | [architecture](docs/architecture.md) | Components, data flow, storage layout, day lifecycle |
 | [decisions](docs/decisions.md) | Each choice, its alternatives, and what would change it |
-| [howto](docs/howto.md) | Querying, displays, derived channels, personal tables, MCP |
+| [howto](docs/howto.md) | Querying with or without SQL, displays, derived channels in Python, personal tables, AI assistants |
 | [operations](docs/operations.md) | Commands, rules, reprocessing, troubleshooting |
 | [data](docs/data.md) | The simulated spacecraft and the events to find |
 | [reference](docs/reference.md) | Tables, macros, HTTP endpoints, MCP tools |
@@ -55,8 +56,8 @@ The object store is dashed amber because its location is an open decision ([D16]
 
 | | |
 |---|---|
-| **Real** | Typed Kafka frames, offsets committed with data, static-key reads, the DuckLake catalog, day close and verification, incremental dbt, the tile cache, the live stream, a read-only role, personal lakes, MCP |
-| **Simplified** | The simulator also plays replay. Today's first hours arrive as a burst. Rollups are daily. Dagster uses SQLite storage. There is one dataset and one dictionary version |
+| **Real** | Typed Kafka frames, offsets committed with data, static-key reads, the DuckLake catalog, day close and verification, incremental dbt, Python derived channels, the tile cache, the live stream, a read-only role, personal lakes, a second mission database, MCP |
+| **Simplified** | The command log is a generated view. The simulator also plays replay. Today's first hours arrive as a burst. Rollups are daily. Dagster uses SQLite storage. There is one dataset and one dictionary version |
 | **Absent** | SSO and OAuth: every UI is open and services share the root S3 key. Also observability, high availability, and dictionary-change rollout |
 | **Untested** | macOS. All timings come from one Linux VM |
 
