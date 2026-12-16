@@ -5,3 +5,5 @@ pipelines/target/
 pipelines/logs/
 pipelines/dbt_packages/
 notebooks/**/__marimo__/
+/data
+/results/

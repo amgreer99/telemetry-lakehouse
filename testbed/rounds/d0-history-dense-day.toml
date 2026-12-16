@@ -1,0 +1,32 @@
+# D0 history round, tier dense-day: our stack on both read paths and the testbed's duckdb-parquet reference.
+# Needs an empty lake: ./lake.sh reset && ./lake.sh d0-up, then PYTHONPATH=lake testbed round --config <this file>.
+# Every d0-history-* config writes into the same results/d0 directory, so the report covers all tiers.
+round = "d0"
+out = "results/d0"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "dense-day"
+seed = 0
+dir = "data/dense-day-s0"
+
+[[stacks]]
+name = "duckdb-parquet"
+adapter = "duckdb-parquet"
+
+[[stacks]]
+name = "lakehouse-catalog"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "catalog" }
+
+[[stacks]]
+name = "lakehouse-keys"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "keys" }
+
+[[scenarios]]
+name = "history"
+kind = "history"
+repeats = 4

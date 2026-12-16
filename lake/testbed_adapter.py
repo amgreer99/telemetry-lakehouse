@@ -143,6 +143,17 @@ class TelemetryLakehouse:
         self.load_info = dict(skipped=False, rows=rows, days=len(days), seconds=round(el, 3),
                               reference_seconds=round(t_ref, 3), rows_per_s=round(rows / el), per_day=per_day)
 
+    def setup(self, data_dir, manifest):
+        """Before a stream scenario: the testbed dictionary and contact plan, and an empty telemetry table. Frames then
+        arrive through Kafka -> lakectl ingest (the running container), which reloads the dictionary from the catalog
+        when it meets the feeder's layouts."""
+        c = self._writer()
+        n = c.execute("SELECT count(*) FROM lake.tlm.telemetry").fetchall()[0][0]
+        if n:
+            raise RuntimeError(f"the lake already holds {n:,} telemetry rows; a stream scenario needs an empty lake "
+                               "(./lake.sh reset, then ./lake.sh d0-up)")
+        self._replace_reference(c, data_dir)
+
     def ingest_file(self, path, meta):
         """A batch file (replay) that overwrites [meta t0_ms, t1_ms): closes each day it touches through lakectl's
         close-day path, keeping lake rows outside the interval. Whole-day files are the designed case (D7)."""
