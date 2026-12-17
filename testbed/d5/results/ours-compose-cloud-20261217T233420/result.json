@@ -1,0 +1,213 @@
+{
+  "stack": "ours-compose",
+  "profile": "cloud",
+  "at": "20261217T233420",
+  "name": "Our stack as OCI images in Compose (./lake.sh d0-up)",
+  "kind": "ours",
+  "versions": {
+    "lake": "this repository",
+    "kafka": "4.1.0 -> 4.1.1",
+    "postgres": "18",
+    "versitygw": "v1.12.0",
+    "duckdb": "2.0.0",
+    "docker": "Ubuntu docker.io 29.1 + compose v2.40"
+  },
+  "notes": "The repository's own Compose file and driver, D0 service set: PostgreSQL (catalog), Versity (S3), Kafka (KRaft, one process), Apache front door, lakectl ingest, live-edge, tile-service, JupyterLab, lake-mcp, plus the one-shot init. Images are built on the host (Python image from PyPI, Apache image with Open MCT from npm). 'Get the code' is a tarball of the working tree, standing in for git clone.",
+  "config_lines": 0,
+  "config_files": [],
+  "steps": [
+    {
+      "label": "install Docker and Compose",
+      "seconds": 21.4,
+      "commands": 2,
+      "exit": 0
+    },
+    {
+      "label": "get the code",
+      "seconds": 0.1,
+      "commands": 1,
+      "exit": 0
+    },
+    {
+      "label": "build and start (D0 service set, empty lake)",
+      "seconds": 166.9,
+      "commands": 1,
+      "exit": 0
+    }
+  ],
+  "operator_commands": 4,
+  "deploy_s": 188.4,
+  "ready_wait_s": 0.5,
+  "to_ready_s": 188.9,
+  "check": {
+    "adapter": "testbed_adapter:TelemetryLakehouse",
+    "errors": {},
+    "load_s": 2.33,
+    "query_s": {
+      "Q01": 0.298,
+      "Q02": 0.029,
+      "Q03": 0.022,
+      "Q04": 0.079,
+      "Q05": 0.06,
+      "Q06": 0.024,
+      "Q07": 0.022,
+      "Q08": 0.034,
+      "Q09": 0.078,
+      "Q10": 0.029
+    },
+    "passed": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10"
+    ],
+    "failed": [],
+    "fail_msgs": {},
+    "total_s": 3.09,
+    "wall_s": 3.5
+  },
+  "to_first_check_s": 192.4,
+  "idle": {
+    "processes": 39,
+    "rss_bytes": 1589514240,
+    "host_mem_bytes": 829878272,
+    "top_processes": [
+      {
+        "comm": "java",
+        "rss_mb": 342.1
+      },
+      {
+        "comm": "python",
+        "rss_mb": 189.3
+      },
+      {
+        "comm": "python",
+        "rss_mb": 171.0
+      },
+      {
+        "comm": "uvicorn",
+        "rss_mb": 162.5
+      },
+      {
+        "comm": "dockerd",
+        "rss_mb": 113.1
+      },
+      {
+        "comm": "jupyter-lab",
+        "rss_mb": 89.9
+      },
+      {
+        "comm": "containerd",
+        "rss_mb": 70.5
+      },
+      {
+        "comm": "uvicorn",
+        "rss_mb": 54.6
+      },
+      {
+        "comm": "versitygw",
+        "rss_mb": 40.5
+      },
+      {
+        "comm": "postgres",
+        "rss_mb": 30.1
+      },
+      {
+        "comm": "postgres",
+        "rss_mb": 22.6
+      },
+      {
+        "comm": "postgres",
+        "rss_mb": 21.5
+      }
+    ],
+    "services": [
+      "containerd.service",
+      "docker.service"
+    ],
+    "containers": [
+      "telemetry-lakehouse-apache-1",
+      "telemetry-lakehouse-jupyter-1",
+      "telemetry-lakehouse-kafka-1",
+      "telemetry-lakehouse-lake-mcp-1",
+      "telemetry-lakehouse-lakectl-1",
+      "telemetry-lakehouse-live-edge-1",
+      "telemetry-lakehouse-postgres-1",
+      "telemetry-lakehouse-tile-service-1",
+      "telemetry-lakehouse-versity-1"
+    ],
+    "ports": [
+      "127.0.0.1:29092",
+      "127.0.0.1:38137",
+      "127.0.0.1:5433",
+      "127.0.0.1:7070",
+      "127.0.0.1:8000",
+      "127.0.0.1:8080",
+      "127.0.0.1:8888"
+    ],
+    "downloaded_bytes": 1248862458,
+    "disk_bytes": 7419375616
+  },
+  "upgrade": {
+    "steps": [
+      {
+        "label": "get the new release",
+        "seconds": 0.1,
+        "commands": 1,
+        "exit": 0
+      },
+      {
+        "label": "apply it",
+        "seconds": 27.7,
+        "commands": 1,
+        "exit": 0
+      }
+    ],
+    "upgrade_s": 27.8,
+    "ready_wait_s": 0.1,
+    "downtime_s": 11.5,
+    "operator_commands": 2,
+    "check": {
+      "adapter": "testbed_adapter:TelemetryLakehouse",
+      "errors": {},
+      "load_s": 0.49,
+      "query_s": {
+        "Q01": 0.311,
+        "Q02": 0.033,
+        "Q03": 0.028,
+        "Q04": 0.072,
+        "Q05": 0.06,
+        "Q06": 0.023,
+        "Q07": 0.02,
+        "Q08": 0.023,
+        "Q09": 0.061,
+        "Q10": 0.026
+      },
+      "passed": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q09",
+        "Q10"
+      ],
+      "failed": [
+        "Q08"
+      ],
+      "fail_msgs": {
+        "Q08": "row count 20 != expected 1"
+      },
+      "total_s": 1.21,
+      "wall_s": 1.5
+    }
+  }
+}

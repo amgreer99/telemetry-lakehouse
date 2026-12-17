@@ -1,0 +1,158 @@
+{
+  "stack": "greptimedb",
+  "profile": "cloud",
+  "at": "20261217T231219",
+  "name": "GreptimeDB standalone (container)",
+  "kind": "product",
+  "versions": {
+    "greptimedb": "v1.3.1 -> v1.3.2",
+    "docker": "Ubuntu docker.io 29.1"
+  },
+  "notes": "One container. The single-VM path from GreptimeDB's docs; Helm needs Kubernetes and is measured separately if at all. Same settings as the D2 run (stacks/greptimedb/run.sh in lakehouse-testbed): 6 GB query pool, copy root = the dataset directory, localhost only, no auth.",
+  "config_lines": 0,
+  "config_files": [],
+  "steps": [
+    {
+      "label": "install Docker",
+      "seconds": 13.2,
+      "commands": 2,
+      "exit": 0
+    },
+    {
+      "label": "start GreptimeDB",
+      "seconds": 5.5,
+      "commands": 0,
+      "exit": 0
+    }
+  ],
+  "operator_commands": 2,
+  "deploy_s": 18.7,
+  "ready_wait_s": 1.2,
+  "to_ready_s": 19.9,
+  "check": {
+    "adapter": "greptimedb",
+    "errors": {},
+    "load_s": 2.02,
+    "query_s": {
+      "Q01": 0.047,
+      "Q02": 0.049,
+      "Q03": 0.097,
+      "Q04": 0.106,
+      "Q05": 0.127,
+      "Q06": 0.084,
+      "Q07": 0.079,
+      "Q08": 0.33,
+      "Q09": 0.092,
+      "Q10": 0.135
+    },
+    "passed": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10"
+    ],
+    "failed": [],
+    "fail_msgs": {},
+    "total_s": 3.2,
+    "wall_s": 3.5
+  },
+  "to_first_check_s": 23.4,
+  "idle": {
+    "processes": 4,
+    "rss_bytes": 576249856,
+    "host_mem_bytes": 0,
+    "top_processes": [
+      {
+        "comm": "greptime",
+        "rss_mb": 335.8
+      },
+      {
+        "comm": "dockerd",
+        "rss_mb": 138.3
+      },
+      {
+        "comm": "containerd",
+        "rss_mb": 65.3
+      },
+      {
+        "comm": "containerd-shim",
+        "rss_mb": 10.4
+      }
+    ],
+    "services": [
+      "containerd.service",
+      "docker.service"
+    ],
+    "containers": [
+      "greptime"
+    ],
+    "ports": [
+      "127.0.0.1:35891",
+      "127.0.0.1:4000",
+      "127.0.0.1:4001",
+      "127.0.0.1:4002",
+      "127.0.0.1:4003"
+    ],
+    "downloaded_bytes": 388481891,
+    "disk_bytes": 1494556672
+  },
+  "upgrade": {
+    "steps": [
+      {
+        "label": "pull the new image",
+        "seconds": 5.2,
+        "commands": 1,
+        "exit": 0
+      },
+      {
+        "label": "replace the container",
+        "seconds": 0.7,
+        "commands": 1,
+        "exit": 0
+      }
+    ],
+    "upgrade_s": 5.9,
+    "ready_wait_s": 1.1,
+    "downtime_s": 0.5,
+    "operator_commands": 2,
+    "check": {
+      "adapter": "greptimedb",
+      "errors": {},
+      "load_s": 0.19,
+      "query_s": {
+        "Q01": 0.077,
+        "Q02": 0.075,
+        "Q03": 0.097,
+        "Q04": 0.122,
+        "Q05": 0.176,
+        "Q06": 0.086,
+        "Q07": 0.077,
+        "Q08": 0.332,
+        "Q09": 0.102,
+        "Q10": 0.154
+      },
+      "passed": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ],
+      "failed": [],
+      "fail_msgs": {},
+      "total_s": 1.53,
+      "wall_s": 1.9
+    }
+  }
+}
