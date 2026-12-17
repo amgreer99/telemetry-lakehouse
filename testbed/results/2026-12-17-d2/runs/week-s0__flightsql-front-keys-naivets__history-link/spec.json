@@ -1,0 +1,22 @@
+{
+  "round": "d2-week-link",
+  "data_dir": "data/week-s0",
+  "stack": {
+    "name": "flightsql-front-keys-naivets",
+    "adapter": "flightsql",
+    "kwargs": {
+      "uri": "grpc://127.0.0.1:42003",
+      "dialect": "naive-ts"
+    }
+  },
+  "scenario": {
+    "name": "history-link",
+    "kind": "history",
+    "repeats": 4
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d2/runs/week-s0__flightsql-front-keys-naivets__history-link",
+  "out": "results/d2/rows/week-s0__flightsql-front-keys-naivets__history-link.parquet"
+}

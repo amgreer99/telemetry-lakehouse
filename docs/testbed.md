@@ -1,5 +1,7 @@
 # The stack as the testbed baseline (demo D0)
 
+Other demos that use this stack as their baseline: [D2, query interfaces](testbed-d2.md).
+
 **Synthetic data only.** This page wires the example lakehouse into
 [lakehouse-testbed](https://github.com/amgreer99/lakehouse-testbed) so that every other design can be compared with
 it on the same bytes and the same answer key. It is demo D0 in the wiki's `landscape/demo-candidates.md`.

@@ -1,0 +1,21 @@
+{
+  "round": "d2-week-link",
+  "data_dir": "data/week-s0",
+  "stack": {
+    "name": "quack-catalog",
+    "adapter": "quack",
+    "kwargs": {
+      "url": "quack:127.0.0.1:42012"
+    }
+  },
+  "scenario": {
+    "name": "history-link",
+    "kind": "history",
+    "repeats": 4
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d2/runs/week-s0__quack-catalog__history-link",
+  "out": "results/d2/rows/week-s0__quack-catalog__history-link.parquet"
+}

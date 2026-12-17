@@ -1,0 +1,26 @@
+{
+  "round": "d2-week-link",
+  "data_dir": "data/week-s0",
+  "stack": {
+    "name": "arc-flightsql-main",
+    "adapter": "flightsql",
+    "kwargs": {
+      "uri": "grpc://127.0.0.1:60051",
+      "username": "",
+      "dialect": "arc-cte",
+      "db_kwargs": {
+        "adbc.flight.sql.rpc.call_header.x-arc-database": "testbed"
+      }
+    }
+  },
+  "scenario": {
+    "name": "history-link",
+    "kind": "history",
+    "repeats": 4
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d2/runs/week-s0__arc-flightsql-main__history-link",
+  "out": "results/d2/rows/week-s0__arc-flightsql-main__history-link.parquet"
+}

@@ -1,0 +1,140 @@
+{
+  "config": {
+    "round": "d2-week-link",
+    "out": "results/d2",
+    "limits": {
+      "threads": 4
+    },
+    "datasets": [
+      {
+        "tier": "week",
+        "seed": 0,
+        "dir": "data/week-s0"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "inproc-catalog",
+        "adapter": "testbed_adapter:TelemetryLakehouse",
+        "kwargs": {
+          "read": "catalog"
+        }
+      },
+      {
+        "name": "inproc-keys",
+        "adapter": "testbed_adapter:TelemetryLakehouse",
+        "kwargs": {
+          "read": "keys"
+        }
+      },
+      {
+        "name": "flightsql-front-parquet",
+        "adapter": "flightsql",
+        "kwargs": {
+          "uri": "grpc://127.0.0.1:42001"
+        }
+      },
+      {
+        "name": "flightsql-front-catalog",
+        "adapter": "flightsql",
+        "kwargs": {
+          "uri": "grpc://127.0.0.1:42002"
+        }
+      },
+      {
+        "name": "flightsql-front-keys",
+        "adapter": "flightsql",
+        "kwargs": {
+          "uri": "grpc://127.0.0.1:42003"
+        }
+      },
+      {
+        "name": "flightsql-front-iceberg",
+        "adapter": "flightsql",
+        "kwargs": {
+          "uri": "grpc://127.0.0.1:42004"
+        }
+      },
+      {
+        "name": "flightsql-gizmosql-parquet",
+        "adapter": "flightsql",
+        "kwargs": {
+          "uri": "grpc://127.0.0.1:41337"
+        }
+      },
+      {
+        "name": "quack-parquet",
+        "adapter": "quack",
+        "kwargs": {
+          "url": "quack:127.0.0.1:42011"
+        }
+      },
+      {
+        "name": "quack-catalog",
+        "adapter": "quack",
+        "kwargs": {
+          "url": "quack:127.0.0.1:42012"
+        }
+      },
+      {
+        "name": "greptimedb-pgwire",
+        "adapter": "greptimedb",
+        "kwargs": {
+          "uri": "postgresql://127.0.0.1:14003/testbed"
+        }
+      },
+      {
+        "name": "arc-http-arrow",
+        "adapter": "arc-read",
+        "kwargs": {
+          "url": "http://127.0.0.1:18100",
+          "data_dir": "/home/user/arc-run/data/arc"
+        }
+      },
+      {
+        "name": "flightsql-front-catalog-naivets",
+        "adapter": "flightsql",
+        "kwargs": {
+          "uri": "grpc://127.0.0.1:42002",
+          "dialect": "naive-ts"
+        }
+      },
+      {
+        "name": "flightsql-front-keys-naivets",
+        "adapter": "flightsql",
+        "kwargs": {
+          "uri": "grpc://127.0.0.1:42003",
+          "dialect": "naive-ts"
+        }
+      },
+      {
+        "name": "quack-catalog-naivets",
+        "adapter": "quack",
+        "kwargs": {
+          "url": "quack:127.0.0.1:42012",
+          "dialect": "naive-ts"
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "history-link",
+        "kind": "history",
+        "repeats": 4
+      }
+    ]
+  },
+  "environment": {
+    "host": "vm",
+    "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpus": 4,
+    "testbed_version": "0.2.0",
+    "mem_total_gb": 15.7,
+    "duckdb": "2.0.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "confluent_kafka": "2.16.2"
+  },
+  "started": "2026-12-17T01:39:01.720873+00:00"
+}

@@ -1,0 +1,89 @@
+# Demo D2, every query interface on the week tier over the emulated lab link (100 Mbit/s, 2 ms RTT) between client and server or store. SYNTHETIC DATA ONLY.
+# Needs: ./lake.sh d0-up with the week tier loaded (d0-history-week.toml), testbed/d2/up.sh running, and
+# GreptimeDB and Arc started with the week tier loaded (lakehouse-testbed stacks/greptimedb, stacks/arc).
+# Run from the repository root:  PG_PORT=15433 S3_READ_ENDPOINT=127.0.0.1:18080 PYTHONPATH=lake testbed round --config testbed/rounds/d2-week-link.toml
+round = "d2-week-link"
+out = "results/d2"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "week"
+seed = 0
+dir = "data/week-s0"
+
+[[stacks]]
+name = "inproc-catalog"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "catalog" }
+
+[[stacks]]
+name = "inproc-keys"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "keys" }
+
+[[stacks]]
+name = "flightsql-front-parquet"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:42001" }
+
+[[stacks]]
+name = "flightsql-front-catalog"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:42002" }
+
+[[stacks]]
+name = "flightsql-front-keys"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:42003" }
+
+[[stacks]]
+name = "flightsql-front-iceberg"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:42004" }
+
+[[stacks]]
+name = "flightsql-gizmosql-parquet"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:41337" }
+
+[[stacks]]
+name = "quack-parquet"
+adapter = "quack"
+kwargs = { url = "quack:127.0.0.1:42011" }
+
+[[stacks]]
+name = "quack-catalog"
+adapter = "quack"
+kwargs = { url = "quack:127.0.0.1:42012" }
+
+[[stacks]]
+name = "greptimedb-pgwire"
+adapter = "greptimedb"
+kwargs = { uri = "postgresql://127.0.0.1:14003/testbed" }
+
+[[stacks]]
+name = "arc-http-arrow"
+adapter = "arc-read"
+kwargs = { url = "http://127.0.0.1:18100", data_dir = "/home/user/arc-run/data/arc" }
+
+[[stacks]]
+name = "flightsql-front-catalog-naivets"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:42002", dialect = "naive-ts" }
+
+[[stacks]]
+name = "flightsql-front-keys-naivets"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:42003", dialect = "naive-ts" }
+
+[[stacks]]
+name = "quack-catalog-naivets"
+adapter = "quack"
+kwargs = { url = "quack:127.0.0.1:42012", dialect = "naive-ts" }
+
+[[scenarios]]
+name = "history-link"
+kind = "history"
+repeats = 4

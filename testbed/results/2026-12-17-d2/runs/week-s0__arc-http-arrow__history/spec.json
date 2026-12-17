@@ -1,0 +1,22 @@
+{
+  "round": "d2-week-direct",
+  "data_dir": "data/week-s0",
+  "stack": {
+    "name": "arc-http-arrow",
+    "adapter": "arc-read",
+    "kwargs": {
+      "url": "http://127.0.0.1:8100",
+      "data_dir": "/home/user/arc-run/data/arc"
+    }
+  },
+  "scenario": {
+    "name": "history",
+    "kind": "history",
+    "repeats": 4
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d2/runs/week-s0__arc-http-arrow__history",
+  "out": "results/d2/rows/week-s0__arc-http-arrow__history.parquet"
+}
