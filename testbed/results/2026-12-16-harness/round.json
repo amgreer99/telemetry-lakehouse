@@ -1,0 +1,55 @@
+{
+  "config": {
+    "round": "d0",
+    "out": "results/d0",
+    "timeout_s": 7200,
+    "limits": {
+      "threads": 4
+    },
+    "datasets": [
+      {
+        "tier": "tiny",
+        "seed": 0,
+        "dir": "data/tiny-s0"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "lakehouse-catalog",
+        "adapter": "testbed_adapter:TelemetryLakehouse",
+        "kwargs": {
+          "read": "catalog"
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "kafka-messy",
+        "kind": "stream",
+        "path": "kafka-frames",
+        "profile": "messy",
+        "pace": "speed:100",
+        "visible_timeout_s": 600,
+        "repeats": 2,
+        "sink": {
+          "bootstrap": "localhost:29092",
+          "rt_topic": "tlm.rt",
+          "dict_topic": "tlm.dict"
+        }
+      }
+    ]
+  },
+  "environment": {
+    "host": "vm",
+    "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpus": 4,
+    "testbed_version": "0.2.0",
+    "mem_total_gb": 15.7,
+    "duckdb": "2.0.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "confluent_kafka": "2.16.2"
+  },
+  "started": "2026-12-16T22:28:47.784680+00:00"
+}

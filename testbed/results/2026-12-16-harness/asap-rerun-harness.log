@@ -1,0 +1,139 @@
+ Container telemetry-lakehouse-live-edge-1 Stopping 
+ Container telemetry-lakehouse-jupyter-1 Stopping 
+ Container telemetry-lakehouse-lake-mcp-1 Stopping 
+ Container telemetry-lakehouse-lakectl-1 Stopping 
+ Container telemetry-lakehouse-tile-service-1 Stopping 
+ Container telemetry-lakehouse-tile-service-1 Stopped 
+ Container telemetry-lakehouse-tile-service-1 Removing 
+ Container telemetry-lakehouse-tile-service-1 Removed 
+ Container telemetry-lakehouse-jupyter-1 Stopped 
+ Container telemetry-lakehouse-jupyter-1 Removing 
+ Container telemetry-lakehouse-jupyter-1 Removed 
+ Container telemetry-lakehouse-lake-mcp-1 Stopped 
+ Container telemetry-lakehouse-lake-mcp-1 Removing 
+ Container telemetry-lakehouse-lake-mcp-1 Removed 
+ Container telemetry-lakehouse-apache-1 Stopping 
+ Container telemetry-lakehouse-live-edge-1 Stopped 
+ Container telemetry-lakehouse-live-edge-1 Removing 
+ Container telemetry-lakehouse-live-edge-1 Removed 
+ Container telemetry-lakehouse-apache-1 Stopped 
+ Container telemetry-lakehouse-apache-1 Removing 
+ Container telemetry-lakehouse-apache-1 Removed 
+ Container telemetry-lakehouse-lakectl-1 Stopped 
+ Container telemetry-lakehouse-lakectl-1 Removing 
+ Container telemetry-lakehouse-lakectl-1 Removed 
+ Container telemetry-lakehouse-init-1 Stopping 
+ Container telemetry-lakehouse-init-1 Stopped 
+ Container telemetry-lakehouse-init-1 Removing 
+ Container telemetry-lakehouse-init-1 Removed 
+ Container telemetry-lakehouse-versity-1 Stopping 
+ Container telemetry-lakehouse-kafka-1 Stopping 
+ Container telemetry-lakehouse-postgres-1 Stopping 
+ Container telemetry-lakehouse-postgres-1 Stopped 
+ Container telemetry-lakehouse-postgres-1 Removing 
+ Container telemetry-lakehouse-postgres-1 Removed 
+ Container telemetry-lakehouse-versity-1 Stopped 
+ Container telemetry-lakehouse-versity-1 Removing 
+ Container telemetry-lakehouse-versity-1 Removed 
+ Container telemetry-lakehouse-kafka-1 Stopped 
+ Container telemetry-lakehouse-kafka-1 Removing 
+ Container telemetry-lakehouse-kafka-1 Removed 
+ Volume telemetry-lakehouse_kafkadata Removing 
+ Volume telemetry-lakehouse_pgdata Removing 
+ Volume telemetry-lakehouse_s3data Removing 
+ Network telemetry-lakehouse_lab Removing 
+ Volume telemetry-lakehouse_s3data Removed 
+ Volume telemetry-lakehouse_pgdata Removed 
+ Volume telemetry-lakehouse_kafkadata Removed 
+ Network telemetry-lakehouse_lab Removed 
+ Network telemetry-lakehouse_lab Creating 
+ Volume telemetry-lakehouse_kafkadata Creating 
+ Volume telemetry-lakehouse_s3data Creating 
+ Volume telemetry-lakehouse_pgdata Creating 
+ Volume telemetry-lakehouse_kafkadata Created 
+ Volume telemetry-lakehouse_s3data Created 
+ Volume telemetry-lakehouse_pgdata Created 
+ Network telemetry-lakehouse_lab Created 
+ Container telemetry-lakehouse-postgres-1 Creating 
+ Container telemetry-lakehouse-kafka-1 Creating 
+ Container telemetry-lakehouse-versity-1 Creating 
+ Container telemetry-lakehouse-versity-1 Created 
+ Container telemetry-lakehouse-apache-1 Creating 
+ Container telemetry-lakehouse-kafka-1 Created 
+ Container telemetry-lakehouse-postgres-1 Created 
+ Container telemetry-lakehouse-init-1 Creating 
+ Container telemetry-lakehouse-apache-1 Created 
+ Container telemetry-lakehouse-init-1 Created 
+ Container telemetry-lakehouse-live-edge-1 Creating 
+ Container telemetry-lakehouse-tile-service-1 Creating 
+ Container telemetry-lakehouse-lake-mcp-1 Creating 
+ Container telemetry-lakehouse-lakectl-1 Creating 
+ Container telemetry-lakehouse-jupyter-1 Creating 
+ Container telemetry-lakehouse-live-edge-1 Created 
+ Container telemetry-lakehouse-lakectl-1 Created 
+ Container telemetry-lakehouse-tile-service-1 Created 
+ Container telemetry-lakehouse-jupyter-1 Created 
+ Container telemetry-lakehouse-lake-mcp-1 Created 
+ Container telemetry-lakehouse-postgres-1 Starting 
+ Container telemetry-lakehouse-versity-1 Starting 
+ Container telemetry-lakehouse-kafka-1 Starting 
+ Container telemetry-lakehouse-postgres-1 Started 
+ Container telemetry-lakehouse-postgres-1 Waiting 
+ Container telemetry-lakehouse-versity-1 Started 
+ Container telemetry-lakehouse-apache-1 Starting 
+ Container telemetry-lakehouse-apache-1 Started 
+ Container telemetry-lakehouse-kafka-1 Started 
+ Container telemetry-lakehouse-postgres-1 Healthy 
+ Container telemetry-lakehouse-init-1 Starting 
+ Container telemetry-lakehouse-init-1 Started 
+ Container telemetry-lakehouse-init-1 Waiting 
+ Container telemetry-lakehouse-init-1 Exited 
+ Container telemetry-lakehouse-lakectl-1 Starting 
+ Container telemetry-lakehouse-lake-mcp-1 Starting 
+ Container telemetry-lakehouse-live-edge-1 Starting 
+ Container telemetry-lakehouse-tile-service-1 Starting 
+ Container telemetry-lakehouse-jupyter-1 Starting 
+ Container telemetry-lakehouse-lakectl-1 Started 
+ Container telemetry-lakehouse-lake-mcp-1 Started 
+ Container telemetry-lakehouse-live-edge-1 Started 
+ Container telemetry-lakehouse-tile-service-1 Started 
+ Container telemetry-lakehouse-jupyter-1 Started 
+D0 stack up (empty lake). Load a dataset with the testbed adapter.
+== tiny-s0__lakehouse-catalog__kafka-asap
+    feeding kafka-frames profile=clean pace=asap
+%4|1797460421.469|GETPID|rdkafka#producer-2| [thrd:main]: Failed to acquire idempotence PID from broker localhost:29092/1: Broker: Coordinator load in progress: retrying
+    fed 2,754,000 rows at 443,905/s; visible after 61.528110640999785
+    query-realtime Q01 run 0: ok  0.043s 
+    query-realtime Q02 run 0: ok  0.036s 
+    query-realtime Q03 run 0: ok  0.029s 
+    query-realtime Q04 run 0: ok  0.082s 
+    query-realtime Q05 run 0: ok  0.076s 
+    query-realtime Q06 run 0: ok  0.029s 
+    query-realtime Q07 run 0: ok  0.025s 
+    query-realtime Q08 run 0: ok  0.040s 
+    query-realtime Q09 run 0: ok  0.077s 
+    query-realtime Q10 run 0: ok  0.036s 
+    query Q01 run 1: ok  0.020s 
+    query Q02 run 1: ok  0.024s 
+    query Q03 run 1: ok  0.021s 
+    query Q04 run 1: ok  0.039s 
+    query Q05 run 1: ok  0.066s 
+    query Q06 run 1: ok  0.028s 
+    query Q07 run 1: ok  0.026s 
+    query Q08 run 1: ok  0.041s 
+    query Q09 run 1: ok  0.080s 
+    query Q10 run 1: ok  0.036s 
+   72.2s
+results: /tmp/d0/asap2/results.parquet, report: /tmp/d0/asap2/report.md
+# Results: asap2
+
+**Synthetic data.** Timings are shown only for queries whose result matched the answer key; ✗ marks a wrong or failed result. Query cells are the median of warm runs (run ≥ 1), or the cold run when there is only one. [measured] on the host in round.json.
+
+## tiny seed 0: kafka-asap
+
+| stack | load / feed | ingest rows/s | visible after | checks | Q01 | Q02 | Q03 | Q04 | Q05 | Q06 | Q07 | Q08 | Q09 | Q10 | peak RSS MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lakehouse-catalog | 6.20 | 40,660 | 61.53 | 10/10 | 20.4 ms | 23.9 ms | 20.7 ms | 39.2 ms | 66.3 ms | 27.6 ms | 26.5 ms | 41.4 ms | 79.6 ms | 35.7 ms | 332 |
+
+- lakehouse-catalog: realtime-only checks 10/10
+

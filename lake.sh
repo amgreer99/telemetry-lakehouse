@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Telemetry lakehouse driver.   ./lake.sh up | status | test | logs [service] | down | reset
+# Telemetry lakehouse driver.   ./lake.sh up | d0-up | status | test | logs [service] | down | reset
 # Needs Docker with Compose v2 and about 4 GB of free memory for Docker.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -51,6 +51,20 @@ case "${1:-}" in
   up)
     if [ "${LAKE_NO_BUILD:-}" = 1 ]; then $DC up -d; else $DC up -d --build; fi
     wait_init; urls ;;
+  d0-up)
+    # The stack as the lakehouse-testbed baseline (D0, docs/testbed.md): no simulated history, no simulator, no Dagster.
+    # The testbed adapter loads the testbed's dataset through lakectl's close-day path instead.
+    D0="postgres versity kafka apache init lakectl live-edge tile-service jupyter lake-mcp"
+    if [ "${LAKE_NO_BUILD:-}" = 1 ]; then HISTORY_DAYS=0 $DC up -d $D0; else HISTORY_DAYS=0 $DC up -d --build $D0; fi
+    for _ in $(seq 1 200); do
+      st=$($DC ps -a init --format '{{.State}} {{.ExitCode}}' 2>/dev/null || true)
+      case "$st" in
+        "exited 0") echo "D0 stack up (empty lake). Load a dataset with the testbed adapter."; exit 0 ;;
+        exited*) echo "init failed ($st); see: ./lake.sh logs init"; exit 1 ;;
+      esac
+      sleep 3
+    done
+    echo "init still running; see ./lake.sh logs init"; exit 1 ;;
   status)
     $DC exec -T lakectl python -m lakectl status
     curl -s http://localhost:8080/live/v1/status; echo ;;
@@ -63,5 +77,5 @@ case "${1:-}" in
   reset)
     $DC down -v --remove-orphans; rm -rf pipelines/target pipelines/logs; echo "All data deleted." ;;
   *)
-    echo "usage: $0 up|status|test|logs [service]|down|reset"; exit 1 ;;
+    echo "usage: $0 up|d0-up|status|test|logs [service]|down|reset"; exit 1 ;;
 esac
