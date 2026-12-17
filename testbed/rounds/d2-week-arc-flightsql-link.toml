@@ -1,0 +1,25 @@
+# Demo D2 supplement: Arc's Flight SQL listener, from Arc main 4f9f84e (2026-12-16; not in any release as of
+# 2026-12-17, 26.09.4 has none), on a copy of the same Arc data directory with compaction off. The client is the
+# same ADBC Flight SQL code as every other Flight SQL path, plus Arc's database call header and the CTEs that map
+# Arc's measurements to the testbed schema (dialect "arc-cte"). SYNTHETIC DATA ONLY.
+# Run: PG_PORT=15433 S3_READ_ENDPOINT=127.0.0.1:18080 PYTHONPATH=lake testbed round --config testbed/rounds/d2-week-arc-flightsql-link.toml
+round = "d2-week-link"
+out = "results/d2"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "week"
+seed = 0
+dir = "data/week-s0"
+
+[[stacks]]
+name = "arc-flightsql-main"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:60051", username = "", dialect = "arc-cte", db_kwargs = { "adbc.flight.sql.rpc.call_header.x-arc-database" = "testbed" } }
+
+[[scenarios]]
+name = "history-link"
+kind = "history"
+repeats = 4

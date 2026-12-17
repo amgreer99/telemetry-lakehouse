@@ -1,0 +1,33 @@
+# Demo D2 supplement: the fronts over our lake with the same SQL rewrite the in-process D0 adapter uses
+# (::TIMESTAMPTZ removed, because the lake stores naive UTC and a TIMESTAMPTZ constant stops filter pushdown).
+# Same setup as d2-week-direct.toml. SYNTHETIC DATA ONLY.
+round = "d2-week-direct"
+out = "results/d2"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "week"
+seed = 0
+dir = "data/week-s0"
+
+[[stacks]]
+name = "flightsql-front-catalog-naivets"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:32002", dialect = "naive-ts" }
+
+[[stacks]]
+name = "flightsql-front-keys-naivets"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:32003", dialect = "naive-ts" }
+
+[[stacks]]
+name = "quack-catalog-naivets"
+adapter = "quack"
+kwargs = { url = "quack:127.0.0.1:32012", dialect = "naive-ts" }
+
+[[scenarios]]
+name = "history"
+kind = "history"
+repeats = 4

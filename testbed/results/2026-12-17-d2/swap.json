@@ -1,0 +1,238 @@
+{
+ "port": 32099,
+ "client": "adbc_driver_flightsql, unchanged across passes",
+ "results": [
+  {
+   "source": "testbed Parquet files",
+   "spec": "parquet:<data>",
+   "server_start_s": 0.24,
+   "correct": 10,
+   "queries": {
+    "Q01": {
+     "ok": true,
+     "seconds": 0.0344,
+     "message": null
+    },
+    "Q02": {
+     "ok": true,
+     "seconds": 0.0384,
+     "message": null
+    },
+    "Q03": {
+     "ok": true,
+     "seconds": 0.0645,
+     "message": null
+    },
+    "Q04": {
+     "ok": true,
+     "seconds": 1.0532,
+     "message": null
+    },
+    "Q05": {
+     "ok": true,
+     "seconds": 1.4373,
+     "message": null
+    },
+    "Q06": {
+     "ok": true,
+     "seconds": 0.0979,
+     "message": null
+    },
+    "Q07": {
+     "ok": true,
+     "seconds": 0.0644,
+     "message": null
+    },
+    "Q08": {
+     "ok": true,
+     "seconds": 0.1363,
+     "message": null
+    },
+    "Q09": {
+     "ok": true,
+     "seconds": 1.2139,
+     "message": null
+    },
+    "Q10": {
+     "ok": true,
+     "seconds": 0.1192,
+     "message": null
+    }
+   }
+  },
+  {
+   "source": "our DuckLake catalog",
+   "spec": "d2_sources:catalog",
+   "server_start_s": 0.65,
+   "correct": 10,
+   "queries": {
+    "Q01": {
+     "ok": true,
+     "seconds": 0.0462,
+     "message": null
+    },
+    "Q02": {
+     "ok": true,
+     "seconds": 0.1202,
+     "message": null
+    },
+    "Q03": {
+     "ok": true,
+     "seconds": 0.0645,
+     "message": null
+    },
+    "Q04": {
+     "ok": true,
+     "seconds": 2.6009,
+     "message": null
+    },
+    "Q05": {
+     "ok": true,
+     "seconds": 1.2452,
+     "message": null
+    },
+    "Q06": {
+     "ok": true,
+     "seconds": 0.0899,
+     "message": null
+    },
+    "Q07": {
+     "ok": true,
+     "seconds": 0.0641,
+     "message": null
+    },
+    "Q08": {
+     "ok": true,
+     "seconds": 0.1281,
+     "message": null
+    },
+    "Q09": {
+     "ok": true,
+     "seconds": 1.7061,
+     "message": null
+    },
+    "Q10": {
+     "ok": true,
+     "seconds": 0.1199,
+     "message": null
+    }
+   }
+  },
+  {
+   "source": "our static keys",
+   "spec": "d2_sources:keys",
+   "server_start_s": 0.56,
+   "correct": 10,
+   "queries": {
+    "Q01": {
+     "ok": true,
+     "seconds": 0.0761,
+     "message": null
+    },
+    "Q02": {
+     "ok": true,
+     "seconds": 0.1519,
+     "message": null
+    },
+    "Q03": {
+     "ok": true,
+     "seconds": 0.086,
+     "message": null
+    },
+    "Q04": {
+     "ok": true,
+     "seconds": 2.6153,
+     "message": null
+    },
+    "Q05": {
+     "ok": true,
+     "seconds": 1.1337,
+     "message": null
+    },
+    "Q06": {
+     "ok": true,
+     "seconds": 0.1176,
+     "message": null
+    },
+    "Q07": {
+     "ok": true,
+     "seconds": 0.0911,
+     "message": null
+    },
+    "Q08": {
+     "ok": true,
+     "seconds": 0.1592,
+     "message": null
+    },
+    "Q09": {
+     "ok": true,
+     "seconds": 1.7961,
+     "message": null
+    },
+    "Q10": {
+     "ok": true,
+     "seconds": 0.149,
+     "message": null
+    }
+   }
+  },
+  {
+   "source": "Iceberg copy (DuckDB iceberg extension)",
+   "spec": "iceberg:<iceberg>",
+   "server_start_s": 0.39,
+   "correct": 10,
+   "queries": {
+    "Q01": {
+     "ok": true,
+     "seconds": 0.0232,
+     "message": null
+    },
+    "Q02": {
+     "ok": true,
+     "seconds": 0.0325,
+     "message": null
+    },
+    "Q03": {
+     "ok": true,
+     "seconds": 0.0629,
+     "message": null
+    },
+    "Q04": {
+     "ok": true,
+     "seconds": 0.539,
+     "message": null
+    },
+    "Q05": {
+     "ok": true,
+     "seconds": 1.2097,
+     "message": null
+    },
+    "Q06": {
+     "ok": true,
+     "seconds": 0.1025,
+     "message": null
+    },
+    "Q07": {
+     "ok": true,
+     "seconds": 0.0714,
+     "message": null
+    },
+    "Q08": {
+     "ok": true,
+     "seconds": 0.1556,
+     "message": null
+    },
+    "Q09": {
+     "ok": true,
+     "seconds": 1.0891,
+     "message": null
+    },
+    "Q10": {
+     "ok": true,
+     "seconds": 0.1244,
+     "message": null
+    }
+   }
+  }
+ ]
+}

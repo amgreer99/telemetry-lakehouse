@@ -51,6 +51,7 @@ The object store is dashed amber because its location is an open decision ([D16]
 | [data](docs/data.md) | The simulated spacecraft and the events to find |
 | [reference](docs/reference.md) | Tables, macros, HTTP endpoints, MCP tools |
 | [testbed](docs/testbed.md) | The stack as the lakehouse-testbed baseline (demo D0): adapter, how to run it, results |
+| [testbed-d2](docs/testbed-d2.md) | Demo D2: the ten testbed queries through in-process DuckDB, Flight SQL fronts, Quack, GizmoSQL, GreptimeDB and Arc; swap test, access probes, link costs |
 
 ## Scope
 

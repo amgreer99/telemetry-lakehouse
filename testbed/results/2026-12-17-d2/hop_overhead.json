@@ -1,0 +1,68 @@
+[
+ {
+  "interface": "in-process DuckDB (no hop)",
+  "path": "direct",
+  "median_ms": 0.44,
+  "p90_ms": 0.54
+ },
+ {
+  "interface": "Flight SQL, testbed front",
+  "path": "direct",
+  "median_ms": 4.52,
+  "p90_ms": 5.32
+ },
+ {
+  "interface": "Flight SQL, testbed front",
+  "path": "link",
+  "median_ms": 15.32,
+  "p90_ms": 16.14
+ },
+ {
+  "interface": "Flight SQL, GizmoSQL",
+  "path": "direct",
+  "median_ms": 4.31,
+  "p90_ms": 6.79
+ },
+ {
+  "interface": "Flight SQL, GizmoSQL",
+  "path": "link",
+  "median_ms": 15.13,
+  "p90_ms": 15.9
+ },
+ {
+  "interface": "Quack",
+  "path": "direct",
+  "median_ms": 4.68,
+  "p90_ms": 5.21
+ },
+ {
+  "interface": "Quack",
+  "path": "link",
+  "median_ms": 12.42,
+  "p90_ms": 12.82
+ },
+ {
+  "interface": "PostgreSQL wire, GreptimeDB",
+  "path": "direct",
+  "median_ms": 1.68,
+  "p90_ms": 1.89
+ },
+ {
+  "interface": "PostgreSQL wire, GreptimeDB",
+  "path": "link",
+  "median_ms": 9.87,
+  "p90_ms": 10.52
+ },
+ {
+  "interface": "HTTP Arrow, Arc",
+  "path": "direct",
+  "median_ms": 1.47,
+  "p90_ms": 1.62
+ },
+ {
+  "interface": "HTTP Arrow, Arc",
+  "path": "link",
+  "median_ms": 4.0,
+  "p90_ms": 5.52
+ }
+]

@@ -1,0 +1,23 @@
+# Demo D2 supplement: Arc v26.09.4 after an hourly then daily compaction (18,543 -> 130 tlm files), same
+# adapter and SQL as arc-http-arrow. SYNTHETIC DATA ONLY.
+# Run: PYTHONPATH=lake testbed round --config testbed/rounds/d2-week-arc-compacted-link.toml
+round = "d2-week-link"
+out = "results/d2"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "week"
+seed = 0
+dir = "data/week-s0"
+
+[[stacks]]
+name = "arc-http-arrow-compacted"
+adapter = "arc-read"
+kwargs = { url = "http://127.0.0.1:18100", data_dir = "/home/user/arc-run/data/arc" }
+
+[[scenarios]]
+name = "history-link"
+kind = "history"
+repeats = 4

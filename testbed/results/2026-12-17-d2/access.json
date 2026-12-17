@@ -1,0 +1,254 @@
+[
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "read a view",
+  "sql": "SELECT count(*) FROM telemetry",
+  "result": "ALLOWED",
+  "detail": "[(77112000,)]"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "read the catalog table directly",
+  "sql": "SELECT count(*) FROM lake.tlm.telemetry",
+  "result": "ALLOWED",
+  "detail": "[(77112000,)]"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "read DuckLake metadata (file paths)",
+  "sql": "SELECT count(*) FROM __ducklake_metadata_lake.ducklake_data_file",
+  "result": "ALLOWED",
+  "detail": "[(105,)]"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "list secrets",
+  "sql": "SELECT name, type FROM duckdb_secrets()",
+  "result": "ALLOWED",
+  "detail": "[('lake_s3', 's3')]"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "read a server file",
+  "sql": "SELECT * FROM read_text('/etc/hostname')",
+  "result": "refused",
+  "detail": "UNKNOWN: [FlightSQL] Permission Error: Cannot access file \"/etc/hostname\" - file system operations are disabled by configuration. Detail: Py"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "read any object in the lake bucket",
+  "sql": "SELECT count(*) FROM read_parquet('s3://lake/flight/ref/channels.parquet')",
+  "result": "ALLOWED",
+  "detail": "[(163,)]"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "run SQL on the catalog database",
+  "sql": "SELECT * FROM postgres_query('__ducklake_metadata_lake', 'SELECT current_user')",
+  "result": "ALLOWED",
+  "detail": "[('lake_reader',)]"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "change a setting",
+  "sql": "SET threads = 1",
+  "result": "refused",
+  "detail": "UNKNOWN: [FlightSQL] read-only front: only SELECT, WITH, FROM and VALUES statements are accepted. Detail: Failed (Unknown; Prepare)"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "create a table",
+  "sql": "CREATE TABLE x AS SELECT 1",
+  "result": "refused",
+  "detail": "UNKNOWN: [FlightSQL] read-only front: only SELECT, WITH, FROM and VALUES statements are accepted. Detail: Failed (Unknown; Prepare)"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "write a file",
+  "sql": "COPY (SELECT 1) TO '/tmp/d2-probe.csv'",
+  "result": "refused",
+  "detail": "UNKNOWN: [FlightSQL] read-only front: only SELECT, WITH, FROM and VALUES statements are accepted. Detail: Failed (Unknown; Prepare)"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "attach a database",
+  "sql": "ATTACH '/tmp/d2-probe.duckdb' AS p",
+  "result": "refused",
+  "detail": "UNKNOWN: [FlightSQL] read-only front: only SELECT, WITH, FROM and VALUES statements are accepted. Detail: Failed (Unknown; Prepare)"
+ },
+ {
+  "front": "Flight SQL front -> our catalog",
+  "probe": "install an extension",
+  "sql": "INSTALL spatial",
+  "result": "refused",
+  "detail": "UNKNOWN: [FlightSQL] read-only front: only SELECT, WITH, FROM and VALUES statements are accepted. Detail: Failed (Unknown; Prepare)"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "read a view",
+  "sql": "SELECT count(*) FROM telemetry",
+  "result": "ALLOWED",
+  "detail": "[(77112000,)]"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "read the catalog table directly",
+  "sql": "SELECT count(*) FROM lake.tlm.telemetry",
+  "result": "ALLOWED",
+  "detail": "[(77112000,)]"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "read DuckLake metadata (file paths)",
+  "sql": "SELECT count(*) FROM __ducklake_metadata_lake.ducklake_data_file",
+  "result": "ALLOWED",
+  "detail": "[(105,)]"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "list secrets",
+  "sql": "SELECT name, type FROM duckdb_secrets()",
+  "result": "ALLOWED",
+  "detail": "[('lake_s3', 's3')]"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "read a server file",
+  "sql": "SELECT * FROM read_text('/etc/hostname')",
+  "result": "refused",
+  "detail": "Permission Error: Cannot access file \"/etc/hostname\" - file system operations are disabled by configuration LINE 1: SELECT * FROM read_text("
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "read any object in the lake bucket",
+  "sql": "SELECT count(*) FROM read_parquet('s3://lake/flight/ref/channels.parquet')",
+  "result": "ALLOWED",
+  "detail": "[(163,)]"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "run SQL on the catalog database",
+  "sql": "SELECT * FROM postgres_query('__ducklake_metadata_lake', 'SELECT current_user')",
+  "result": "ALLOWED",
+  "detail": "[('lake_reader',)]"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "change a setting",
+  "sql": "SET threads = 1",
+  "result": "refused",
+  "detail": "Invalid Input Error: Authorization failed"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "create a table",
+  "sql": "CREATE TABLE x AS SELECT 1",
+  "result": "refused",
+  "detail": "Invalid Input Error: Authorization failed"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "write a file",
+  "sql": "COPY (SELECT 1) TO '/tmp/d2-probe.csv'",
+  "result": "refused",
+  "detail": "Invalid Input Error: Authorization failed"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "attach a database",
+  "sql": "ATTACH '/tmp/d2-probe.duckdb' AS p",
+  "result": "refused",
+  "detail": "Invalid Input Error: Authorization failed"
+ },
+ {
+  "front": "Quack (SELECT-only callback) -> our catalog",
+  "probe": "install an extension",
+  "sql": "INSTALL spatial",
+  "result": "refused",
+  "detail": "Invalid Input Error: Authorization failed"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "read a view",
+  "sql": "SELECT count(*) FROM telemetry",
+  "result": "ALLOWED",
+  "detail": "[(77112000,)]"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "read the catalog table directly",
+  "sql": "SELECT count(*) FROM lake.tlm.telemetry",
+  "result": "refused",
+  "detail": "INVALID_ARGUMENT: [FlightSQL] Can't prepare statement: 'SELECT count(*) FROM lake.tlm.telemetry' - Error: Binder Error: Catalog \"lake\" does "
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "read DuckLake metadata (file paths)",
+  "sql": "SELECT count(*) FROM __ducklake_metadata_lake.ducklake_data_file",
+  "result": "refused",
+  "detail": "INVALID_ARGUMENT: [FlightSQL] Can't prepare statement: 'SELECT count(*) FROM __ducklake_metadata_lake.ducklake_data_file' - Error: Catalog E"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "list secrets",
+  "sql": "SELECT name, type FROM duckdb_secrets()",
+  "result": "ALLOWED",
+  "detail": "[]"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "read a server file",
+  "sql": "SELECT * FROM read_text('/etc/hostname')",
+  "result": "ALLOWED",
+  "detail": "[('/etc/hostname', 'vm\\n', 3, datetime.datetime(2026, 12, 17, 1, 11, 17, tzinfo="
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "read any object in the lake bucket",
+  "sql": "SELECT count(*) FROM read_parquet('s3://lake/flight/ref/channels.parquet')",
+  "result": "refused",
+  "detail": "INVALID_ARGUMENT: [FlightSQL] Can't prepare statement: 'SELECT count(*) FROM read_parquet('s3://lake/flight/ref/channels.parquet')' - Error:"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "run SQL on the catalog database",
+  "sql": "SELECT * FROM postgres_query('__ducklake_metadata_lake', 'SELECT current_user')",
+  "result": "refused",
+  "detail": "INVALID_ARGUMENT: [FlightSQL] Can't prepare statement: 'SELECT * FROM postgres_query('__ducklake_metadata_lake', 'SELECT current_user')' - E"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "change a setting",
+  "sql": "SET threads = 1",
+  "result": "ALLOWED",
+  "detail": "[]"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "create a table",
+  "sql": "CREATE TABLE x AS SELECT 1",
+  "result": "ALLOWED",
+  "detail": "[(1,)]"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "write a file",
+  "sql": "COPY (SELECT 1) TO '/tmp/d2-probe.csv'",
+  "result": "ALLOWED",
+  "detail": "[(1,)]"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "attach a database",
+  "sql": "ATTACH '/tmp/d2-probe.duckdb' AS p",
+  "result": "ALLOWED",
+  "detail": "[]"
+ },
+ {
+  "front": "GizmoSQL 1.42.5 defaults -> testbed Parquet",
+  "probe": "install an extension",
+  "sql": "INSTALL spatial",
+  "result": "ALLOWED",
+  "detail": "[]"
+ }
+]

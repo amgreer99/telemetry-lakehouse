@@ -1,0 +1,78 @@
+# Demo D2, every query interface on the week tier, client and server on one host with no link emulation. SYNTHETIC DATA ONLY.
+# Needs: ./lake.sh d0-up with the week tier loaded (d0-history-week.toml), testbed/d2/up.sh running, and
+# GreptimeDB and Arc started with the week tier loaded (lakehouse-testbed stacks/greptimedb, stacks/arc).
+# Run from the repository root:  PYTHONPATH=lake testbed round --config testbed/rounds/d2-week-direct.toml
+round = "d2-week-direct"
+out = "results/d2"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "week"
+seed = 0
+dir = "data/week-s0"
+
+[[stacks]]
+name = "duckdb-parquet"
+adapter = "duckdb-parquet"
+
+[[stacks]]
+name = "inproc-catalog"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "catalog" }
+
+[[stacks]]
+name = "inproc-keys"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "keys" }
+
+[[stacks]]
+name = "flightsql-front-parquet"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:32001" }
+
+[[stacks]]
+name = "flightsql-front-catalog"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:32002" }
+
+[[stacks]]
+name = "flightsql-front-keys"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:32003" }
+
+[[stacks]]
+name = "flightsql-front-iceberg"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:32004" }
+
+[[stacks]]
+name = "flightsql-gizmosql-parquet"
+adapter = "flightsql"
+kwargs = { uri = "grpc://127.0.0.1:31337" }
+
+[[stacks]]
+name = "quack-parquet"
+adapter = "quack"
+kwargs = { url = "quack:127.0.0.1:32011" }
+
+[[stacks]]
+name = "quack-catalog"
+adapter = "quack"
+kwargs = { url = "quack:127.0.0.1:32012" }
+
+[[stacks]]
+name = "greptimedb-pgwire"
+adapter = "greptimedb"
+kwargs = { uri = "postgresql://127.0.0.1:4003/testbed" }
+
+[[stacks]]
+name = "arc-http-arrow"
+adapter = "arc-read"
+kwargs = { url = "http://127.0.0.1:8100", data_dir = "/home/user/arc-run/data/arc" }
+
+[[scenarios]]
+name = "history"
+kind = "history"
+repeats = 4
