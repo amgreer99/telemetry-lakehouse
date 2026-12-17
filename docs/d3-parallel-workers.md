@@ -168,9 +168,24 @@ already). Q05 28.3 s and Q09 13.1 s warm, both matching the answer key [measured
 DuckDB process on the same host. Trino with 3 workers was **not** run: on one 4-vCPU host it would measure
 contention, not a cluster. Nothing here needs a cluster engine at these sizes [inference].
 
-## Year of history
+## A year of history
 
-See the section at the end; filled in once the year run finished.
+365 synthetic days, 4.02 B rows, 3,650 day × packet files [measured]:
+
+| Job | Setting | Wall | Notes |
+|---|---|---|---|
+| Backfill, short commit, packet by packet | 2 workers × 2 threads, shared | **1,014 s (17 min), 3.97 M rows/s** | 0 conflicts, every day verified; each day took 5.1–6.2 s from first day to last, so a growing catalog did not slow commits; PostgreSQL 2.1 % CPU; peak RSS 4.0 GB per worker [measured] |
+| Q05 full scan | 1 process × 4 threads | 74.7 s | peak RSS 6.4 GB [measured] |
+| Q05 | pinned 1 → 3 workers | 204.5 s → 81.4 s (2.5×) | 2.2 GB per worker [measured] |
+| Q09 full scan | 1 process × 4 threads | 93.9 s | 26,645 rows [measured] |
+| Q09 | pinned 1 → 3 workers | 287.6 s → 111.7 s (2.6×) | Versity at 32–41 % of its core with 3 workers [measured] |
+
+The year has no answer key (`--no-answers`; the key is computed in memory). Instead 1 and N workers were compared:
+Q05 results are identical in every setting, Q09 identical between the 1- and 3-worker pinned runs; the 4-thread run's
+Q09 has the same rows but a different hash after rounding means to 6 decimals, which fits floating-point summation
+order [inference; not checked further]. Per-core scaling holds at a year (2.5–2.6× at 3), slightly better than at a
+month, because the fixed start-up per worker is a smaller share [inference]. A year's backfill with today's
+close-day and one worker would take about 25 minutes at its month rate [arithmetic: 4.02 B ÷ 2.65 M rows/s].
 
 ## What this means for the stack
 
