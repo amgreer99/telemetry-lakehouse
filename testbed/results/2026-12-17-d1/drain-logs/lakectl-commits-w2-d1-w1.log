@@ -1,0 +1,42 @@
+03:08:40 ingest partition 1 from offset 0, batch timer 1 s
+03:08:40 commit conflict: partition 1, attempt 1: TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.
+03:08:40 commit: partition 1, 0.059 s, attempt 2
+03:08:40 batch: 5000 frames, 92774 rows, offsets to 4999
+03:08:41 commit: partition 1, 0.065 s, attempt 1
+03:08:41 batch: 5000 frames, 92793 rows, offsets to 9999
+03:08:41 commit: partition 1, 0.050 s, attempt 1
+03:08:41 batch: 5000 frames, 92752 rows, offsets to 14999
+03:08:41 commit: partition 1, 0.050 s, attempt 1
+03:08:41 batch: 5000 frames, 92793 rows, offsets to 19999
+03:08:41 commit: partition 1, 0.053 s, attempt 1
+03:08:41 batch: 5000 frames, 92774 rows, offsets to 24999
+03:08:41 commit: partition 1, 0.047 s, attempt 1
+03:08:41 batch: 5000 frames, 92774 rows, offsets to 29999
+03:08:42 commit: partition 1, 0.056 s, attempt 1
+03:08:42 batch: 5000 frames, 92793 rows, offsets to 34999
+03:08:42 commit: partition 1, 0.050 s, attempt 1
+03:08:42 batch: 5000 frames, 92754 rows, offsets to 39999
+03:08:42 commit: partition 1, 0.059 s, attempt 1
+03:08:42 batch: 5000 frames, 92793 rows, offsets to 44999
+03:08:42 commit: partition 1, 0.059 s, attempt 1
+03:08:42 batch: 5000 frames, 92774 rows, offsets to 49999
+03:08:42 commit: partition 1, 0.051 s, attempt 1
+03:08:42 batch: 5000 frames, 92793 rows, offsets to 54999
+03:08:43 commit: partition 1, 0.056 s, attempt 1
+03:08:43 batch: 5000 frames, 92752 rows, offsets to 59999
+03:08:43 commit: partition 1, 0.047 s, attempt 1
+03:08:43 batch: 5000 frames, 92793 rows, offsets to 64999
+03:08:43 commit: partition 1, 0.053 s, attempt 1
+03:08:43 batch: 5000 frames, 92774 rows, offsets to 69999
+03:08:43 commit: partition 1, 0.059 s, attempt 1
+03:08:43 batch: 5000 frames, 92774 rows, offsets to 74999
+03:08:43 commit: partition 1, 0.051 s, attempt 1
+03:08:43 batch: 5000 frames, 92793 rows, offsets to 79999
+03:08:43 commit: partition 1, 0.051 s, attempt 1
+03:08:44 batch: 5000 frames, 92754 rows, offsets to 84999
+03:08:44 commit: partition 1, 0.053 s, attempt 1
+03:08:44 batch: 5000 frames, 92793 rows, offsets to 89999
+03:08:44 commit: partition 1, 0.052 s, attempt 1
+03:08:44 batch: 5000 frames, 92774 rows, offsets to 94999
+03:08:45 commit: partition 1, 0.049 s, attempt 1
+03:08:45 batch: 2200 frames, 40826 rows, offsets to 97199

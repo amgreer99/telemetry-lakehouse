@@ -1,0 +1,23 @@
+03:09:26 ingest partition 2 from offset 0, batch timer 1 s
+03:09:27 commit: partition 2, 0.045 s, attempt 1
+03:09:27 batch: 5000 frames, 90000 rows, offsets to 4999
+03:09:27 commit: partition 2, 0.046 s, attempt 1
+03:09:27 batch: 5000 frames, 90000 rows, offsets to 9999
+03:09:27 commit: partition 2, 0.056 s, attempt 1
+03:09:27 batch: 5000 frames, 90000 rows, offsets to 14999
+03:09:27 commit conflict: partition 2, attempt 1: TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.
+03:09:28 commit conflict: partition 2, attempt 2: TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.
+03:09:28 commit: partition 2, 0.056 s, attempt 3
+03:09:28 batch: 5000 frames, 90000 rows, offsets to 19999
+03:09:28 commit conflict: partition 2, attempt 1: TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.
+03:09:28 commit conflict: partition 2, attempt 2: TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.
+03:09:28 commit: partition 2, 0.060 s, attempt 3
+03:09:28 batch: 5000 frames, 90000 rows, offsets to 24999
+03:09:29 commit: partition 2, 0.052 s, attempt 1
+03:09:29 batch: 5000 frames, 90000 rows, offsets to 29999
+03:09:29 commit: partition 2, 0.054 s, attempt 1
+03:09:29 batch: 5000 frames, 90000 rows, offsets to 34999
+03:09:29 commit: partition 2, 0.043 s, attempt 1
+03:09:29 batch: 5000 frames, 90000 rows, offsets to 39999
+03:09:30 commit: partition 2, 0.051 s, attempt 1
+03:09:30 batch: 3200 frames, 57600 rows, offsets to 43199

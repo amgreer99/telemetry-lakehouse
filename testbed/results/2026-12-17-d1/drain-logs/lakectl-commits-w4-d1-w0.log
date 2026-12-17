@@ -1,0 +1,20 @@
+03:09:25 ingest partition 0 from offset 0, batch timer 1 s
+03:09:26 commit: partition 0, 0.063 s, attempt 1
+03:09:26 batch: 5000 frames, 20000 rows, offsets to 4999
+03:09:26 commit: partition 0, 0.048 s, attempt 1
+03:09:26 batch: 5000 frames, 20000 rows, offsets to 9999
+03:09:26 commit: partition 0, 0.052 s, attempt 1
+03:09:26 batch: 5000 frames, 20000 rows, offsets to 14999
+03:09:26 commit: partition 0, 0.047 s, attempt 1
+03:09:26 batch: 5000 frames, 20000 rows, offsets to 19999
+03:09:26 commit: partition 0, 0.046 s, attempt 1
+03:09:26 batch: 5000 frames, 20000 rows, offsets to 24999
+03:09:26 commit: partition 0, 0.045 s, attempt 1
+03:09:26 batch: 5000 frames, 20000 rows, offsets to 29999
+03:09:27 commit conflict: partition 0, attempt 1: TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.
+03:09:27 commit: partition 0, 0.052 s, attempt 2
+03:09:27 batch: 5000 frames, 20000 rows, offsets to 34999
+03:09:27 commit: partition 0, 0.053 s, attempt 1
+03:09:27 batch: 5000 frames, 20000 rows, offsets to 39999
+03:09:28 commit: partition 0, 0.051 s, attempt 1
+03:09:28 batch: 3200 frames, 12800 rows, offsets to 43199

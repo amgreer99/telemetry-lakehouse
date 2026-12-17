@@ -19,6 +19,11 @@ DATA_PATH = f"s3://{BUCKET}/{SCOPE}/"  # DuckLake data path: catalog-managed tab
 
 TOPIC_RT = "tlm.rt"
 TOPIC_DICT = "tlm.dict"
+INGEST_PARTITION = int(os.environ.get("LAKECTL_PARTITION", "0"))   # partition of TOPIC_RT this writer owns
+FLUSH_S = float(os.environ.get("LAKECTL_FLUSH_S", "60"))          # live batch timer (ADR 0007: minute batches)
+COMMIT_RETRIES = int(os.environ.get("LAKECTL_COMMIT_RETRIES", "20"))
+MAX_ROWS = int(os.environ.get("LAKECTL_MAX_ROWS", "2000000"))              # a batch also closes at this many rows
+POLL_MAX = int(os.environ.get("LAKECTL_POLL_MAX", "5000"))               # frames per Kafka poll; a batch can close only between polls
 
 WRITER_DSN = f"dbname=lake host={PG_HOST} port={PG_PORT} user=lake_writer password=writer-demo"
 READER_DSN = f"dbname=lake host={PG_HOST} port={PG_PORT} user=lake_reader password=reader-demo"

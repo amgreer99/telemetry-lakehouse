@@ -1,0 +1,13 @@
+01:15:38 ingest partition 0 from offset 0, batch timer 5 s
+01:15:40 commit: partition 0, 0.059 s, attempt 1
+01:15:41 batch: 135000 frames, 2025004 rows, offsets to 134999
+01:15:43 commit: partition 0, 0.054 s, attempt 1
+01:15:43 batch: 135000 frames, 2024975 rows, offsets to 269999
+01:15:45 commit: partition 0, 0.048 s, attempt 1
+01:15:45 batch: 135000 frames, 2025019 rows, offsets to 404999
+01:15:47 commit: partition 0, 0.048 s, attempt 1
+01:15:47 batch: 135000 frames, 2025023 rows, offsets to 539999
+01:15:49 commit: partition 0, 0.055 s, attempt 1
+01:15:49 batch: 135000 frames, 2024975 rows, offsets to 674999
+01:15:55 commit: partition 0, 0.053 s, attempt 1
+01:15:55 batch: 59400 frames, 891004 rows, offsets to 734399

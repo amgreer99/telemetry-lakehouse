@@ -1,0 +1,75 @@
+03:07:52 ingest partition 0 from offset 0, batch timer 1 s
+03:07:53 commit: partition 0, 0.060 s, attempt 1
+03:07:53 batch: 5000 frames, 75008 rows, offsets to 4999
+03:07:53 commit: partition 0, 0.047 s, attempt 1
+03:07:53 batch: 5000 frames, 74991 rows, offsets to 9999
+03:07:53 commit: partition 0, 0.042 s, attempt 1
+03:07:53 batch: 5000 frames, 74980 rows, offsets to 14999
+03:07:53 commit: partition 0, 0.044 s, attempt 1
+03:07:53 batch: 5000 frames, 75004 rows, offsets to 19999
+03:07:53 commit: partition 0, 0.049 s, attempt 1
+03:07:53 batch: 5000 frames, 75008 rows, offsets to 24999
+03:07:53 commit: partition 0, 0.047 s, attempt 1
+03:07:53 batch: 5000 frames, 75030 rows, offsets to 29999
+03:07:54 commit: partition 0, 0.045 s, attempt 1
+03:07:54 batch: 5000 frames, 74984 rows, offsets to 34999
+03:07:54 commit: partition 0, 0.043 s, attempt 1
+03:07:54 batch: 5000 frames, 74980 rows, offsets to 39999
+03:07:54 commit: partition 0, 0.048 s, attempt 1
+03:07:54 batch: 5000 frames, 75030 rows, offsets to 44999
+03:07:54 commit: partition 0, 0.045 s, attempt 1
+03:07:54 batch: 5000 frames, 74989 rows, offsets to 49999
+03:07:54 commit: partition 0, 0.043 s, attempt 1
+03:07:54 batch: 5000 frames, 74984 rows, offsets to 54999
+03:07:54 commit: partition 0, 0.039 s, attempt 1
+03:07:54 batch: 5000 frames, 74980 rows, offsets to 59999
+03:07:55 commit: partition 0, 0.045 s, attempt 1
+03:07:55 batch: 5000 frames, 75030 rows, offsets to 64999
+03:07:55 commit: partition 0, 0.046 s, attempt 1
+03:07:55 batch: 5000 frames, 75008 rows, offsets to 69999
+03:07:55 commit: partition 0, 0.046 s, attempt 1
+03:07:55 batch: 5000 frames, 75010 rows, offsets to 74999
+03:07:55 commit: partition 0, 0.044 s, attempt 1
+03:07:55 batch: 5000 frames, 74980 rows, offsets to 79999
+03:07:55 commit: partition 0, 0.043 s, attempt 1
+03:07:55 batch: 5000 frames, 75004 rows, offsets to 84999
+03:07:55 commit: partition 0, 0.045 s, attempt 1
+03:07:55 batch: 5000 frames, 75008 rows, offsets to 89999
+03:07:55 commit: partition 0, 0.048 s, attempt 1
+03:07:55 batch: 5000 frames, 74991 rows, offsets to 94999
+03:07:56 commit: partition 0, 0.043 s, attempt 1
+03:07:56 batch: 5000 frames, 74980 rows, offsets to 99999
+03:07:56 commit: partition 0, 0.046 s, attempt 1
+03:07:56 batch: 5000 frames, 75004 rows, offsets to 104999
+03:07:56 commit: partition 0, 0.044 s, attempt 1
+03:07:56 batch: 5000 frames, 75008 rows, offsets to 109999
+03:07:56 commit: partition 0, 0.047 s, attempt 1
+03:07:56 batch: 5000 frames, 75030 rows, offsets to 114999
+03:07:56 commit: partition 0, 0.045 s, attempt 1
+03:07:56 batch: 5000 frames, 74984 rows, offsets to 119999
+03:07:56 commit: partition 0, 0.049 s, attempt 1
+03:07:56 batch: 5000 frames, 74980 rows, offsets to 124999
+03:07:57 commit: partition 0, 0.043 s, attempt 1
+03:07:57 batch: 5000 frames, 75030 rows, offsets to 129999
+03:07:57 commit: partition 0, 0.054 s, attempt 1
+03:07:57 batch: 5000 frames, 74989 rows, offsets to 134999
+03:07:57 commit: partition 0, 0.047 s, attempt 1
+03:07:57 batch: 5000 frames, 74984 rows, offsets to 139999
+03:07:57 commit: partition 0, 0.049 s, attempt 1
+03:07:57 batch: 5000 frames, 74980 rows, offsets to 144999
+03:07:57 commit: partition 0, 0.045 s, attempt 1
+03:07:57 batch: 5000 frames, 75030 rows, offsets to 149999
+03:07:57 commit: partition 0, 0.044 s, attempt 1
+03:07:57 batch: 5000 frames, 75008 rows, offsets to 154999
+03:07:58 commit: partition 0, 0.047 s, attempt 1
+03:07:58 batch: 5000 frames, 75010 rows, offsets to 159999
+03:07:58 commit: partition 0, 0.046 s, attempt 1
+03:07:58 batch: 5000 frames, 74980 rows, offsets to 164999
+03:07:58 commit: partition 0, 0.043 s, attempt 1
+03:07:58 batch: 5000 frames, 75004 rows, offsets to 169999
+03:07:58 commit: partition 0, 0.047 s, attempt 1
+03:07:58 batch: 5000 frames, 75008 rows, offsets to 174999
+03:07:58 commit: partition 0, 0.047 s, attempt 1
+03:07:58 batch: 5000 frames, 74991 rows, offsets to 179999
+03:07:59 commit: partition 0, 0.047 s, attempt 1
+03:07:59 batch: 3600 frames, 54001 rows, offsets to 183599

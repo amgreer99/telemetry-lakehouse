@@ -1,0 +1,30 @@
+# D1 ingest head-to-head (lakectl, 60 s batch timer, profile messy). SYNTHETIC DATA ONLY. Run with testbed/d1/run_d1.sh, which resets the stack first.
+round = "d1"
+out = "results/d1"
+timeout_s = 7200
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "tiny"
+seed = 0
+dir = "data/tiny-s0"
+
+[[stacks]]
+name = "lakectl-60s"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "catalog" }
+
+[[scenarios]]
+name = "kafka-messy-100x"
+kind = "stream"
+path = "kafka-frames"
+profile = "messy"
+pace = "speed:100"
+visible_timeout_s = 900
+repeats = 2
+[scenarios.sink]
+bootstrap = "localhost:29092"
+rt_topic = "tlm.rt"
+dict_topic = "tlm.dict"
