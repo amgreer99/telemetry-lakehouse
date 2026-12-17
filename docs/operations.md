@@ -6,7 +6,7 @@
 |---|---|
 | `./lake.sh up` | Builds images, starts the stack, loads missing history, prints URLs. `LAKE_NO_BUILD=1` skips the build |
 | `./lake.sh status` | Day states, row counts, live lag |
-| `./lake.sh test` | 12 end-to-end checks. `SKIP_NOTEBOOKS=1` skips the notebook runs |
+| `./lake.sh test` | 13 end-to-end checks. `SKIP_NOTEBOOKS=1` skips the notebook runs |
 | `./lake.sh logs [service]` | Follows logs |
 | `./lake.sh down` | Stops the stack. Data stays in Docker volumes; days missed while down are backfilled on the next `up` |
 | `./lake.sh reset` | Stops the stack and deletes everything |
@@ -49,6 +49,7 @@ If a reprocess dies after it starts writing, the catalog still holds the old fil
 | 8888, 2718 | JupyterLab, marimo |
 | 3000 | Dagster |
 | 8000 | MCP |
+| 2718 `/mcp/server` | marimo's MCP endpoint (experimental) |
 | 5433 | PostgreSQL |
 | 7070 | S3, direct (writers) |
 | 29092 | Kafka |

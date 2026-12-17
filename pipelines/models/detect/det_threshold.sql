@@ -1,4 +1,4 @@
-{{ config(materialized='incremental', incremental_strategy='delete+insert', unique_key='day', pre_hook="{{ stamp() }}",
+{{ config(materialized='incremental', incremental_strategy=var('incremental_strategy', 'delete+insert'), unique_key='day', pre_hook="{{ stamp() }}",
           tags=['detection'],
           meta={'recipe': 'duration-qualified threshold', 'channel': 'PWR_BUS_V', 'threshold': 29.2, 'gap_s': 3, 'debounce_s': 5, 'min_s': 30}) }}
 {% set v = ch('PWR_BUS_V') %}

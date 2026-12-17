@@ -20,7 +20,11 @@
    core = affected days plus the day before each; the model recomputes over [min(core) - 1 day, max(core) + 2 days)
    and keeps rows whose day is in core; delete+insert on `day` replaces exactly the core days. #}
 {% macro core_days(chans=none) -%}
-  {%- if is_incremental() -%}
+  {%- if var('backfill_from', none) -%}
+  {#- Backfill one slice of days [backfill_from, backfill_to), e.g. one worker of a parallel backfill (D3). The
+      day before and after still come in through core_input, so windows across a slice edge are the same. -#}
+  (SELECT unnest(range(TIMESTAMP '{{ var("backfill_from") }}', TIMESTAMP '{{ var("backfill_to") }}', INTERVAL 1 DAY)) AS d)
+  {%- elif is_incremental() -%}
   (SELECT DISTINCT d FROM (
      SELECT date_trunc('day', scet) AS d FROM {{ source('tlm', 'telemetry') }}
        WHERE {% if chans %}channel_id IN ({{ chans }}) AND {% endif %}loaded_at > {{ watermark() }}

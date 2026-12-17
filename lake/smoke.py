@@ -20,7 +20,7 @@ def check(name, fn):
         detail = fn()
         results.append((True, name, detail))
     except Exception as e:  # noqa: BLE001
-        results.append((False, name, f"{type(e).__name__}: {str(e).splitlines()[0][:200]}"))
+        results.append((False, name, f"{type(e).__name__}: {(str(e).splitlines() or [''])[0][:200]}"))
     print(("PASS " if results[-1][0] else "FAIL ") + f"{name}: {results[-1][2]}  ({time.time() - t:.1f}s)", flush=True)
 
 
@@ -152,10 +152,31 @@ def mcp_tools():
                 tools = [t.name for t in (await s.list_tools()).tools]
                 res = await s.call_tool("search_channels", {"text": "battery"})
                 bad = await s.call_tool("query", {"sql": "SELECT * FROM read_csv('/etc/passwd')"})
-                return tools, res, bad
-    tools, res, bad = asyncio.run(run())
+                rules = await s.get_prompt("lakekit_rules")
+                return tools, res, bad, rules
+    tools, res, bad, rules = asyncio.run(run())
     assert "read_channel" in tools and not res.is_error and bad.is_error
-    return f"{len(tools)} tools; search_channels ok; local file read refused"
+    assert "lakekit" in rules.messages[0].content.text
+    return f"{len(tools)} tools; search_channels ok; local file read refused; lakekit_rules prompt served"
+
+
+def python_channels():
+    import lakekit.derive as ld
+    from channels.batt_temp_rate import batt_temp_rate
+    from channels.batt_warming import batt_warming
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "channels"], cwd="/opt/lake", capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout.strip().splitlines()[-1]
+    d = today - dt.timedelta(days=2)
+    prod = ld.compare(con, batt_temp_rate, d, d + dt.timedelta(days=1), relation="lake.derived.batt_temp_rate")
+    assert prod["unmatched"] == 0 and prod["max_abs_diff"] < 1e-9, prod
+    ok, log = ld.build_dev(batt_warming)
+    assert ok, log.splitlines()[-1]
+    dev = ld.compare(lakekit.connect(write=True), batt_warming, d, d + dt.timedelta(days=1))
+    assert dev["unmatched"] == 0 and dev["max_abs_diff"] == 0, dev
+    cur = con.cursor().execute(f"SELECT count(*) FROM chan(['BATT_TEMP'], '{d}', '{d}'::DATE + 1)").fetchall()[0][0]
+    assert cur == 86400, cur
+    return (f"{r.stdout.strip().splitlines()[-1]}; BATT_TEMP_RATE production = preview ({prod['built_rows']:,} rows); "
+            f"BATT_WARMING dev build into me = preview; chan() works on a cursor")
 
 
 def notebooks():
@@ -165,13 +186,23 @@ def notebooks():
                            capture_output=True, text=True, timeout=600)
         assert r.returncode == 0, f"{nb}: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.returncode}"
         out.append(nb)
+    mdir = "/opt/lake/notebooks/marimo"
+    r = subprocess.run(["marimo", "check", "explore.py", "derive-a-channel.py", "battery-warming.py"], cwd=mdir,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, f"marimo check: {(r.stdout + r.stderr).strip()[-200:]}"
+    for nb in ["derive-a-channel.py", "battery-warming.py"]:     # as scripts: buttons stay unpressed, nothing is written
+        r = subprocess.run([sys.executable, nb], cwd=mdir, capture_output=True, text=True, timeout=600)
+        err = [x for x in r.stderr.splitlines() if "nanobind" not in x and "leaked" not in x]
+        assert r.returncode == 0, f"{nb}: {err[-1] if err else r.returncode}"
+        out.append(f"marimo/{nb}")
     return "executed without errors: " + ", ".join(out)
 
 
 for name, fn in [("history loaded", history), ("static-key read", static_key_read), ("live path", live_path),
                  ("catalog = static keys", catalog_vs_keys), ("dbt outputs", dbt_outputs),
                  ("reader role is read-only", reader_cannot_write), ("tile cache", tiles_cached), ("rollup tile", rollup_tile),
-                 ("live edge", live_edge), ("web UIs", web_pages), ("MCP server", mcp_tools), ("notebooks", notebooks)]:
+                 ("live edge", live_edge), ("web UIs", web_pages), ("MCP server", mcp_tools),
+                 ("Python derived channels", python_channels), ("notebooks", notebooks)]:
     if os.environ.get("SKIP_NOTEBOOKS") and name == "notebooks":
         continue
     check(name, fn)

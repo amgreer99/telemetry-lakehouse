@@ -1,0 +1,214 @@
+{
+ "job": "scan",
+ "label": "",
+ "dataset": "month-s0",
+ "dataset_rows": 330480000,
+ "workers": 4,
+ "threads": 1,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T01:01:39+00:00",
+ "synthetic": true,
+ "days": 30,
+ "scans": {
+  "Q05": [
+   {
+    "rep": 0,
+    "wall_s": 7.334,
+    "merge_s": 0.032,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     6.381,
+     6.224,
+     5.661,
+     5.477
+    ],
+    "worker_open_s": [
+     0.621,
+     0.706,
+     0.752,
+     0.752
+    ],
+    "rss_peak_mb": {
+     "w0": 271,
+     "w1": 275,
+     "w2": 282,
+     "w3": 254
+    },
+    "host_used_peak_gb": 2.46,
+    "postgres_cpu_pct_max": 0.0,
+    "postgres_cpu_pct_mean": 0.0,
+    "versity_cpu_pct_max": 52.39,
+    "versity_cpu_pct_mean": 52.4,
+    "apache_cpu_pct_max": 22.0,
+    "apache_cpu_pct_mean": 22.0
+   },
+   {
+    "rep": 1,
+    "wall_s": 7.354,
+    "merge_s": 0.023,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     6.3,
+     6.273,
+     5.728,
+     5.8
+    ],
+    "worker_open_s": [
+     0.782,
+     0.614,
+     0.709,
+     0.749
+    ],
+    "rss_peak_mb": {
+     "w0": 273,
+     "w1": 273,
+     "w2": 255,
+     "w3": 255
+    },
+    "host_used_peak_gb": 2.47,
+    "postgres_cpu_pct_max": 0.6,
+    "postgres_cpu_pct_mean": 0.3,
+    "versity_cpu_pct_max": 53.14,
+    "versity_cpu_pct_mean": 43.4,
+    "apache_cpu_pct_max": 28.97,
+    "apache_cpu_pct_mean": 19.8
+   },
+   {
+    "rep": 2,
+    "wall_s": 7.409,
+    "merge_s": 0.025,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     6.288,
+     6.53,
+     5.72,
+     5.525
+    ],
+    "worker_open_s": [
+     0.664,
+     0.536,
+     0.712,
+     0.696
+    ],
+    "rss_peak_mb": {
+     "w0": 271,
+     "w1": 299,
+     "w2": 293,
+     "w3": 253
+    },
+    "host_used_peak_gb": 2.44,
+    "postgres_cpu_pct_max": 6.85,
+    "postgres_cpu_pct_mean": 3.6,
+    "versity_cpu_pct_max": 54.06,
+    "versity_cpu_pct_mean": 51.5,
+    "apache_cpu_pct_max": 30.28,
+    "apache_cpu_pct_mean": 22.7
+   }
+  ],
+  "Q09": [
+   {
+    "rep": 0,
+    "wall_s": 9.258,
+    "merge_s": 0.002,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     8.327,
+     8.459,
+     7.374,
+     7.418
+    ],
+    "worker_open_s": [
+     0.719,
+     0.552,
+     0.694,
+     0.71
+    ],
+    "rss_peak_mb": {
+     "w0": 300,
+     "w1": 302,
+     "w2": 288,
+     "w3": 287
+    },
+    "host_used_peak_gb": 2.37,
+    "postgres_cpu_pct_max": 6.09,
+    "postgres_cpu_pct_mean": 5.2,
+    "versity_cpu_pct_max": 38.19,
+    "versity_cpu_pct_mean": 37.5,
+    "apache_cpu_pct_max": 29.14,
+    "apache_cpu_pct_mean": 19.9
+   },
+   {
+    "rep": 1,
+    "wall_s": 8.958,
+    "merge_s": 0.002,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     8.022,
+     7.994,
+     7.264,
+     7.261
+    ],
+    "worker_open_s": [
+     0.659,
+     0.706,
+     0.699,
+     0.799
+    ],
+    "rss_peak_mb": {
+     "w0": 303,
+     "w1": 303,
+     "w2": 287,
+     "w3": 289
+    },
+    "host_used_peak_gb": 2.4,
+    "postgres_cpu_pct_max": 4.82,
+    "postgres_cpu_pct_mean": 2.4,
+    "versity_cpu_pct_max": 36.14,
+    "versity_cpu_pct_mean": 21.6,
+    "apache_cpu_pct_max": 33.02,
+    "apache_cpu_pct_mean": 21.2
+   },
+   {
+    "rep": 2,
+    "wall_s": 9.243,
+    "merge_s": 0.002,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     8.028,
+     8.284,
+     7.476,
+     7.471
+    ],
+    "worker_open_s": [
+     0.694,
+     0.708,
+     0.629,
+     0.69
+    ],
+    "rss_peak_mb": {
+     "w0": 301,
+     "w1": 305,
+     "w2": 286,
+     "w3": 285
+    },
+    "host_used_peak_gb": 2.48,
+    "postgres_cpu_pct_max": 4.99,
+    "postgres_cpu_pct_mean": 2.5,
+    "versity_cpu_pct_max": 50.91,
+    "versity_cpu_pct_mean": 43.7,
+    "apache_cpu_pct_max": 34.72,
+    "apache_cpu_pct_mean": 22.1
+   }
+  ]
+ }
+}
