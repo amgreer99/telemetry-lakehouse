@@ -51,6 +51,7 @@ The object store is dashed amber because its location is an open decision ([D16]
 | [data](docs/data.md) | The simulated spacecraft and the events to find |
 | [reference](docs/reference.md) | Tables, macros, HTTP endpoints, MCP tools |
 | [testbed](docs/testbed.md) | The stack as the lakehouse-testbed baseline (demo D0): adapter, how to run it, results |
+| [d3-parallel-workers](docs/d3-parallel-workers.md) | Many DuckDB worker processes on one lake (demo D3): backfills, dbt slices, split scans, concurrent analysts |
 
 ## Scope
 

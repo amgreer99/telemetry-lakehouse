@@ -1,0 +1,160 @@
+{
+ "job": "scan",
+ "label": "",
+ "dataset": "month-s0",
+ "dataset_rows": 330480000,
+ "workers": 1,
+ "threads": 4,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T01:00:08+00:00",
+ "synthetic": true,
+ "days": 30,
+ "scans": {
+  "Q05": [
+   {
+    "rep": 0,
+    "wall_s": 6.624,
+    "merge_s": 0.028,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     6.02
+    ],
+    "worker_open_s": [
+     0.291
+    ],
+    "rss_peak_mb": {
+     "w0": 680
+    },
+    "host_used_peak_gb": 2.17,
+    "postgres_cpu_pct_max": 5.01,
+    "postgres_cpu_pct_mean": 5.0,
+    "versity_cpu_pct_max": 43.67,
+    "versity_cpu_pct_mean": 43.7,
+    "apache_cpu_pct_max": 19.77,
+    "apache_cpu_pct_mean": 19.8
+   },
+   {
+    "rep": 1,
+    "wall_s": 6.68,
+    "merge_s": 0.025,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     6.103
+    ],
+    "worker_open_s": [
+     0.296
+    ],
+    "rss_peak_mb": {
+     "w0": 651
+    },
+    "host_used_peak_gb": 2.23,
+    "postgres_cpu_pct_max": 7.01,
+    "postgres_cpu_pct_mean": 3.5,
+    "versity_cpu_pct_max": 48.92,
+    "versity_cpu_pct_mean": 43.8,
+    "apache_cpu_pct_max": 22.61,
+    "apache_cpu_pct_mean": 21.6
+   },
+   {
+    "rep": 2,
+    "wall_s": 6.542,
+    "merge_s": 0.027,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     5.938
+    ],
+    "worker_open_s": [
+     0.302
+    ],
+    "rss_peak_mb": {
+     "w0": 652
+    },
+    "host_used_peak_gb": 2.25,
+    "postgres_cpu_pct_max": 0.0,
+    "postgres_cpu_pct_mean": 0.0,
+    "versity_cpu_pct_max": 48.18,
+    "versity_cpu_pct_mean": 48.2,
+    "apache_cpu_pct_max": 22.48,
+    "apache_cpu_pct_mean": 22.5
+   }
+  ],
+  "Q09": [
+   {
+    "rep": 0,
+    "wall_s": 8.14,
+    "merge_s": 0.001,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     7.595
+    ],
+    "worker_open_s": [
+     0.299
+    ],
+    "rss_peak_mb": {
+     "w0": 662
+    },
+    "host_used_peak_gb": 2.23,
+    "postgres_cpu_pct_max": 4.95,
+    "postgres_cpu_pct_mean": 3.2,
+    "versity_cpu_pct_max": 37.09,
+    "versity_cpu_pct_mean": 36.0,
+    "apache_cpu_pct_max": 20.56,
+    "apache_cpu_pct_mean": 17.8
+   },
+   {
+    "rep": 1,
+    "wall_s": 8.142,
+    "merge_s": 0.001,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     7.612
+    ],
+    "worker_open_s": [
+     0.287
+    ],
+    "rss_peak_mb": {
+     "w0": 665
+    },
+    "host_used_peak_gb": 2.23,
+    "postgres_cpu_pct_max": 5.06,
+    "postgres_cpu_pct_mean": 2.5,
+    "versity_cpu_pct_max": 38.94,
+    "versity_cpu_pct_mean": 30.8,
+    "apache_cpu_pct_max": 16.17,
+    "apache_cpu_pct_mean": 15.9
+   },
+   {
+    "rep": 2,
+    "wall_s": 8.224,
+    "merge_s": 0.001,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     7.7
+    ],
+    "worker_open_s": [
+     0.284
+    ],
+    "rss_peak_mb": {
+     "w0": 660
+    },
+    "host_used_peak_gb": 2.22,
+    "postgres_cpu_pct_max": 5.12,
+    "postgres_cpu_pct_mean": 3.5,
+    "versity_cpu_pct_max": 40.69,
+    "versity_cpu_pct_mean": 36.7,
+    "apache_cpu_pct_max": 16.58,
+    "apache_cpu_pct_mean": 16.1
+   }
+  ]
+ }
+}

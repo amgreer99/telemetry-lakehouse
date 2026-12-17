@@ -1,0 +1,203 @@
+{
+ "job": "scan",
+ "label": "",
+ "dataset": "month-s0",
+ "dataset_rows": 330480000,
+ "workers": 3,
+ "threads": 1,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T02:06:51+00:00",
+ "pinned_cpus": "0,1,2",
+ "synthetic": true,
+ "days": 30,
+ "scans": {
+  "Q05": [
+   {
+    "rep": 0,
+    "wall_s": 8.856,
+    "merge_s": 0.036,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     7.214,
+     7.512,
+     7.696
+    ],
+    "worker_open_s": [
+     0.74,
+     1.055,
+     0.764
+    ],
+    "rss_peak_mb": {
+     "w0": 304,
+     "w1": 341,
+     "w2": 305
+    },
+    "host_used_peak_gb": 2.66,
+    "host_cpu_pct_mean": 85.2,
+    "postgres_cpu_pct_max": 4.32,
+    "postgres_cpu_pct_mean": 3.6,
+    "versity_cpu_pct_max": 37.75,
+    "versity_cpu_pct_mean": 37.1,
+    "apache_cpu_pct_max": 22.87,
+    "apache_cpu_pct_mean": 14.3
+   },
+   {
+    "rep": 1,
+    "wall_s": 9.432,
+    "merge_s": 0.03,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     7.718,
+     8.096,
+     8.533
+    ],
+    "worker_open_s": [
+     0.623,
+     0.892,
+     0.697
+    ],
+    "rss_peak_mb": {
+     "w0": 303,
+     "w1": 305,
+     "w2": 334
+    },
+    "host_used_peak_gb": 2.8,
+    "host_cpu_pct_mean": 85.5,
+    "postgres_cpu_pct_max": 0.0,
+    "postgres_cpu_pct_mean": 0.0,
+    "versity_cpu_pct_max": 36.69,
+    "versity_cpu_pct_mean": 27.3,
+    "apache_cpu_pct_max": 20.37,
+    "apache_cpu_pct_mean": 19.3
+   },
+   {
+    "rep": 2,
+    "wall_s": 8.778,
+    "merge_s": 0.026,
+    "correct": true,
+    "check": "20 rows match",
+    "worker_query_s": [
+     7.819,
+     7.177,
+     7.618
+    ],
+    "worker_open_s": [
+     0.713,
+     1.063,
+     0.716
+    ],
+    "rss_peak_mb": {
+     "w0": 336,
+     "w1": 303,
+     "w2": 306
+    },
+    "host_used_peak_gb": 2.98,
+    "host_cpu_pct_mean": 85.8,
+    "postgres_cpu_pct_max": 0.0,
+    "postgres_cpu_pct_mean": 0.0,
+    "versity_cpu_pct_max": 31.13,
+    "versity_cpu_pct_mean": 24.4,
+    "apache_cpu_pct_max": 26.34,
+    "apache_cpu_pct_mean": 19.9
+   }
+  ],
+  "Q09": [
+   {
+    "rep": 0,
+    "wall_s": 10.862,
+    "merge_s": 0.002,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     9.545,
+     9.679,
+     9.865
+    ],
+    "worker_open_s": [
+     0.685,
+     0.718,
+     0.732
+    ],
+    "rss_peak_mb": {
+     "w0": 333,
+     "w1": 334,
+     "w2": 335
+    },
+    "host_used_peak_gb": 3.08,
+    "host_cpu_pct_mean": 84.0,
+    "postgres_cpu_pct_max": 5.13,
+    "postgres_cpu_pct_mean": 2.6,
+    "versity_cpu_pct_max": 30.24,
+    "versity_cpu_pct_mean": 28.3,
+    "apache_cpu_pct_max": 28.78,
+    "apache_cpu_pct_mean": 22.2
+   },
+   {
+    "rep": 1,
+    "wall_s": 10.539,
+    "merge_s": 0.001,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     9.429,
+     9.624,
+     9.22
+    ],
+    "worker_open_s": [
+     0.588,
+     0.671,
+     0.657
+    ],
+    "rss_peak_mb": {
+     "w0": 333,
+     "w1": 333,
+     "w2": 335
+    },
+    "host_used_peak_gb": 3.17,
+    "host_cpu_pct_mean": 84.2,
+    "postgres_cpu_pct_max": 7.32,
+    "postgres_cpu_pct_mean": 3.7,
+    "versity_cpu_pct_max": 30.52,
+    "versity_cpu_pct_mean": 25.6,
+    "apache_cpu_pct_max": 22.99,
+    "apache_cpu_pct_mean": 17.6
+   },
+   {
+    "rep": 2,
+    "wall_s": 10.699,
+    "merge_s": 0.001,
+    "correct": true,
+    "check": "2,190 rows match",
+    "worker_query_s": [
+     9.518,
+     9.618,
+     8.836
+    ],
+    "worker_open_s": [
+     0.914,
+     0.644,
+     0.767
+    ],
+    "rss_peak_mb": {
+     "w0": 333,
+     "w1": 333,
+     "w2": 333
+    },
+    "host_used_peak_gb": 3.17,
+    "host_cpu_pct_mean": 84.3,
+    "postgres_cpu_pct_max": 15.04,
+    "postgres_cpu_pct_mean": 7.5,
+    "versity_cpu_pct_max": 25.2,
+    "versity_cpu_pct_mean": 24.1,
+    "apache_cpu_pct_max": 18.47,
+    "apache_cpu_pct_mean": 14.0
+   }
+  ]
+ }
+}
