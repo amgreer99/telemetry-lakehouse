@@ -12,5 +12,5 @@ for e in ("httpfs", "ducklake", "postgres_scanner"):
     c.execute(f"LOAD {e}")
 print(c.execute("SELECT extension_name, extension_version FROM duckdb_extensions() WHERE loaded").fetchall())
 PY
-ENV PYTHONPATH=/opt/lake/lake
+ENV PYTHONPATH=/opt/lake/lake:/opt/lake
 WORKDIR /opt/lake/lake

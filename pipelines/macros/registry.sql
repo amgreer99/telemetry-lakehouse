@@ -1,7 +1,7 @@
 {# on-run-end: publish every model tagged derived_channel into lake.ref.derived_channels, so displays, notebooks and
-   the MCP server can list derived channels next to raw ones. History is the DuckLake snapshot history. #}
+   the MCP server can list derived channels next to raw ones. Only the ops target publishes; dev builds stay private. History is the DuckLake snapshot history. #}
 {% macro register_derived_channels() %}
-  {%- if execute -%}
+  {%- if execute and target.name == 'ops' -%}
     {%- set rows = [] -%}
     {%- for n in graph.nodes.values() if n.resource_type == 'model' and 'derived_channel' in n.tags -%}
       {%- set m = n.config.meta -%}

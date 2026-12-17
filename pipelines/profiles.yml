@@ -1,4 +1,5 @@
 # ops: the deploy job's target. Read-write on the shared lake (PostgreSQL catalog role lake_writer).
+# dev: your sandbox (dbt build -s my_model --target dev). Shared lake read-only, output to your personal lake `me`.
 lake:
   target: ops
   outputs:
@@ -20,5 +21,28 @@ lake:
           alias: lake
           options: {data_path: "s3://lake/flight/", data_inlining_row_limit: 0}
       database: lake
+      schema: main
+      threads: 1
+    dev:
+      type: duckdb
+      path: ':memory:'
+      extensions: [httpfs, ducklake, postgres_scanner]
+      settings: {TimeZone: UTC}
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('S3_KEY', 'rootkey') }}"
+          secret: "{{ env_var('S3_SECRET', 'rootsecret123') }}"
+          endpoint: "{{ env_var('S3_ENDPOINT', '127.0.0.1:7070') }}"
+          url_style: path
+          use_ssl: false
+          region: us-east-1
+      attach:
+        - path: "ducklake:postgres:dbname=lake host={{ env_var('PG_HOST', '127.0.0.1') }} port={{ env_var('PG_PORT', '5433') }} user=lake_reader password=reader-demo"
+          alias: lake
+          read_only: true
+        - path: "ducklake:postgres:dbname=lake_{{ env_var('LAKE_USER', 'analyst1') }} host={{ env_var('PG_HOST', '127.0.0.1') }} port={{ env_var('PG_PORT', '5433') }} user={{ env_var('LAKE_USER', 'analyst1') }} password={{ env_var('LAKE_USER', 'analyst1') }}-demo"
+          alias: me
+          options: {data_path: "s3://lake/users/{{ env_var('LAKE_USER', 'analyst1') }}/", data_inlining_row_limit: 0}
+      database: me
       schema: main
       threads: 1

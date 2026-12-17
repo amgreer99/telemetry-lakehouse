@@ -19,6 +19,7 @@ x-lake: &lake
     - ./lake:/opt/lake/lake:ro
     - ./pipelines:/opt/lake/pipelines
     - ./notebooks:/opt/lake/notebooks
+    - ./channels:/opt/lake/channels
   networks: [lab]
   restart: unless-stopped
 
@@ -39,6 +40,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
       - ./postgres/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - ./postgres/mission_ops.sql:/docker-entrypoint-initdb.d/20-mission-ops.sql:ro
     ports: ["127.0.0.1:5433:5432"]
     healthcheck: {test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 40}
     networks: [lab]
@@ -122,6 +124,7 @@ services:
     volumes:
       - ./lake:/opt/lake/lake:ro
       - ./pipelines:/opt/lake/pipelines
+      - ./channels:/opt/lake/channels
       - dagster:/dagster
     ports: ["127.0.0.1:3000:3000"]
     depends_on: {init: {condition: service_completed_successfully}}
@@ -134,10 +137,17 @@ services:
     ports: ["127.0.0.1:8888:8888"]
     depends_on: {init: {condition: service_completed_successfully}, apache: {condition: service_started}}
 
-  marimo:              # marimo notebooks
+  marimo:              # marimo notebooks; AI panel and MCP endpoint for your own OpenAI-compatible agent (docs/howto.md)
     <<: *lake
     working_dir: /opt/lake/notebooks/marimo
-    command: ["marimo", "edit", "--host", "0.0.0.0", "--port", "2718", "--headless", "--no-token", "--skip-update-check", "/opt/lake/notebooks/marimo"]
+    environment:
+      <<: *lake-env
+      LAKE_AI_BASE_URL: ${LAKE_AI_BASE_URL:-}
+      LAKE_AI_API_KEY: ${LAKE_AI_API_KEY:-}
+      LAKE_AI_MODEL: ${LAKE_AI_MODEL:-}
+      LAKE_AI_MODE: ${LAKE_AI_MODE:-agent}
+    extra_hosts: ["host.docker.internal:host-gateway"]   # a model server on your machine, e.g. http://host.docker.internal:11434/v1
+    command: ["sh", "-c", "python -m lakekit.agent && exec marimo edit --host 0.0.0.0 --port 2718 --headless --no-token --skip-update-check --mcp=tools /opt/lake/notebooks/marimo"]
     ports: ["127.0.0.1:2718:2718"]
     depends_on: {init: {condition: service_completed_successfully}, apache: {condition: service_started}}
 

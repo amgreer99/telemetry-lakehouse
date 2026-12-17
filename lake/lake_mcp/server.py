@@ -11,6 +11,7 @@ local file access disabled and its configuration locked.
 import datetime as dt
 import sys
 import threading
+from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
@@ -29,7 +30,21 @@ server = MCPServer(
                   "Find channels with search_channels, read them with read_channel, and use list_passes, list_alarms and "
                   "list_detections for events. query() runs one read-only SQL statement: telemetry via "
                   "telem(channel_id, t0, t1) / chan(['NAME'], t0, t1) / rollup('NAME', t0, t1, '60s'|'1h'), catalog tables "
-                  "under lake.<schema>.<table> (tlm, ref, derived, detect, reports)."))
+                  "under lake.<schema>.<table> (tlm, ref, derived, detect, reports). To write notebook or derived-channel code "
+                  "for the user, read the lakekit_rules prompt (also the resource lake://rules)."))
+
+_RULES = (Path(lakekit.__file__).with_name("RULES.md")).read_text()
+
+
+@server.resource("lake://rules", name="lakekit_rules", mime_type="text/markdown",
+                 description="How to write lakekit / Narwhals / derived-channel code for this lake")
+def rules_resource() -> str:
+    return _RULES
+
+
+@server.prompt(name="lakekit_rules", description="Rules for writing lakekit, Narwhals and derived-channel code")
+def rules_prompt() -> str:
+    return _RULES
 
 
 def _rows(sql, params=None, limit=MAX_ROWS):
