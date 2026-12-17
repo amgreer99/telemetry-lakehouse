@@ -1,0 +1,13 @@
+[Unit]
+Description=Versity S3 gateway (POSIX backend)
+After=network-online.target
+
+[Service]
+User={{ lake_user }}
+EnvironmentFile=/etc/lake/lake.env
+ExecStart=/usr/local/bin/versitygw --port 127.0.0.1:7070 --access ${S3_KEY} --secret ${S3_SECRET} posix {{ s3_data }}
+Restart=on-failure
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

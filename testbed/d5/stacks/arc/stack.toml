@@ -1,0 +1,9 @@
+[stack]
+name = "Arc (vendor .deb: one binary + systemd unit)"
+kind = "product"
+versions = { arc = "26.09.3 -> 26.09.4" }
+notes = "Arc's own Debian package from its GitHub release: one 132 MB binary, a systemd unit, /etc/arc/arc.toml. Settings changed with a systemd drop-in (environment overrides), not by editing arc.toml, because the package does not mark arc.toml as a conffile and an upgrade replaces it. Port 8100 (as in D1/D2), auth off (localhost only), vendor telemetry off; otherwise vendor defaults, so hourly/daily compaction is on as shipped."
+
+[check]
+adapter = "arc-read"
+kwargs = { url = "http://127.0.0.1:8100" }

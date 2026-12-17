@@ -1,0 +1,202 @@
+# The example lakehouse on one data host under systemd, applied by Ansible (ADR 0020).   SYNTHETIC DATA ONLY.
+# A seed of the `lake-deploy` repository described in the wiki's architecture/deployment.md, written for demo D5
+# (deployment effort). Same service set as `./lake.sh d0-up`: PostgreSQL (DuckLake catalog), Versity (S3),
+# Kafka (single-process KRaft), Apache front door, lake-init (one-shot), lakectl ingest, live-edge, tile-service,
+# lake-mcp, JupyterLab. Every port is on 127.0.0.1.
+#
+#   ansible-playbook -i inventory.ini site.yml                 # against the data host over SSH
+#   ansible-playbook -c local -i localhost, site.yml           # on the host itself (what D5 times)
+#
+# The release tarball named by lake_release (versions.yml) must sit next to this playbook.
+- name: Telemetry lakehouse data host
+  hosts: all
+  become: true
+  vars:
+    lake_units:
+      - {name: lakectl-ingest, desc: "lake writer (Kafka -> live batches)", cmd: "python -m lakectl ingest", mem: 3G}
+      - {name: live-edge, desc: "live edge (SSE)", cmd: "uvicorn live_edge.app:app --host 127.0.0.1 --port 8082 --log-level warning", mem: 1G, cpu_weight: 8192, io_weight: 8192}
+      - {name: tile-service, desc: "tile service", cmd: "uvicorn tile_service.app:app --host 127.0.0.1 --port 8081 --log-level warning", mem: 2G, cpu_weight: 8192, io_weight: 8192}
+      - {name: lake-mcp, desc: "read-only MCP server", cmd: "python -m lake_mcp.server --http 8000", mem: 1G}
+      - {name: jupyter, desc: "JupyterLab (localhost only, no token)", cmd: "jupyter lab --ip 127.0.0.1 --port 8888 --no-browser --IdentityProvider.token= --ServerApp.password= --ServerApp.root_dir={{ lake_root }}/notebooks", mem: 4G, cwd: "{{ lake_root }}/notebooks"}
+  handlers:
+    - name: reload systemd
+      ansible.builtin.systemd: {daemon_reload: true}
+    - name: restart apache
+      ansible.builtin.service: {name: apache2, state: restarted}
+    - name: restart kafka
+      ansible.builtin.service: {name: kafka, state: restarted}
+    - name: restart lake units
+      ansible.builtin.service: {name: "{{ item.name }}", state: restarted}
+      loop: "{{ lake_units }}"
+  tasks:
+    # ------------------------------------------------------------------ packages and users
+    - name: OS packages
+      ansible.builtin.apt:
+        name: [python3-venv, "postgresql-{{ postgres_version }}", apache2, openjdk-21-jre-headless, acl]
+        update_cache: true
+        cache_valid_time: 3600
+    - name: service users
+      ansible.builtin.user: {name: "{{ item.name }}", system: true, home: "{{ item.home }}", shell: /usr/sbin/nologin}
+      loop:
+        - {name: "{{ lake_user }}", home: /var/lib/lake}
+        - {name: kafka, home: /var/lib/kafka-home}
+    - name: directories
+      ansible.builtin.file: {path: "{{ item.path }}", state: directory, owner: "{{ item.owner }}", mode: "0750"}
+      loop:
+        - {path: /var/lib/lake, owner: "{{ lake_user }}"}
+        - {path: "{{ s3_data }}", owner: "{{ lake_user }}"}
+        - {path: "{{ kafka_data }}", owner: kafka}
+        - {path: /var/log/kafka, owner: kafka}
+        - {path: /etc/lake, owner: root}
+
+    # ------------------------------------------------------------------ PostgreSQL: the DuckLake catalog
+    - name: PostgreSQL running
+      ansible.builtin.service: {name: postgresql, state: started, enabled: true}
+    # ------------------------------------------------------------------ the release (code, SQL, pipelines)
+    - name: lake root exists
+      ansible.builtin.file: {path: "{{ lake_root }}", state: directory}
+    - name: release unpacked into {{ lake_root }} (once per release name)
+      ansible.builtin.unarchive:
+        src: "{{ lake_release }}"
+        dest: "{{ lake_root }}"
+        owner: root
+        group: root
+        creates: "{{ lake_root }}/.release-{{ lake_release }}"
+      notify: restart lake units
+    - name: release marker
+      ansible.builtin.copy: {content: "{{ lake_release }}\n", dest: "{{ lake_root }}/.release-{{ lake_release }}"}
+    - name: lake user can write dbt's target/logs and notebooks
+      ansible.builtin.file: {path: "{{ lake_root }}/{{ item }}", state: directory, owner: "{{ lake_user }}", recurse: true}
+      loop: [pipelines, notebooks]
+    - name: catalog roles and databases (postgres/init.sql, once)
+      ansible.builtin.shell: |
+        set -e
+        if ! psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='lake_writer'" | grep -q 1; then
+          psql -v ON_ERROR_STOP=1 -q -f {{ lake_root }}/postgres/init.sql
+          echo created
+        fi
+        psql -q -f {{ lake_root }}/postgres/mission_ops.sql >/dev/null
+      become: true
+      become_user: postgres
+      register: pg_init
+      changed_when: "'created' in pg_init.stdout"
+
+    # ------------------------------------------------------------------ Python environment (same pins as the image)
+    - name: lake virtualenv with images/python/requirements.txt
+      ansible.builtin.pip:
+        requirements: "{{ lake_root }}/images/python/requirements.txt"
+        virtualenv: "{{ lake_venv }}"
+        virtualenv_command: python3 -m venv
+      notify: restart lake units
+    - name: DuckDB extensions from the PyPI repackages, installed for the lake user (as the image does)
+      ansible.builtin.shell: |
+        {{ lake_venv }}/bin/python - <<'PY'
+        import duckdb, glob, os
+        c = duckdb.connect()
+        here = os.path.dirname(duckdb.__file__)
+        for f in glob.glob(os.path.join(here, "..", "duckdb_extension_*", "extensions", "*", "*.duckdb_extension")):
+            c.execute(f"INSTALL '{f}'")
+        for e in ("httpfs", "ducklake", "postgres_scanner"):
+            c.execute(f"LOAD {e}")
+        PY
+      args: {creates: /var/lib/lake/.duckdb/extensions}
+      become: true
+      become_user: "{{ lake_user }}"
+      environment: {HOME: /var/lib/lake}
+
+    - name: /etc/lake/lake.env
+      ansible.builtin.template: {src: lake.env.j2, dest: /etc/lake/lake.env, owner: root, group: "{{ lake_user }}", mode: "0640"}
+      notify: restart lake units
+
+    # ------------------------------------------------------------------ Versity S3 gateway
+    - name: versitygw {{ versitygw_version }}
+      ansible.builtin.unarchive:
+        src: "https://github.com/versity/versitygw/releases/download/{{ versitygw_version }}/versitygw_{{ versitygw_version }}_Linux_x86_64.tar.gz"
+        dest: /opt
+        remote_src: true
+        creates: "/opt/versitygw_{{ versitygw_version }}_Linux_x86_64/versitygw"
+    - name: versitygw on PATH
+      ansible.builtin.file: {src: "/opt/versitygw_{{ versitygw_version }}_Linux_x86_64/versitygw", dest: /usr/local/bin/versitygw, state: link, force: true}
+    - name: versitygw unit
+      ansible.builtin.template: {src: versitygw.service.j2, dest: /etc/systemd/system/versitygw.service}
+      notify: reload systemd
+
+    # ------------------------------------------------------------------ Kafka, single-process KRaft
+    - name: Kafka {{ kafka_version }}
+      ansible.builtin.unarchive:
+        src: "https://archive.apache.org/dist/kafka/{{ kafka_version }}/kafka_{{ kafka_scala }}-{{ kafka_version }}.tgz"
+        dest: /opt
+        remote_src: true
+        creates: "/opt/kafka_{{ kafka_scala }}-{{ kafka_version }}/bin"
+    - name: /opt/kafka points at {{ kafka_version }}
+      ansible.builtin.file: {src: "/opt/kafka_{{ kafka_scala }}-{{ kafka_version }}", dest: /opt/kafka, state: link, force: true}
+      notify: restart kafka
+    - name: /etc/kafka/server.properties
+      block:
+        - ansible.builtin.file: {path: /etc/kafka, state: directory}
+        - ansible.builtin.template: {src: server.properties.j2, dest: /etc/kafka/server.properties}
+          notify: restart kafka
+    - name: format the KRaft log directory (once)
+      ansible.builtin.shell: /opt/kafka/bin/kafka-storage.sh format -t "$(/opt/kafka/bin/kafka-storage.sh random-uuid)" -c /etc/kafka/server.properties
+      args: {creates: "{{ kafka_data }}/meta.properties"}
+      become: true
+      become_user: kafka
+    - name: kafka unit
+      ansible.builtin.template: {src: kafka.service.j2, dest: /etc/systemd/system/kafka.service}
+      notify: reload systemd
+
+    # ------------------------------------------------------------------ Apache front door with Open MCT
+    - name: npm download directories
+      ansible.builtin.file: {path: "/opt/{{ item }}", state: directory}
+      loop: ["openmct-{{ openmct_version }}", "apache-arrow-{{ apache_arrow_js_version }}"]
+    - name: Open MCT and apache-arrow from npm (into their directories)
+      ansible.builtin.unarchive:
+        src: "https://registry.npmjs.org/{{ item.pkg }}/-/{{ item.pkg }}-{{ item.ver }}.tgz"
+        dest: "/opt/{{ item.pkg }}-{{ item.ver }}"
+        remote_src: true
+        creates: "/opt/{{ item.pkg }}-{{ item.ver }}/package"
+      loop:
+        - {pkg: openmct, ver: "{{ openmct_version }}"}
+        - {pkg: apache-arrow, ver: "{{ apache_arrow_js_version }}"}
+    - name: site files
+      ansible.builtin.shell: |
+        set -e
+        mkdir -p /var/www/lake/openmct/vendor /var/cache/apache2/tiles
+        cp -r {{ lake_root }}/images/apache/site/. /var/www/lake/
+        rm -rf /var/www/lake/openmct/dist && cp -r /opt/openmct-{{ openmct_version }}/package/dist /var/www/lake/openmct/dist
+        cp /opt/apache-arrow-{{ apache_arrow_js_version }}/package/Arrow.es2015.min.js /var/www/lake/openmct/vendor/
+        chown -R www-data:www-data /var/cache/apache2/tiles
+      changed_when: false
+    - name: Apache listens on 127.0.0.1:8080 only
+      ansible.builtin.copy: {content: "Listen 127.0.0.1:8080\n", dest: /etc/apache2/ports.conf}
+      notify: restart apache
+    - name: Apache modules
+      ansible.builtin.command: a2enmod -q proxy proxy_http cache cache_disk headers deflate setenvif env status
+      changed_when: false
+      notify: restart apache
+    - name: lake site
+      ansible.builtin.template: {src: lake-site.conf.j2, dest: /etc/apache2/sites-available/lake.conf}
+      notify: restart apache
+    - name: sites enabled
+      ansible.builtin.shell: a2dissite -q 000-default || true; a2ensite -q lake
+      changed_when: false
+      notify: restart apache
+
+    # ------------------------------------------------------------------ lake units
+    - name: lake-init unit
+      ansible.builtin.template: {src: lake-init.service.j2, dest: /etc/systemd/system/lake-init.service}
+      notify: reload systemd
+    - name: lake service units
+      ansible.builtin.template: {src: lake-unit.service.j2, dest: "/etc/systemd/system/{{ item.name }}.service"}
+      loop: "{{ lake_units }}"
+      notify: reload systemd
+    - ansible.builtin.meta: flush_handlers
+
+    - name: platform services running
+      ansible.builtin.service: {name: "{{ item }}", state: started, enabled: true}
+      loop: [postgresql, versitygw, kafka, apache2]
+    - name: lake-init done (bucket, topics, catalog, first dbt build)
+      ansible.builtin.service: {name: lake-init, state: started, enabled: true}
+    - name: lake services running
+      ansible.builtin.service: {name: "{{ item.name }}", state: started, enabled: true}
+      loop: "{{ lake_units }}"

@@ -1,0 +1,18 @@
+[Unit]
+Description=lake: {{ item.desc }}
+After=network-online.target lake-init.service
+Wants=lake-init.service
+
+[Service]
+User={{ lake_user }}
+EnvironmentFile=/etc/lake/lake.env
+WorkingDirectory={{ item.cwd | default(lake_root + '/lake') }}
+ExecStart={{ lake_venv }}/bin/{{ item.cmd }}
+Restart=on-failure
+RestartSec=3
+MemoryMax={{ item.mem }}
+CPUWeight={{ item.cpu_weight | default(100) }}
+IOWeight={{ item.io_weight | default(100) }}
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+[stack]
+name = "QuestDB open source (container)"
+kind = "product"
+versions = { questdb = "10.1.0 -> 10.2.0", docker = "Ubuntu docker.io 29.1" }
+notes = "One container, the path QuestDB's docs give for a single host. Copy root = the dataset directory so read_parquet() loads day files server-side; localhost only; default admin/quest credentials left as is (pgwire not used); vendor telemetry off."
+
+[check]
+adapter = "questdb"
+kwargs = { copy_root_host = "/home/user/data" }
