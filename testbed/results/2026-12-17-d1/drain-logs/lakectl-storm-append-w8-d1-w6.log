@@ -1,0 +1,145 @@
+03:40:06 ingest partition 6 from offset 0, batch timer 1 s
+03:40:07 commit: partition 6, 0.496 s, attempt 1
+03:40:07 batch: 300 frames, 1800 rows, offsets to 299
+03:40:07 commit: partition 6, 0.057 s, attempt 1
+03:40:07 batch: 300 frames, 1800 rows, offsets to 599
+03:40:07 commit: partition 6, 0.146 s, attempt 1
+03:40:07 batch: 300 frames, 1800 rows, offsets to 899
+03:40:07 commit: partition 6, 0.144 s, attempt 1
+03:40:07 batch: 300 frames, 1800 rows, offsets to 1199
+03:40:08 commit: partition 6, 0.339 s, attempt 1
+03:40:08 batch: 300 frames, 1800 rows, offsets to 1499
+03:40:08 commit: partition 6, 0.264 s, attempt 1
+03:40:08 batch: 300 frames, 1800 rows, offsets to 1799
+03:40:08 commit: partition 6, 0.045 s, attempt 1
+03:40:08 batch: 300 frames, 1800 rows, offsets to 2099
+03:40:08 commit: partition 6, 0.132 s, attempt 1
+03:40:08 batch: 300 frames, 1800 rows, offsets to 2399
+03:40:09 commit: partition 6, 0.685 s, attempt 1
+03:40:09 batch: 300 frames, 1800 rows, offsets to 2699
+03:40:13 commit: partition 6, 4.098 s, attempt 1
+03:40:13 batch: 300 frames, 1800 rows, offsets to 2999
+03:40:14 commit: partition 6, 0.876 s, attempt 1
+03:40:14 batch: 300 frames, 1800 rows, offsets to 3299
+03:40:14 commit: partition 6, 0.308 s, attempt 1
+03:40:14 batch: 300 frames, 1800 rows, offsets to 3599
+03:40:14 commit: partition 6, 0.039 s, attempt 1
+03:40:14 batch: 300 frames, 1800 rows, offsets to 3899
+03:40:14 commit: partition 6, 0.053 s, attempt 1
+03:40:14 batch: 300 frames, 1800 rows, offsets to 4199
+03:40:15 commit: partition 6, 0.130 s, attempt 1
+03:40:15 batch: 300 frames, 1800 rows, offsets to 4499
+03:40:15 commit: partition 6, 0.153 s, attempt 1
+03:40:15 batch: 300 frames, 1800 rows, offsets to 4799
+03:40:15 commit: partition 6, 0.039 s, attempt 1
+03:40:15 batch: 300 frames, 1800 rows, offsets to 5099
+03:40:15 commit: partition 6, 0.554 s, attempt 1
+03:40:15 batch: 300 frames, 1800 rows, offsets to 5399
+03:40:15 commit: partition 6, 0.045 s, attempt 1
+03:40:15 batch: 300 frames, 1800 rows, offsets to 5699
+03:40:16 commit: partition 6, 0.910 s, attempt 1
+03:40:16 batch: 300 frames, 1800 rows, offsets to 5999
+03:40:17 commit: partition 6, 0.170 s, attempt 1
+03:40:17 batch: 300 frames, 1800 rows, offsets to 6299
+03:40:18 commit: partition 6, 1.328 s, attempt 1
+03:40:18 batch: 300 frames, 1800 rows, offsets to 6599
+03:40:18 commit: partition 6, 0.045 s, attempt 1
+03:40:18 batch: 300 frames, 1800 rows, offsets to 6899
+03:40:19 commit: partition 6, 0.799 s, attempt 1
+03:40:19 batch: 300 frames, 1800 rows, offsets to 7199
+03:40:20 commit: partition 6, 1.279 s, attempt 1
+03:40:20 batch: 300 frames, 1800 rows, offsets to 7499
+03:40:21 commit: partition 6, 0.312 s, attempt 1
+03:40:21 batch: 300 frames, 1800 rows, offsets to 7799
+03:40:21 commit: partition 6, 0.153 s, attempt 1
+03:40:21 batch: 300 frames, 1800 rows, offsets to 8099
+03:40:21 commit: partition 6, 0.446 s, attempt 1
+03:40:21 batch: 300 frames, 1800 rows, offsets to 8399
+03:40:21 commit: partition 6, 0.132 s, attempt 1
+03:40:21 batch: 300 frames, 1800 rows, offsets to 8699
+03:40:22 commit: partition 6, 0.304 s, attempt 1
+03:40:22 batch: 300 frames, 1800 rows, offsets to 8999
+03:40:22 commit: partition 6, 0.122 s, attempt 1
+03:40:22 batch: 300 frames, 1800 rows, offsets to 9299
+03:40:22 commit: partition 6, 0.156 s, attempt 1
+03:40:22 batch: 300 frames, 1800 rows, offsets to 9599
+03:40:22 commit: partition 6, 0.158 s, attempt 1
+03:40:22 batch: 300 frames, 1800 rows, offsets to 9899
+03:40:22 commit: partition 6, 0.150 s, attempt 1
+03:40:22 batch: 300 frames, 1800 rows, offsets to 10199
+03:40:22 commit: partition 6, 0.040 s, attempt 1
+03:40:22 batch: 300 frames, 1800 rows, offsets to 10499
+03:40:27 commit: partition 6, 4.251 s, attempt 1
+03:40:27 batch: 300 frames, 1800 rows, offsets to 10799
+03:40:27 commit: partition 6, 0.045 s, attempt 1
+03:40:27 batch: 300 frames, 1800 rows, offsets to 11099
+03:40:28 commit: partition 6, 1.219 s, attempt 1
+03:40:28 batch: 300 frames, 1800 rows, offsets to 11399
+03:40:28 commit: partition 6, 0.062 s, attempt 1
+03:40:28 batch: 300 frames, 1800 rows, offsets to 11699
+03:40:28 commit: partition 6, 0.313 s, attempt 1
+03:40:28 batch: 300 frames, 1800 rows, offsets to 11999
+03:40:29 commit: partition 6, 0.156 s, attempt 1
+03:40:29 batch: 300 frames, 1800 rows, offsets to 12299
+03:40:29 commit: partition 6, 0.151 s, attempt 1
+03:40:29 batch: 300 frames, 1800 rows, offsets to 12599
+03:40:29 commit: partition 6, 0.138 s, attempt 1
+03:40:29 batch: 300 frames, 1800 rows, offsets to 12899
+03:40:29 commit: partition 6, 0.040 s, attempt 1
+03:40:29 batch: 300 frames, 1800 rows, offsets to 13199
+03:40:30 commit: partition 6, 0.821 s, attempt 1
+03:40:30 batch: 300 frames, 1800 rows, offsets to 13499
+03:40:30 commit: partition 6, 0.051 s, attempt 1
+03:40:30 batch: 300 frames, 1800 rows, offsets to 13799
+03:40:30 commit: partition 6, 0.151 s, attempt 1
+03:40:30 batch: 300 frames, 1800 rows, offsets to 14099
+03:40:30 commit: partition 6, 0.046 s, attempt 1
+03:40:30 batch: 300 frames, 1800 rows, offsets to 14399
+03:40:31 commit: partition 6, 0.688 s, attempt 1
+03:40:31 batch: 300 frames, 1800 rows, offsets to 14699
+03:40:32 commit: partition 6, 0.754 s, attempt 1
+03:40:32 batch: 300 frames, 1800 rows, offsets to 14999
+03:40:32 commit: partition 6, 0.052 s, attempt 1
+03:40:32 batch: 300 frames, 1800 rows, offsets to 15299
+03:40:32 commit: partition 6, 0.148 s, attempt 1
+03:40:32 batch: 300 frames, 1800 rows, offsets to 15599
+03:40:32 commit: partition 6, 0.048 s, attempt 1
+03:40:32 batch: 300 frames, 1800 rows, offsets to 15899
+03:40:32 commit: partition 6, 0.161 s, attempt 1
+03:40:32 batch: 300 frames, 1800 rows, offsets to 16199
+03:40:32 commit: partition 6, 0.172 s, attempt 1
+03:40:32 batch: 300 frames, 1800 rows, offsets to 16499
+03:40:32 commit: partition 6, 0.050 s, attempt 1
+03:40:32 batch: 300 frames, 1800 rows, offsets to 16799
+03:40:33 commit: partition 6, 0.143 s, attempt 1
+03:40:33 batch: 300 frames, 1800 rows, offsets to 17099
+03:40:33 commit: partition 6, 0.093 s, attempt 1
+03:40:33 batch: 300 frames, 1800 rows, offsets to 17399
+03:40:33 commit: partition 6, 0.047 s, attempt 1
+03:40:33 batch: 300 frames, 1800 rows, offsets to 17699
+03:40:33 commit: partition 6, 0.150 s, attempt 1
+03:40:33 batch: 300 frames, 1800 rows, offsets to 17999
+03:40:33 commit: partition 6, 0.049 s, attempt 1
+03:40:33 batch: 300 frames, 1800 rows, offsets to 18299
+03:40:33 commit: partition 6, 0.173 s, attempt 1
+03:40:33 batch: 300 frames, 1800 rows, offsets to 18599
+03:40:34 commit: partition 6, 0.775 s, attempt 1
+03:40:34 batch: 300 frames, 1800 rows, offsets to 18899
+03:40:34 commit: partition 6, 0.042 s, attempt 1
+03:40:34 batch: 300 frames, 1800 rows, offsets to 19199
+03:40:34 commit: partition 6, 0.125 s, attempt 1
+03:40:34 batch: 300 frames, 1800 rows, offsets to 19499
+03:40:34 commit: partition 6, 0.137 s, attempt 1
+03:40:34 batch: 300 frames, 1800 rows, offsets to 19799
+03:40:34 commit: partition 6, 0.037 s, attempt 1
+03:40:34 batch: 300 frames, 1800 rows, offsets to 20099
+03:40:35 commit: partition 6, 0.157 s, attempt 1
+03:40:35 batch: 300 frames, 1800 rows, offsets to 20399
+03:40:35 commit: partition 6, 0.043 s, attempt 1
+03:40:35 batch: 300 frames, 1800 rows, offsets to 20699
+03:40:35 commit: partition 6, 0.279 s, attempt 1
+03:40:35 batch: 300 frames, 1800 rows, offsets to 20999
+03:40:35 commit: partition 6, 0.044 s, attempt 1
+03:40:35 batch: 300 frames, 1800 rows, offsets to 21299
+03:40:35 commit: partition 6, 0.039 s, attempt 1
+03:40:35 batch: 300 frames, 1800 rows, offsets to 21599
