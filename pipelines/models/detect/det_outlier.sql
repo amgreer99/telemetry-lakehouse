@@ -1,4 +1,4 @@
-{{ config(materialized='incremental', incremental_strategy='delete+insert', unique_key='day', pre_hook="{{ stamp() }}",
+{{ config(materialized='incremental', incremental_strategy=var('incremental_strategy', 'delete+insert'), unique_key='day', pre_hook="{{ stamp() }}",
           tags=['detection'],
           meta={'recipe': 'rolling sigma envelope on residuals', 'channel': 'PWR_BUS_V', 'residual_min': 5, 'baseline_min': 360, 'n_sigma': 4}) }}
 {% set v = ch('PWR_BUS_V') %}

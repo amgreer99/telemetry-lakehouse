@@ -1,0 +1,200 @@
+{
+ "job": "close",
+ "label": "",
+ "dataset": "month-s0",
+ "dataset_rows": 330480000,
+ "workers": 1,
+ "threads": 4,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T00:58:01+00:00",
+ "synthetic": true,
+ "days": 30,
+ "rows": 330480000,
+ "wall_s": 124.53,
+ "rows_per_s": 2653784,
+ "correct": true,
+ "conflicts": 0,
+ "wasted_s": 0.0,
+ "workers_out": [
+  {
+   "worker": 0,
+   "days": 30,
+   "seconds": 123.501,
+   "conflicts": 0,
+   "wasted_s": 0.0,
+   "conflict_samples": [],
+   "per_day": [
+    {
+     "day": "2026-01-01",
+     "s": 3.946,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-02",
+     "s": 4.028,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-03",
+     "s": 4.049,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-04",
+     "s": 4.12,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-05",
+     "s": 4.108,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-06",
+     "s": 4.152,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-07",
+     "s": 4.221,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-08",
+     "s": 4.14,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-09",
+     "s": 4.068,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-10",
+     "s": 4.065,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-11",
+     "s": 4.131,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-12",
+     "s": 4.144,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-13",
+     "s": 4.001,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-14",
+     "s": 4.183,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-15",
+     "s": 4.213,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-16",
+     "s": 4.075,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-17",
+     "s": 4.076,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-18",
+     "s": 4.026,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-19",
+     "s": 4.118,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-20",
+     "s": 3.961,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-21",
+     "s": 4.262,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-22",
+     "s": 4.145,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-23",
+     "s": 4.36,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-24",
+     "s": 4.053,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-25",
+     "s": 4.06,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-26",
+     "s": 4.131,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-27",
+     "s": 4.169,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-28",
+     "s": 4.211,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-29",
+     "s": 4.157,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-30",
+     "s": 4.126,
+     "attempts": 1
+    }
+   ]
+  }
+ ],
+ "lake_rows": 330480000,
+ "telemetry_files": 300,
+ "snapshots": 88,
+ "day_states": {
+  "verified": 30
+ },
+ "rss_peak_mb": {
+  "w0": 2535
+ },
+ "host_used_peak_gb": 3.39,
+ "postgres_cpu_pct_max": 7.0,
+ "postgres_cpu_pct_mean": 2.3,
+ "versity_cpu_pct_max": 7.21,
+ "versity_cpu_pct_mean": 2.7,
+ "apache_cpu_pct_max": 0.2,
+ "apache_cpu_pct_mean": 0.1
+}

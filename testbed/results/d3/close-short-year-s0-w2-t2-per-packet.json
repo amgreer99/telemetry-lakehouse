@@ -1,0 +1,1884 @@
+{
+ "job": "close-short",
+ "label": "per-packet",
+ "dataset": "year-s0",
+ "dataset_rows": 4020840000,
+ "workers": 2,
+ "threads": 2,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T02:54:01+00:00",
+ "pinned_cpus": null,
+ "synthetic": true,
+ "days": 365,
+ "rows": 4020840000,
+ "wall_s": 1014.01,
+ "rows_per_s": 3965295,
+ "correct": true,
+ "conflicts": 0,
+ "wasted_s": 0,
+ "workers_out": [
+  {
+   "worker": 0,
+   "days": 183,
+   "seconds": 1012.499,
+   "conflicts": 0,
+   "per_day": [
+    {
+     "day": "2026-01-01",
+     "s": 5.429,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-03",
+     "s": 5.395,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-05",
+     "s": 5.717,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-07",
+     "s": 5.449,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-09",
+     "s": 5.507,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-11",
+     "s": 5.382,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-13",
+     "s": 5.656,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-15",
+     "s": 5.582,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-17",
+     "s": 5.531,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-19",
+     "s": 5.572,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-21",
+     "s": 5.726,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-23",
+     "s": 5.513,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-25",
+     "s": 5.449,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-27",
+     "s": 5.545,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-29",
+     "s": 5.442,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-31",
+     "s": 5.534,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-02",
+     "s": 5.283,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-04",
+     "s": 5.389,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-06",
+     "s": 5.541,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-08",
+     "s": 5.493,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-10",
+     "s": 5.559,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-12",
+     "s": 5.507,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-14",
+     "s": 5.342,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-16",
+     "s": 5.456,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-18",
+     "s": 5.372,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-20",
+     "s": 5.521,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-22",
+     "s": 5.59,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-24",
+     "s": 5.414,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-26",
+     "s": 5.317,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-28",
+     "s": 5.386,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-02",
+     "s": 5.449,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-04",
+     "s": 5.345,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-06",
+     "s": 5.398,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-08",
+     "s": 5.649,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-10",
+     "s": 5.344,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-12",
+     "s": 5.378,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-14",
+     "s": 5.475,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-16",
+     "s": 5.361,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-18",
+     "s": 5.374,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-20",
+     "s": 5.545,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-22",
+     "s": 5.523,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-24",
+     "s": 5.43,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-26",
+     "s": 5.528,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-28",
+     "s": 5.472,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-30",
+     "s": 5.523,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-01",
+     "s": 5.526,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-03",
+     "s": 5.372,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-05",
+     "s": 5.373,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-07",
+     "s": 5.605,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-09",
+     "s": 5.309,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-11",
+     "s": 5.427,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-13",
+     "s": 5.479,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-15",
+     "s": 5.466,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-17",
+     "s": 5.493,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-19",
+     "s": 5.474,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-21",
+     "s": 5.56,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-23",
+     "s": 5.405,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-25",
+     "s": 5.48,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-27",
+     "s": 5.406,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-29",
+     "s": 5.362,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-01",
+     "s": 5.448,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-03",
+     "s": 5.398,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-05",
+     "s": 5.377,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-07",
+     "s": 5.359,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-09",
+     "s": 5.5,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-11",
+     "s": 5.373,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-13",
+     "s": 5.451,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-15",
+     "s": 5.406,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-17",
+     "s": 5.221,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-19",
+     "s": 5.34,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-21",
+     "s": 5.427,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-23",
+     "s": 5.411,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-25",
+     "s": 5.407,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-27",
+     "s": 5.389,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-29",
+     "s": 5.383,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-31",
+     "s": 5.505,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-02",
+     "s": 5.429,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-04",
+     "s": 5.522,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-06",
+     "s": 5.425,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-08",
+     "s": 5.41,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-10",
+     "s": 5.302,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-12",
+     "s": 5.4,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-14",
+     "s": 5.475,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-16",
+     "s": 5.375,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-18",
+     "s": 5.253,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-20",
+     "s": 5.555,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-22",
+     "s": 5.442,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-24",
+     "s": 5.481,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-26",
+     "s": 5.512,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-28",
+     "s": 5.373,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-30",
+     "s": 5.434,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-02",
+     "s": 5.64,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-04",
+     "s": 5.604,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-06",
+     "s": 5.521,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-08",
+     "s": 5.543,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-10",
+     "s": 5.547,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-12",
+     "s": 5.459,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-14",
+     "s": 5.602,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-16",
+     "s": 5.708,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-18",
+     "s": 5.468,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-20",
+     "s": 5.566,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-22",
+     "s": 5.739,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-24",
+     "s": 5.529,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-26",
+     "s": 5.496,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-28",
+     "s": 5.623,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-30",
+     "s": 5.841,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-01",
+     "s": 5.698,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-03",
+     "s": 5.656,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-05",
+     "s": 5.571,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-07",
+     "s": 5.747,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-09",
+     "s": 5.655,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-11",
+     "s": 5.465,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-13",
+     "s": 5.667,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-15",
+     "s": 5.637,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-17",
+     "s": 5.811,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-19",
+     "s": 5.616,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-21",
+     "s": 5.684,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-23",
+     "s": 5.522,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-25",
+     "s": 5.496,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-27",
+     "s": 5.636,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-29",
+     "s": 5.638,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-31",
+     "s": 5.695,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-02",
+     "s": 5.457,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-04",
+     "s": 5.827,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-06",
+     "s": 5.608,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-08",
+     "s": 5.597,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-10",
+     "s": 5.832,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-12",
+     "s": 5.743,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-14",
+     "s": 5.647,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-16",
+     "s": 5.431,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-18",
+     "s": 5.502,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-20",
+     "s": 5.528,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-22",
+     "s": 5.496,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-24",
+     "s": 5.521,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-26",
+     "s": 5.576,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-28",
+     "s": 5.524,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-30",
+     "s": 5.345,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-02",
+     "s": 5.472,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-04",
+     "s": 5.626,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-06",
+     "s": 5.546,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-08",
+     "s": 5.546,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-10",
+     "s": 5.699,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-12",
+     "s": 5.74,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-14",
+     "s": 5.62,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-16",
+     "s": 5.701,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-18",
+     "s": 5.531,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-20",
+     "s": 5.73,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-22",
+     "s": 5.59,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-24",
+     "s": 5.521,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-26",
+     "s": 5.496,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-28",
+     "s": 5.447,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-30",
+     "s": 5.668,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-01",
+     "s": 5.734,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-03",
+     "s": 5.541,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-05",
+     "s": 5.686,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-07",
+     "s": 5.579,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-09",
+     "s": 5.568,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-11",
+     "s": 5.728,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-13",
+     "s": 5.659,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-15",
+     "s": 5.71,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-17",
+     "s": 5.584,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-19",
+     "s": 5.66,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-21",
+     "s": 5.669,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-23",
+     "s": 5.525,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-25",
+     "s": 5.598,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-27",
+     "s": 5.559,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-29",
+     "s": 5.548,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-01",
+     "s": 5.719,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-03",
+     "s": 5.67,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-05",
+     "s": 5.6,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-07",
+     "s": 5.644,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-09",
+     "s": 5.699,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-11",
+     "s": 5.706,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-13",
+     "s": 5.586,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-15",
+     "s": 5.556,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-17",
+     "s": 5.633,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-19",
+     "s": 5.739,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-21",
+     "s": 5.722,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-23",
+     "s": 6.195,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-25",
+     "s": 5.611,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-27",
+     "s": 5.67,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-29",
+     "s": 5.719,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-31",
+     "s": 5.114,
+     "commit_retries": 0
+    }
+   ]
+  },
+  {
+   "worker": 1,
+   "days": 182,
+   "seconds": 1005.737,
+   "conflicts": 0,
+   "per_day": [
+    {
+     "day": "2026-01-02",
+     "s": 5.536,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-04",
+     "s": 5.446,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-06",
+     "s": 5.345,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-08",
+     "s": 5.396,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-10",
+     "s": 5.458,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-12",
+     "s": 5.513,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-14",
+     "s": 5.554,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-16",
+     "s": 5.483,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-18",
+     "s": 5.466,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-20",
+     "s": 5.635,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-22",
+     "s": 5.57,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-24",
+     "s": 5.597,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-26",
+     "s": 5.476,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-28",
+     "s": 5.429,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-30",
+     "s": 5.536,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-01",
+     "s": 5.646,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-03",
+     "s": 5.335,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-05",
+     "s": 5.393,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-07",
+     "s": 5.563,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-09",
+     "s": 5.526,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-11",
+     "s": 5.514,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-13",
+     "s": 5.384,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-15",
+     "s": 5.406,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-17",
+     "s": 5.485,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-19",
+     "s": 5.418,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-21",
+     "s": 5.51,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-23",
+     "s": 5.484,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-25",
+     "s": 5.437,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-02-27",
+     "s": 5.351,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-01",
+     "s": 5.425,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-03",
+     "s": 5.327,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-05",
+     "s": 5.424,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-07",
+     "s": 5.466,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-09",
+     "s": 5.613,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-11",
+     "s": 5.437,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-13",
+     "s": 5.31,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-15",
+     "s": 5.338,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-17",
+     "s": 5.341,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-19",
+     "s": 5.432,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-21",
+     "s": 5.536,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-23",
+     "s": 5.362,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-25",
+     "s": 5.591,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-27",
+     "s": 5.436,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-29",
+     "s": 5.45,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-03-31",
+     "s": 5.549,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-02",
+     "s": 5.553,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-04",
+     "s": 5.508,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-06",
+     "s": 5.39,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-08",
+     "s": 5.407,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-10",
+     "s": 5.413,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-12",
+     "s": 5.411,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-14",
+     "s": 5.545,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-16",
+     "s": 5.526,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-18",
+     "s": 5.512,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-20",
+     "s": 5.415,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-22",
+     "s": 5.496,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-24",
+     "s": 5.346,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-26",
+     "s": 5.465,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-28",
+     "s": 5.42,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-04-30",
+     "s": 5.404,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-02",
+     "s": 5.404,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-04",
+     "s": 5.338,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-06",
+     "s": 5.363,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-08",
+     "s": 5.291,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-10",
+     "s": 5.285,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-12",
+     "s": 5.326,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-14",
+     "s": 5.429,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-16",
+     "s": 5.356,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-18",
+     "s": 5.295,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-20",
+     "s": 5.398,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-22",
+     "s": 5.365,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-24",
+     "s": 5.564,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-26",
+     "s": 5.405,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-28",
+     "s": 5.453,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-05-30",
+     "s": 5.434,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-01",
+     "s": 5.546,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-03",
+     "s": 5.516,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-05",
+     "s": 5.377,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-07",
+     "s": 5.37,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-09",
+     "s": 5.426,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-11",
+     "s": 5.422,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-13",
+     "s": 5.49,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-15",
+     "s": 5.473,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-17",
+     "s": 5.422,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-19",
+     "s": 5.373,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-21",
+     "s": 5.503,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-23",
+     "s": 5.457,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-25",
+     "s": 5.492,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-27",
+     "s": 5.442,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-06-29",
+     "s": 5.511,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-01",
+     "s": 5.426,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-03",
+     "s": 5.522,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-05",
+     "s": 5.651,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-07",
+     "s": 5.624,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-09",
+     "s": 5.424,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-11",
+     "s": 5.481,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-13",
+     "s": 5.475,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-15",
+     "s": 5.51,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-17",
+     "s": 5.572,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-19",
+     "s": 5.424,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-21",
+     "s": 5.441,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-23",
+     "s": 5.547,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-25",
+     "s": 5.57,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-27",
+     "s": 5.502,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-29",
+     "s": 5.796,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-07-31",
+     "s": 5.912,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-02",
+     "s": 5.726,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-04",
+     "s": 5.681,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-06",
+     "s": 5.547,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-08",
+     "s": 5.581,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-10",
+     "s": 5.554,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-12",
+     "s": 5.588,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-14",
+     "s": 5.731,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-16",
+     "s": 5.695,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-18",
+     "s": 5.696,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-20",
+     "s": 5.609,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-22",
+     "s": 5.619,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-24",
+     "s": 5.533,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-26",
+     "s": 5.589,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-28",
+     "s": 5.672,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-08-30",
+     "s": 5.727,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-01",
+     "s": 5.785,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-03",
+     "s": 5.735,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-05",
+     "s": 5.718,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-07",
+     "s": 5.554,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-09",
+     "s": 5.709,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-11",
+     "s": 5.82,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-13",
+     "s": 5.612,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-15",
+     "s": 5.689,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-17",
+     "s": 5.355,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-19",
+     "s": 5.422,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-21",
+     "s": 5.536,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-23",
+     "s": 5.606,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-25",
+     "s": 5.345,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-27",
+     "s": 5.382,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-09-29",
+     "s": 5.548,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-01",
+     "s": 5.399,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-03",
+     "s": 5.623,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-05",
+     "s": 5.452,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-07",
+     "s": 5.457,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-09",
+     "s": 5.62,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-11",
+     "s": 5.576,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-13",
+     "s": 5.57,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-15",
+     "s": 5.681,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-17",
+     "s": 5.662,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-19",
+     "s": 5.773,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-21",
+     "s": 5.595,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-23",
+     "s": 5.622,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-25",
+     "s": 5.357,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-27",
+     "s": 5.513,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-29",
+     "s": 5.459,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-10-31",
+     "s": 5.584,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-02",
+     "s": 5.626,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-04",
+     "s": 5.702,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-06",
+     "s": 5.708,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-08",
+     "s": 5.577,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-10",
+     "s": 5.577,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-12",
+     "s": 5.577,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-14",
+     "s": 5.58,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-16",
+     "s": 5.66,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-18",
+     "s": 5.636,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-20",
+     "s": 5.677,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-22",
+     "s": 5.562,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-24",
+     "s": 5.443,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-26",
+     "s": 5.581,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-28",
+     "s": 5.453,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-11-30",
+     "s": 5.433,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-02",
+     "s": 5.726,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-04",
+     "s": 5.468,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-06",
+     "s": 5.679,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-08",
+     "s": 5.538,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-10",
+     "s": 5.7,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-12",
+     "s": 5.589,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-14",
+     "s": 5.624,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-16",
+     "s": 5.496,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-18",
+     "s": 5.723,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-20",
+     "s": 5.791,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-22",
+     "s": 5.775,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-24",
+     "s": 5.954,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-26",
+     "s": 5.94,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-28",
+     "s": 5.694,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-12-30",
+     "s": 5.797,
+     "commit_retries": 0
+    }
+   ]
+  }
+ ],
+ "lake_rows": 4020840000,
+ "telemetry_files": 3650,
+ "snapshots": 393,
+ "day_states": {
+  "verified": 365
+ },
+ "rss_peak_mb": {
+  "w0": 3958,
+  "w1": 3971
+ },
+ "host_used_peak_gb": 8.8,
+ "host_cpu_pct_mean": 93.1,
+ "postgres_cpu_pct_max": 8.41,
+ "postgres_cpu_pct_mean": 2.1,
+ "versity_cpu_pct_max": 34.0,
+ "versity_cpu_pct_mean": 12.2,
+ "apache_cpu_pct_max": 0.58,
+ "apache_cpu_pct_mean": 0.2
+}

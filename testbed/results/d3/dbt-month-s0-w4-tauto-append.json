@@ -1,0 +1,111 @@
+{
+ "job": "dbt",
+ "label": "append",
+ "dataset": "month-s0",
+ "dataset_rows": 330480000,
+ "workers": 4,
+ "threads": null,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T01:08:31+00:00",
+ "synthetic": true,
+ "days": 30,
+ "models": [
+  "bus_power",
+  "alarms",
+  "det_outlier",
+  "det_threshold",
+  "det_trend_mk"
+ ],
+ "strategy": "append",
+ "refill": false,
+ "wall_s": 18.75,
+ "retries": 1,
+ "conflicts": 1,
+ "workers_out": [
+  {
+   "worker": 0,
+   "days": 8,
+   "first": "2026-01-01",
+   "last": "2026-01-08",
+   "seconds": 15.91,
+   "exit": 0,
+   "retries": 0,
+   "conflicts": 0,
+   "tail": ""
+  },
+  {
+   "worker": 1,
+   "days": 8,
+   "first": "2026-01-09",
+   "last": "2026-01-16",
+   "seconds": 15.9,
+   "exit": 0,
+   "retries": 0,
+   "conflicts": 0,
+   "tail": ""
+  },
+  {
+   "worker": 2,
+   "days": 7,
+   "first": "2026-01-17",
+   "last": "2026-01-23",
+   "seconds": 18.7,
+   "exit": 0,
+   "retries": 1,
+   "conflicts": 1,
+   "tail": ""
+  },
+  {
+   "worker": 3,
+   "days": 7,
+   "first": "2026-01-24",
+   "last": "2026-01-30",
+   "seconds": 18.69,
+   "exit": 0,
+   "retries": 0,
+   "conflicts": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "digest": {
+  "derived.bus_power": [
+   2592000,
+   "6996327844900658030"
+  ],
+  "derived.alarms": [
+   15705,
+   "17558315377481856482"
+  ],
+  "detect.det_outlier": [
+   206,
+   "9472817184650168867"
+  ],
+  "detect.det_threshold": [
+   110,
+   "9182558309000249430"
+  ],
+  "detect.det_trend_mk": [
+   106,
+   "16586737897965088356"
+  ]
+ },
+ "rss_peak_mb": {
+  "w0": 2612,
+  "w1": 2878,
+  "w2": 2617,
+  "w3": 2350
+ },
+ "host_used_peak_gb": 11.17,
+ "host_cpu_pct_mean": 84.5,
+ "postgres_cpu_pct_max": 6.6,
+ "postgres_cpu_pct_mean": 1.7,
+ "versity_cpu_pct_max": 79.23,
+ "versity_cpu_pct_mean": 22.2,
+ "apache_cpu_pct_max": 0.2,
+ "apache_cpu_pct_mean": 0.1
+}

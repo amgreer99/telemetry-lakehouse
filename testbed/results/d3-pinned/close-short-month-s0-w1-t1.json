@@ -1,0 +1,200 @@
+{
+ "job": "close-short",
+ "label": "",
+ "dataset": "month-s0",
+ "dataset_rows": 330480000,
+ "workers": 1,
+ "threads": 1,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T01:50:31+00:00",
+ "pinned_cpus": "0,1,2",
+ "synthetic": true,
+ "days": 30,
+ "rows": 330480000,
+ "wall_s": 373.37,
+ "rows_per_s": 885126,
+ "correct": true,
+ "conflicts": 0,
+ "wasted_s": 0,
+ "workers_out": [
+  {
+   "worker": 0,
+   "days": 30,
+   "seconds": 372.043,
+   "conflicts": 0,
+   "per_day": [
+    {
+     "day": "2026-01-01",
+     "s": 11.631,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-02",
+     "s": 11.637,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-03",
+     "s": 12.122,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-04",
+     "s": 11.892,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-05",
+     "s": 11.949,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-06",
+     "s": 11.824,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-07",
+     "s": 11.884,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-08",
+     "s": 12.015,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-09",
+     "s": 12.222,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-10",
+     "s": 12.073,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-11",
+     "s": 12.263,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-12",
+     "s": 11.875,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-13",
+     "s": 12.739,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-14",
+     "s": 12.712,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-15",
+     "s": 12.726,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-16",
+     "s": 12.329,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-17",
+     "s": 12.095,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-18",
+     "s": 12.34,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-19",
+     "s": 12.531,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-20",
+     "s": 12.236,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-21",
+     "s": 12.655,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-22",
+     "s": 13.271,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-23",
+     "s": 13.244,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-24",
+     "s": 12.738,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-25",
+     "s": 13.881,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-26",
+     "s": 13.353,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-27",
+     "s": 12.855,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-28",
+     "s": 12.666,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-29",
+     "s": 12.367,
+     "commit_retries": 0
+    },
+    {
+     "day": "2026-01-30",
+     "s": 11.922,
+     "commit_retries": 0
+    }
+   ]
+  }
+ ],
+ "lake_rows": 330480000,
+ "telemetry_files": 300,
+ "snapshots": 58,
+ "day_states": {
+  "verified": 30
+ },
+ "rss_peak_mb": {
+  "w0": 2411
+ },
+ "host_used_peak_gb": 3.66,
+ "host_cpu_pct_mean": 29.6,
+ "postgres_cpu_pct_max": 7.1,
+ "postgres_cpu_pct_mean": 2.0,
+ "versity_cpu_pct_max": 5.43,
+ "versity_cpu_pct_mean": 1.5,
+ "apache_cpu_pct_max": 0.38,
+ "apache_cpu_pct_mean": 0.1
+}

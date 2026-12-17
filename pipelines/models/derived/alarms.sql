@@ -1,4 +1,4 @@
-{{ config(materialized='incremental', incremental_strategy='delete+insert', unique_key='day', pre_hook="{{ stamp() }}") }}
+{{ config(materialized='incremental', incremental_strategy=var('incremental_strategy', 'delete+insert'), unique_key='day', pre_hook="{{ stamp() }}") }}
 -- Every alarm state change (0 none, 1 yellow, 2 red) of every channel that has limits or alarm states.
 -- "All alarms in a year" is answered from this table in under a second instead of scanning every file (D11).
 WITH alarmable AS (SELECT channel_id FROM {{ source('ref', 'channels') }}
