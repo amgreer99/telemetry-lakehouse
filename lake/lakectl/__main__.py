@@ -11,7 +11,9 @@ files; everything after that (dedup, day x packet files, rollups, one commit, li
 """
 import datetime as dt
 import os
+import shutil
 import sys
+import tempfile
 import time
 
 import boto3
@@ -96,6 +98,14 @@ def close_day(c, day, force=False, replay_sql=None, window=None):
     simulator; the testbed adapter passes the testbed's files instead (lake/testbed_adapter.py).
     window: (t0, t1) naive UTC timestamps when the replay covers only part of the day. Lake rows inside the window
     are dropped whatever their source (the replay overwrites that interval); rows outside it are kept.
+
+    The day is built one packet at a time, so memory is bounded by the largest packet, not the whole day (D0 measured
+    11.5 GB for one mission-density day held whole). Dedup partitions by (channel_id, scet) and a channel belongs to
+    one packet, so the files are the same as building the whole day at once.
+      1. Before the transaction: one streaming pass splits the replay and the lake's rows for the day into local
+         staging files by packet. The lake rows must be read here, before the DELETE below ends them.
+      2. In the transaction: end the day's files, then for each packet dedup its staging files and write its
+         day x packet file. Rollups are read back from those files.
     """
     st = c.execute("SELECT state FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, day]).fetchall()
     if st and st[0][0] in ("promoted", "verified") and not force:
@@ -104,43 +114,47 @@ def close_day(c, day, force=False, replay_sql=None, window=None):
     t = time.time()
     t0 = day_ms(day)
     load_dict_from_lake(c)
-    # replay (src 2) plus whatever realtime/C2-file rows are in live/ for the day; replay beats C2 file beats Kafka
-    c.execute(f"CREATE OR REPLACE TEMP TABLE rp AS {replay_sql or sim.rows_sql(t0, t0 + 86_400_000, src=2)}")
     if window:      # partial replay: keep every lake row outside the window, drop every lake row inside it
         keep, kp = "AND (scet < ?::TIMESTAMP OR scet >= ?::TIMESTAMP)", [day, day, *window]
     else:           # whole-day replay: keep the realtime and C2-file rows; the dedup below lets replay win
         keep, kp = "AND src < 2", [day, day]
-    c.execute(f"""CREATE OR REPLACE TEMP TABLE day_rows AS
-      SELECT u.*, d.packet FROM (
-        SELECT * EXCLUDE (packet) FROM rp
-        UNION ALL BY NAME
-        SELECT * FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY {keep}) u
-      JOIN sim_dict d USING (channel_id)
-      QUALIFY row_number() OVER (PARTITION BY channel_id, scet ORDER BY src DESC, loaded_at DESC) = 1""", kp)
-    n = c.execute("SELECT count(*) FROM day_rows").fetchall()[0][0]
-    packets = [r[0] for r in c.execute("SELECT DISTINCT packet FROM day_rows ORDER BY 1").fetchall()]
-    live_files = [r[0] for r in c.execute(f"""SELECT path FROM __ducklake_metadata_lake.ducklake_data_file
-                   WHERE end_snapshot IS NULL AND path LIKE '%/live/{config.DATASET}/day={day}/%'""").fetchall()]
-    c.execute("BEGIN")
-    catalog.commit_message(c, AUTHOR, f"close day {day}: {len(packets)} day x packet files, {n} rows" + (" (reprocess)" if force else ""))
-    # End the day's current files first (DuckLake ends whole files; no delete files). This must run before the
-    # files below are written: on a reprocess they overwrite the same keys, and the catalog still holds the old sizes.
-    c.execute("DELETE FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY", [day, day])
-    for tbl in ("rollup_60s", "rollup_1h"):
-        c.execute(f"DELETE FROM lake.tlm.{tbl} WHERE bucket >= ?::TIMESTAMP AND bucket < ?::TIMESTAMP + INTERVAL 1 DAY", [day, day])
-    paths = []
-    for p in packets:
-        k = keys.day_key(day, p)
-        c.execute(f"""COPY (SELECT * EXCLUDE (packet) FROM day_rows WHERE packet = {p} ORDER BY channel_id, scet)
-                      TO '{k}' ({PARQUET})""")
-        paths.append(k)
-    k60, k1h = write_rollups(c, "day_rows", day)
-    for k in paths:
-        catalog.register(c, k)
-    catalog.register(c, k60, "rollup_60s")
-    catalog.register(c, k1h, "rollup_1h")
-    set_day_state(c, day, "promoted", len(paths), n)
-    c.execute("COMMIT")
+    stage = tempfile.mkdtemp(prefix=f"close-{day}-", dir=config.CLOSE_STAGE_DIR)
+    try:
+        # 1. replay (src 2) plus whatever realtime/C2-file rows are in live/ for the day, split by packet
+        c.execute(f"""COPY (
+          SELECT u.*, d.packet FROM (
+            SELECT * EXCLUDE (packet) FROM ({replay_sql or sim.rows_sql(t0, t0 + 86_400_000, src=2)})
+            UNION ALL BY NAME
+            SELECT * FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY {keep}) u
+          JOIN sim_dict d USING (channel_id))
+          TO '{stage}' (FORMAT parquet, COMPRESSION zstd, PARTITION_BY (packet), WRITE_PARTITION_COLUMNS false)""", kp)
+        packets = sorted(int(e.split("=", 1)[1]) for e in os.listdir(stage) if e.startswith("packet="))
+        live_files = [r[0] for r in c.execute(f"""SELECT path FROM __ducklake_metadata_lake.ducklake_data_file
+                       WHERE end_snapshot IS NULL AND path LIKE '%/live/{config.DATASET}/day={day}/%'""").fetchall()]
+        c.execute("BEGIN")
+        # End the day's current files first (DuckLake ends whole files; no delete files). This must run before the
+        # files below are written: on a reprocess they overwrite the same keys, and the catalog still holds the old sizes.
+        c.execute("DELETE FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY", [day, day])
+        for tbl in ("rollup_60s", "rollup_1h"):
+            c.execute(f"DELETE FROM lake.tlm.{tbl} WHERE bucket >= ?::TIMESTAMP AND bucket < ?::TIMESTAMP + INTERVAL 1 DAY", [day, day])
+        # 2. one packet at a time: replay beats C2 file beats Kafka
+        paths, n = [], 0
+        for p in packets:
+            k = keys.day_key(day, p)
+            n += c.execute(f"""COPY (SELECT * FROM read_parquet('{stage}/packet={p}/*.parquet', hive_partitioning = false)
+                  QUALIFY row_number() OVER (PARTITION BY channel_id, scet ORDER BY src DESC, loaded_at DESC) = 1
+                  ORDER BY channel_id, scet) TO '{k}' ({PARQUET})""").fetchall()[0][0]
+            paths.append(k)
+        k60, k1h = write_rollups(c, f"read_parquet({paths!r})" if paths else "(FROM lake.tlm.telemetry LIMIT 0)", day)
+        catalog.commit_message(c, AUTHOR, f"close day {day}: {len(paths)} day x packet files, {n} rows" + (" (reprocess)" if force else ""))
+        for k in paths:
+            catalog.register(c, k)
+        catalog.register(c, k60, "rollup_60s")
+        catalog.register(c, k1h, "rollup_1h")
+        set_day_state(c, day, "promoted", len(paths), n)
+        c.execute("COMMIT")
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
     # only after the commit: remove the live batches from the store (never catalog cleanup on telemetry)
     if live_files:
         cl = s3()

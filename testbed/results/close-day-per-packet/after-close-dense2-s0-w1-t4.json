@@ -1,0 +1,44 @@
+{
+ "job": "close",
+ "label": "",
+ "dataset": "dense2-s0",
+ "dataset_rows": 421200000,
+ "workers": 1,
+ "threads": 4,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T23:20:26+00:00",
+ "pinned_cpus": null,
+ "synthetic": true,
+ "days": 2,
+ "rows": 421200000,
+ "wall_s": 88.94,
+ "rows_per_s": 4735822,
+ "correct": false,
+ "conflicts": 0,
+ "wasted_s": 0,
+ "workers_out": [
+  {
+   "worker": 0,
+   "error": "InvalidInputException: Invalid Input Error: Column \"packet\" exists in file \"s3://lake/flight/telemetry/flight/day=2026-01-01/packet=001/data.parquet\" but was not found in table \"telemetry\"\n* Set ignore_extra_columns => true to add the file anyway"
+  }
+ ],
+ "lake_rows": 0,
+ "telemetry_files": 0,
+ "snapshots": 30,
+ "day_states": {},
+ "rss_peak_mb": {
+  "w0": 1437
+ },
+ "host_used_peak_gb": 2.45,
+ "host_cpu_pct_mean": 92.7,
+ "postgres_cpu_pct_max": 7.77,
+ "postgres_cpu_pct_mean": 2.2,
+ "versity_cpu_pct_max": 36.44,
+ "versity_cpu_pct_mean": 3.3,
+ "apache_cpu_pct_max": 0.2,
+ "apache_cpu_pct_mean": 0.1
+}
