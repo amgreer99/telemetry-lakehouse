@@ -204,6 +204,11 @@ All [inference] from the measurements above:
    every core. Splitting pays when it adds machines (pinned runs: 2.2–2.9× at 3) or bounds memory.
 5. **No job here needed a cluster engine.** The catalog never went above 3 % CPU; the next limit is the store path
    and then the host count.
+6. **The catalog's own ceiling is far away for batch work.** Demo D1 measured about 15 commits/s in total on this box
+   with 1–8 lakectl writers committing small batches as fast as they could; extra writers queue (commit max 7–9 s)
+   rather than fail, once the writer's `ops.kafka_offsets` bookkeeping was made append-only for the same reason as
+   `ops.day_state` here [measured, D1, testbed/results/2026-12-17-d1/]. A year's backfill makes about one commit per
+   day closed, so it uses a tiny fraction of that [arithmetic].
 
 ## Not covered
 
