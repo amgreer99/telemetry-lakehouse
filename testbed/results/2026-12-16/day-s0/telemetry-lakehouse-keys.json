@@ -1,0 +1,119 @@
+{
+  "adapter": "telemetry-lakehouse-keys",
+  "read": "keys",
+  "data": "/home/user/data/day-s0",
+  "tier": "day",
+  "content_sha256": [
+    "22d7ea29bc5754cb165f0dc3e505c0a789ad2e10a5f6b966c39d8e5c7c7d303c"
+  ],
+  "dataset_id": "6c02286cbd82b39b95026337bec5e3c30013cd245b069e7d86acc720333406f5",
+  "model_version": "1.0.0",
+  "testbed_version": "0.1.0",
+  "host": "vm",
+  "cpus": 4,
+  "at": "2026-12-16T21:24:03Z",
+  "load": {
+    "skipped": true,
+    "rows": 11016000,
+    "seconds": 4.364745140075684,
+    "wall_s": 0.392
+  },
+  "connect_s": 0.2995,
+  "stats_after_load": {
+    "telemetry_closed_files": 10,
+    "telemetry_closed_bytes": 16255716,
+    "telemetry_closed_rows": 11016000,
+    "telemetry_live_files": 0,
+    "telemetry_live_bytes": 0,
+    "telemetry_live_rows": 0,
+    "rollups_files": 2,
+    "rollups_bytes": 3128831,
+    "rollups_rows": 238632,
+    "snapshots": 31,
+    "containers": 9,
+    "container_mem": {
+      "lakectl": "67.27MiB",
+      "jupyter": "73.61MiB",
+      "live-edge": "31.72MiB",
+      "lake-mcp": "76.85MiB",
+      "tile-service": "62.97MiB",
+      "apache": "8.32MiB",
+      "postgres": "61.14MiB",
+      "kafka": "313MiB",
+      "versity": "32.81MiB"
+    }
+  },
+  "visible_until_ms": 1767311999959,
+  "queries": {
+    "Q01": {
+      "name": "raw_window",
+      "passed_all": true,
+      "check": "21,600 rows match",
+      "cold_s": 0.0138,
+      "warm_median_s": 0.0135
+    },
+    "Q02": {
+      "name": "multi_channel_window",
+      "passed_all": true,
+      "check": "18,000 rows match",
+      "cold_s": 0.0236,
+      "warm_median_s": 0.021
+    },
+    "Q03": {
+      "name": "downsample_m4",
+      "passed_all": true,
+      "check": "1,440 rows match",
+      "cold_s": 0.0326,
+      "warm_median_s": 0.0169
+    },
+    "Q04": {
+      "name": "latest_asof",
+      "passed_all": true,
+      "check": "163 rows match",
+      "cold_s": 0.1232,
+      "warm_median_s": 0.0714
+    },
+    "Q05": {
+      "name": "alarm_counts",
+      "passed_all": true,
+      "check": "16 rows match",
+      "cold_s": 0.1478,
+      "warm_median_s": 0.1464
+    },
+    "Q06": {
+      "name": "state_transitions",
+      "passed_all": true,
+      "check": "12 rows match",
+      "cold_s": 0.0369,
+      "warm_median_s": 0.0365
+    },
+    "Q07": {
+      "name": "condition_intervals",
+      "passed_all": true,
+      "check": "7 rows match",
+      "cold_s": 0.025,
+      "warm_median_s": 0.0256
+    },
+    "Q08": {
+      "name": "pass_summary",
+      "passed_all": true,
+      "check": "5 rows match",
+      "cold_s": 0.0611,
+      "warm_median_s": 0.0504
+    },
+    "Q09": {
+      "name": "daily_channel_stats",
+      "passed_all": true,
+      "check": "73 rows match",
+      "cold_s": 0.2207,
+      "warm_median_s": 0.2194
+    },
+    "Q10": {
+      "name": "derived_bus_power",
+      "passed_all": true,
+      "check": "24 rows match",
+      "cold_s": 0.0292,
+      "warm_median_s": 0.0296
+    }
+  }
+}

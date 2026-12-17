@@ -89,8 +89,14 @@ def set_day_state(c, day, state, files, rows):
     c.execute("INSERT INTO lake.ops.day_state VALUES (?, ?, ?, ?, ?, now())", [config.DATASET, day, state, files, rows])
 
 
-def close_day(c, day, force=False):
-    """Replay closes the day (D7)."""
+def close_day(c, day, force=False, replay_sql=None, window=None):
+    """Replay closes the day (D7).
+
+    replay_sql: SQL returning the replay's rows in the telemetry schema (src = 2). The default is the deterministic
+    simulator; the testbed adapter passes the testbed's files instead (lake/testbed_adapter.py).
+    window: (t0, t1) naive UTC timestamps when the replay covers only part of the day. Lake rows inside the window
+    are dropped whatever their source (the replay overwrites that interval); rows outside it are kept.
+    """
     st = c.execute("SELECT state FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, day]).fetchall()
     if st and st[0][0] in ("promoted", "verified") and not force:
         log(f"{day} already {st[0][0]}; skip (use --force to reprocess in place)")
@@ -99,14 +105,18 @@ def close_day(c, day, force=False):
     t0 = day_ms(day)
     load_dict_from_lake(c)
     # replay (src 2) plus whatever realtime/C2-file rows are in live/ for the day; replay beats C2 file beats Kafka
-    c.execute(f"CREATE OR REPLACE TEMP TABLE rp AS {sim.rows_sql(t0, t0 + 86_400_000, src=2)}")
+    c.execute(f"CREATE OR REPLACE TEMP TABLE rp AS {replay_sql or sim.rows_sql(t0, t0 + 86_400_000, src=2)}")
+    if window:      # partial replay: keep every lake row outside the window, drop every lake row inside it
+        keep, kp = "AND (scet < ?::TIMESTAMP OR scet >= ?::TIMESTAMP)", [day, day, *window]
+    else:           # whole-day replay: keep the realtime and C2-file rows; the dedup below lets replay win
+        keep, kp = "AND src < 2", [day, day]
     c.execute(f"""CREATE OR REPLACE TEMP TABLE day_rows AS
       SELECT u.*, d.packet FROM (
         SELECT * EXCLUDE (packet) FROM rp
         UNION ALL BY NAME
-        SELECT * FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY AND src < 2) u
+        SELECT * FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY {keep}) u
       JOIN sim_dict d USING (channel_id)
-      QUALIFY row_number() OVER (PARTITION BY channel_id, scet ORDER BY src DESC, loaded_at DESC) = 1""", [day, day])
+      QUALIFY row_number() OVER (PARTITION BY channel_id, scet ORDER BY src DESC, loaded_at DESC) = 1""", kp)
     n = c.execute("SELECT count(*) FROM day_rows").fetchall()[0][0]
     packets = [r[0] for r in c.execute("SELECT DISTINCT packet FROM day_rows ORDER BY 1").fetchall()]
     live_files = [r[0] for r in c.execute(f"""SELECT path FROM __ducklake_metadata_lake.ducklake_data_file
@@ -268,7 +278,7 @@ def ingest():
                 log("kafka error", m.error()); continue
             d = frames.decode(m.value(), layouts)
             if d is None:                       # unknown layout: park it and reload the dictionary, never guess
-                parked.append(m); layouts = load_layouts(); continue
+                parked.append(m); layouts = load_layouts(); load_dict_from_lake(c); continue   # new layouts may mean a new dictionary
             lay, scet, dn, eu = d
             ert = m.timestamp()[1]
             buf.append((lay.cids, scet, ert, dn, eu, lay.dict_version))

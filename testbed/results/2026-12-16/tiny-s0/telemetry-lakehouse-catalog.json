@@ -1,0 +1,128 @@
+{
+  "adapter": "telemetry-lakehouse-catalog",
+  "read": "catalog",
+  "data": "/home/user/data/tiny-s0",
+  "tier": "tiny",
+  "content_sha256": [
+    "addd090b41ca5cf34f737774c1ff190d96f7dd7d753095dc7c4ae435135f9884"
+  ],
+  "dataset_id": "b962d139c80c9a7c1a875366db4b739df0dfd195ae397a0304154d006b28497c",
+  "model_version": "1.0.0",
+  "testbed_version": "0.1.0",
+  "host": "vm",
+  "cpus": 4,
+  "at": "2026-12-16T21:23:14Z",
+  "load": {
+    "skipped": false,
+    "rows": 2754000,
+    "days": 1,
+    "seconds": 1.668,
+    "reference_seconds": 0.085,
+    "rows_per_s": 1651391,
+    "per_day": [
+      {
+        "day": "2026-01-01",
+        "seconds": 1.569
+      }
+    ],
+    "wall_s": 2.507
+  },
+  "connect_s": 0.2778,
+  "stats_after_load": {
+    "telemetry_closed_files": 10,
+    "telemetry_closed_bytes": 9630127,
+    "telemetry_closed_rows": 2754000,
+    "telemetry_live_files": 0,
+    "telemetry_live_bytes": 0,
+    "telemetry_live_rows": 0,
+    "rollups_files": 2,
+    "rollups_bytes": 898404,
+    "rollups_rows": 59658,
+    "snapshots": 31,
+    "containers": 9,
+    "container_mem": {
+      "tile-service": "60.25MiB",
+      "lake-mcp": "78.49MiB",
+      "live-edge": "32.54MiB",
+      "jupyter": "74.85MiB",
+      "lakectl": "66.86MiB",
+      "apache": "6.344MiB",
+      "postgres": "61.91MiB",
+      "kafka": "317.2MiB",
+      "versity": "20.73MiB"
+    }
+  },
+  "visible_until_ms": 1767247199959,
+  "queries": {
+    "Q01": {
+      "name": "raw_window",
+      "passed_all": true,
+      "check": "5,400 rows match",
+      "cold_s": 0.0388,
+      "warm_median_s": 0.0196
+    },
+    "Q02": {
+      "name": "multi_channel_window",
+      "passed_all": true,
+      "check": "18,000 rows match",
+      "cold_s": 0.0251,
+      "warm_median_s": 0.0228
+    },
+    "Q03": {
+      "name": "downsample_m4",
+      "passed_all": true,
+      "check": "360 rows match",
+      "cold_s": 0.0198,
+      "warm_median_s": 0.0194
+    },
+    "Q04": {
+      "name": "latest_asof",
+      "passed_all": true,
+      "check": "163 rows match",
+      "cold_s": 0.0719,
+      "warm_median_s": 0.0414
+    },
+    "Q05": {
+      "name": "alarm_counts",
+      "passed_all": true,
+      "check": "12 rows match",
+      "cold_s": 0.0563,
+      "warm_median_s": 0.0588
+    },
+    "Q06": {
+      "name": "state_transitions",
+      "passed_all": true,
+      "check": "3 rows match",
+      "cold_s": 0.0251,
+      "warm_median_s": 0.0235
+    },
+    "Q07": {
+      "name": "condition_intervals",
+      "passed_all": true,
+      "check": "2 rows match",
+      "cold_s": 0.0218,
+      "warm_median_s": 0.022
+    },
+    "Q08": {
+      "name": "pass_summary",
+      "passed_all": true,
+      "check": "1 rows match",
+      "cold_s": 0.0372,
+      "warm_median_s": 0.0295
+    },
+    "Q09": {
+      "name": "daily_channel_stats",
+      "passed_all": true,
+      "check": "73 rows match",
+      "cold_s": 0.0666,
+      "warm_median_s": 0.0714
+    },
+    "Q10": {
+      "name": "derived_bus_power",
+      "passed_all": true,
+      "check": "6 rows match",
+      "cold_s": 0.031,
+      "warm_median_s": 0.03
+    }
+  }
+}

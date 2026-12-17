@@ -1,0 +1,93 @@
+{
+  "adapter": "duckdb-parquet",
+  "read": "catalog",
+  "data": "/home/user/data/tiny-s0",
+  "tier": "tiny",
+  "content_sha256": [
+    "addd090b41ca5cf34f737774c1ff190d96f7dd7d753095dc7c4ae435135f9884"
+  ],
+  "dataset_id": "b962d139c80c9a7c1a875366db4b739df0dfd195ae397a0304154d006b28497c",
+  "model_version": "1.0.0",
+  "testbed_version": "0.1.0",
+  "host": "vm",
+  "cpus": 4,
+  "at": "2026-12-16T21:23:20Z",
+  "load": {
+    "wall_s": 0.01
+  },
+  "connect_s": null,
+  "stats_after_load": {},
+  "visible_until_ms": null,
+  "queries": {
+    "Q01": {
+      "name": "raw_window",
+      "passed_all": true,
+      "check": "5,400 rows match",
+      "cold_s": 0.0305,
+      "warm_median_s": 0.0113
+    },
+    "Q02": {
+      "name": "multi_channel_window",
+      "passed_all": true,
+      "check": "18,000 rows match",
+      "cold_s": 0.0168,
+      "warm_median_s": 0.0149
+    },
+    "Q03": {
+      "name": "downsample_m4",
+      "passed_all": true,
+      "check": "360 rows match",
+      "cold_s": 0.014,
+      "warm_median_s": 0.0132
+    },
+    "Q04": {
+      "name": "latest_asof",
+      "passed_all": true,
+      "check": "163 rows match",
+      "cold_s": 0.0563,
+      "warm_median_s": 0.0478
+    },
+    "Q05": {
+      "name": "alarm_counts",
+      "passed_all": true,
+      "check": "12 rows match",
+      "cold_s": 0.0601,
+      "warm_median_s": 0.0565
+    },
+    "Q06": {
+      "name": "state_transitions",
+      "passed_all": true,
+      "check": "3 rows match",
+      "cold_s": 0.0166,
+      "warm_median_s": 0.0164
+    },
+    "Q07": {
+      "name": "condition_intervals",
+      "passed_all": true,
+      "check": "2 rows match",
+      "cold_s": 0.0146,
+      "warm_median_s": 0.0152
+    },
+    "Q08": {
+      "name": "pass_summary",
+      "passed_all": true,
+      "check": "1 rows match",
+      "cold_s": 0.0212,
+      "warm_median_s": 0.0213
+    },
+    "Q09": {
+      "name": "daily_channel_stats",
+      "passed_all": true,
+      "check": "73 rows match",
+      "cold_s": 0.0484,
+      "warm_median_s": 0.048
+    },
+    "Q10": {
+      "name": "derived_bus_power",
+      "passed_all": true,
+      "check": "6 rows match",
+      "cold_s": 0.0213,
+      "warm_median_s": 0.0227
+    }
+  }
+}

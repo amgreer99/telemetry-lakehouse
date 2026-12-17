@@ -1,0 +1,12 @@
+telemetry-lakehouse-apache-1	16.92MiB / 15.71GiB	0.01%
+telemetry-lakehouse-c2-sim-1	153.7MiB / 15.71GiB	76.61%
+telemetry-lakehouse-dagster-1	595.4MiB / 15.71GiB	5.44%
+telemetry-lakehouse-jupyter-1	219.1MiB / 15.71GiB	0.00%
+telemetry-lakehouse-kafka-1	392.1MiB / 15.71GiB	3.16%
+telemetry-lakehouse-lake-mcp-1	86.09MiB / 15.71GiB	0.20%
+telemetry-lakehouse-lakectl-1	368.6MiB / 15.71GiB	7.58%
+telemetry-lakehouse-live-edge-1	151.3MiB / 15.71GiB	0.50%
+telemetry-lakehouse-marimo-1	66.2MiB / 15.71GiB	0.17%
+telemetry-lakehouse-postgres-1	62.8MiB / 15.71GiB	1.98%
+telemetry-lakehouse-tile-service-1	106.7MiB / 15.71GiB	0.15%
+telemetry-lakehouse-versity-1	70.68MiB / 15.71GiB	0.72%

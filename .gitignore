@@ -6,3 +6,5 @@ pipelines/logs/
 pipelines/dbt_packages/
 notebooks/**/__marimo__/
 .env
+/data
+/results/

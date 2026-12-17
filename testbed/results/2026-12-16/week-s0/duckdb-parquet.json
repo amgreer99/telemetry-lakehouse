@@ -1,0 +1,99 @@
+{
+  "adapter": "duckdb-parquet",
+  "read": "catalog",
+  "data": "/home/user/data/week-s0",
+  "tier": "week",
+  "content_sha256": [
+    "22d7ea29bc5754cb165f0dc3e505c0a789ad2e10a5f6b966c39d8e5c7c7d303c",
+    "394afaeb3a2948cc8175230ddf70eb68e09eb7e96a29a1d721ce0d13f91191ab",
+    "a861e09e953d84171e23d5bfb1e21b028098234679f73a74ad305865ae940480",
+    "895016280bc6d1aa466af149ac736fdf9c1405ac12a446551f2432a5076be17a",
+    "fcbeee9c0a646066a2b00aac39e942c7d3daa8904e8536e7dd14da8d434e38f7",
+    "5271d00d80a7d69cb886e1a3a466e6c71f971ce24b60d87c4f770c44845b9cee",
+    "9e523445f325cb40a3cd2dbaea3d5913b1b9bd9dd95987fd54ea46bead3b6bd4"
+  ],
+  "dataset_id": "8421925ceb31474276a48c12ff7082edddcf1b1e0790b9be81ab3212df21add9",
+  "model_version": "1.0.0",
+  "testbed_version": "0.1.0",
+  "host": "vm",
+  "cpus": 4,
+  "at": "2026-12-16T21:25:53Z",
+  "load": {
+    "wall_s": 0.005
+  },
+  "connect_s": null,
+  "stats_after_load": {},
+  "visible_until_ms": null,
+  "queries": {
+    "Q01": {
+      "name": "raw_window",
+      "passed_all": true,
+      "check": "21,600 rows match",
+      "cold_s": 0.0369,
+      "warm_median_s": 0.0313
+    },
+    "Q02": {
+      "name": "multi_channel_window",
+      "passed_all": true,
+      "check": "18,000 rows match",
+      "cold_s": 0.0428,
+      "warm_median_s": 0.0387
+    },
+    "Q03": {
+      "name": "downsample_m4",
+      "passed_all": true,
+      "check": "10,080 rows match",
+      "cold_s": 0.0517,
+      "warm_median_s": 0.0475
+    },
+    "Q04": {
+      "name": "latest_asof",
+      "passed_all": true,
+      "check": "163 rows match",
+      "cold_s": 0.8147,
+      "warm_median_s": 0.8766
+    },
+    "Q05": {
+      "name": "alarm_counts",
+      "passed_all": true,
+      "check": "20 rows match",
+      "cold_s": 1.2444,
+      "warm_median_s": 1.1776
+    },
+    "Q06": {
+      "name": "state_transitions",
+      "passed_all": true,
+      "check": "84 rows match",
+      "cold_s": 0.0946,
+      "warm_median_s": 0.0831
+    },
+    "Q07": {
+      "name": "condition_intervals",
+      "passed_all": true,
+      "check": "21 rows match",
+      "cold_s": 0.0652,
+      "warm_median_s": 0.0575
+    },
+    "Q08": {
+      "name": "pass_summary",
+      "passed_all": true,
+      "check": "35 rows match",
+      "cold_s": 0.1322,
+      "warm_median_s": 0.1412
+    },
+    "Q09": {
+      "name": "daily_channel_stats",
+      "passed_all": true,
+      "check": "511 rows match",
+      "cold_s": 1.0934,
+      "warm_median_s": 1.0429
+    },
+    "Q10": {
+      "name": "derived_bus_power",
+      "passed_all": true,
+      "check": "168 rows match",
+      "cold_s": 0.1111,
+      "warm_median_s": 0.1064
+    }
+  }
+}
