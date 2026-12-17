@@ -14,6 +14,7 @@ x-lake: &lake
     S3_SECRET: rootsecret123
     KAFKA: kafka:9092
     HISTORY_DAYS: ${HISTORY_DAYS:-7}
+    LAKECTL_FLUSH_S: ${LAKECTL_FLUSH_S:-60}      # live batch timer (D1 compares 10, 60, 300 s)
     TZ: UTC
   volumes:
     - ./lake:/opt/lake/lake:ro

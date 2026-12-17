@@ -85,7 +85,7 @@ any of these rates: in the as-fast-as-possible run `lakectl` consumed, wrote and
 within 8 s of starting, a lower bound of about **250,000 rows/s** [measured, asap-rerun-lakectl.log], about 90× the
 mission's ~2,700 rows/s [arithmetic]. **Time to visible is set by the 60 s batch timer**, not by throughput: lag is
 uniform between 0 and 60 s (p50 about 30 s, max 61 s) at every rate [measured]. A shorter timer would cut lag at the
-cost of more files and snapshots per day; that trade-off is D1's question.
+cost of more files and snapshots per day; that trade-off is D1's question, now measured in [d1-ingest.md](d1-ingest.md).
 
 Replay files closing a day went through `ingest_file` at 1.0–1.4 M rows/s [measured, `replay_rows_per_s`].
 
@@ -148,6 +148,6 @@ What the numbers say, all [inference] from this one box:
 | Piece | Why |
 |---|---|
 | Lab-link emulation, resource limits per container | The harness records limits but this round ran everything unthrottled on one host |
-| Ingest beyond one writer, shorter batch timers | Demo D1 |
+| Ingest beyond one writer, shorter batch timers | Measured in demo D1: [d1-ingest.md](d1-ingest.md) |
 | Realtime dedup | A design choice (see the duplicates finding) |
 | Several seeds, repeated rounds | One seed (0) and one round so far |

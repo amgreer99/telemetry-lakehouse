@@ -1,0 +1,2377 @@
+03:21:27 ingest partition 0 from offset 0, batch timer 1 s
+03:21:27 commit: partition 0, 0.066 s, attempt 1
+03:21:27 batch: 200 frames, 3016 rows, offsets to 199
+03:21:27 commit: partition 0, 0.053 s, attempt 1
+03:21:27 batch: 200 frames, 2982 rows, offsets to 399
+03:21:27 commit: partition 0, 0.051 s, attempt 1
+03:21:27 batch: 200 frames, 2990 rows, offsets to 599
+03:21:27 commit: partition 0, 0.054 s, attempt 1
+03:21:27 batch: 100 frames, 1516 rows, offsets to 699
+03:21:27 commit: partition 0, 0.056 s, attempt 1
+03:21:27 batch: 100 frames, 1511 rows, offsets to 799
+03:21:27 commit: partition 0, 0.051 s, attempt 1
+03:21:27 batch: 200 frames, 2990 rows, offsets to 999
+03:21:28 commit: partition 0, 0.053 s, attempt 1
+03:21:28 batch: 100 frames, 1516 rows, offsets to 1099
+03:21:28 commit: partition 0, 0.055 s, attempt 1
+03:21:28 batch: 200 frames, 2962 rows, offsets to 1299
+03:21:28 commit: partition 0, 0.052 s, attempt 1
+03:21:28 batch: 200 frames, 3016 rows, offsets to 1499
+03:21:28 commit: partition 0, 0.051 s, attempt 1
+03:21:28 batch: 100 frames, 1509 rows, offsets to 1599
+03:21:28 commit: partition 0, 0.053 s, attempt 1
+03:21:28 batch: 200 frames, 2988 rows, offsets to 1799
+03:21:28 commit: partition 0, 0.058 s, attempt 1
+03:21:28 batch: 100 frames, 1520 rows, offsets to 1899
+03:21:28 commit: partition 0, 0.049 s, attempt 1
+03:21:28 batch: 200 frames, 2982 rows, offsets to 2099
+03:21:28 commit: partition 0, 0.055 s, attempt 1
+03:21:28 batch: 200 frames, 2990 rows, offsets to 2299
+03:21:28 commit: partition 0, 0.051 s, attempt 1
+03:21:28 batch: 100 frames, 1516 rows, offsets to 2399
+03:21:28 commit: partition 0, 0.054 s, attempt 1
+03:21:28 batch: 100 frames, 1511 rows, offsets to 2499
+03:21:28 commit: partition 0, 0.051 s, attempt 1
+03:21:28 batch: 200 frames, 2990 rows, offsets to 2699
+03:21:28 commit: partition 0, 0.058 s, attempt 1
+03:21:28 batch: 100 frames, 1516 rows, offsets to 2799
+03:21:28 commit: partition 0, 0.054 s, attempt 1
+03:21:28 batch: 200 frames, 2962 rows, offsets to 2999
+03:21:28 commit: partition 0, 0.053 s, attempt 1
+03:21:28 batch: 200 frames, 3016 rows, offsets to 3199
+03:21:29 commit: partition 0, 0.053 s, attempt 1
+03:21:29 batch: 100 frames, 1509 rows, offsets to 3299
+03:21:29 commit: partition 0, 0.055 s, attempt 1
+03:21:29 batch: 200 frames, 2988 rows, offsets to 3499
+03:21:29 commit: partition 0, 0.055 s, attempt 1
+03:21:29 batch: 100 frames, 1520 rows, offsets to 3599
+03:21:29 commit: partition 0, 0.053 s, attempt 1
+03:21:29 batch: 200 frames, 2982 rows, offsets to 3799
+03:21:29 commit: partition 0, 0.056 s, attempt 1
+03:21:29 batch: 200 frames, 2990 rows, offsets to 3999
+03:21:29 commit: partition 0, 0.053 s, attempt 1
+03:21:29 batch: 100 frames, 1516 rows, offsets to 4099
+03:21:29 commit: partition 0, 0.056 s, attempt 1
+03:21:29 batch: 100 frames, 1511 rows, offsets to 4199
+03:21:29 commit: partition 0, 0.058 s, attempt 1
+03:21:29 batch: 200 frames, 2990 rows, offsets to 4399
+03:21:29 commit: partition 0, 0.052 s, attempt 1
+03:21:29 batch: 100 frames, 1516 rows, offsets to 4499
+03:21:29 commit: partition 0, 0.055 s, attempt 1
+03:21:29 batch: 200 frames, 2962 rows, offsets to 4699
+03:21:29 commit: partition 0, 0.057 s, attempt 1
+03:21:29 batch: 200 frames, 3016 rows, offsets to 4899
+03:21:29 commit: partition 0, 0.057 s, attempt 1
+03:21:29 batch: 100 frames, 1509 rows, offsets to 4999
+03:21:29 commit: partition 0, 0.055 s, attempt 1
+03:21:29 batch: 200 frames, 2988 rows, offsets to 5199
+03:21:30 commit: partition 0, 0.052 s, attempt 1
+03:21:30 batch: 100 frames, 1520 rows, offsets to 5299
+03:21:30 commit: partition 0, 0.056 s, attempt 1
+03:21:30 batch: 200 frames, 2982 rows, offsets to 5499
+03:21:30 commit: partition 0, 0.058 s, attempt 1
+03:21:30 batch: 200 frames, 2990 rows, offsets to 5699
+03:21:30 commit: partition 0, 0.053 s, attempt 1
+03:21:30 batch: 100 frames, 1516 rows, offsets to 5799
+03:21:30 commit: partition 0, 0.049 s, attempt 1
+03:21:30 batch: 100 frames, 1511 rows, offsets to 5899
+03:21:30 commit: partition 0, 0.051 s, attempt 1
+03:21:30 batch: 200 frames, 2990 rows, offsets to 6099
+03:21:30 commit: partition 0, 0.049 s, attempt 1
+03:21:30 batch: 100 frames, 1516 rows, offsets to 6199
+03:21:30 commit: partition 0, 0.054 s, attempt 1
+03:21:30 batch: 200 frames, 2962 rows, offsets to 6399
+03:21:30 commit: partition 0, 0.053 s, attempt 1
+03:21:30 batch: 200 frames, 3016 rows, offsets to 6599
+03:21:30 commit: partition 0, 0.053 s, attempt 1
+03:21:30 batch: 100 frames, 1509 rows, offsets to 6699
+03:21:30 commit: partition 0, 0.052 s, attempt 1
+03:21:30 batch: 200 frames, 2988 rows, offsets to 6899
+03:21:30 commit: partition 0, 0.047 s, attempt 1
+03:21:30 batch: 100 frames, 1520 rows, offsets to 6999
+03:21:30 commit: partition 0, 0.051 s, attempt 1
+03:21:30 batch: 200 frames, 2982 rows, offsets to 7199
+03:21:31 commit: partition 0, 0.054 s, attempt 1
+03:21:31 batch: 200 frames, 2990 rows, offsets to 7399
+03:21:31 commit: partition 0, 0.050 s, attempt 1
+03:21:31 batch: 100 frames, 1516 rows, offsets to 7499
+03:21:31 commit: partition 0, 0.046 s, attempt 1
+03:21:31 batch: 100 frames, 1511 rows, offsets to 7599
+03:21:31 commit: partition 0, 0.049 s, attempt 1
+03:21:31 batch: 200 frames, 2990 rows, offsets to 7799
+03:21:31 commit: partition 0, 0.051 s, attempt 1
+03:21:31 batch: 100 frames, 1516 rows, offsets to 7899
+03:21:31 commit: partition 0, 0.047 s, attempt 1
+03:21:31 batch: 200 frames, 2962 rows, offsets to 8099
+03:21:31 commit: partition 0, 0.050 s, attempt 1
+03:21:31 batch: 200 frames, 3016 rows, offsets to 8299
+03:21:31 commit: partition 0, 0.055 s, attempt 1
+03:21:31 batch: 100 frames, 1509 rows, offsets to 8399
+03:21:31 commit: partition 0, 0.045 s, attempt 1
+03:21:31 batch: 200 frames, 2988 rows, offsets to 8599
+03:21:31 commit: partition 0, 0.066 s, attempt 1
+03:21:31 batch: 100 frames, 1520 rows, offsets to 8699
+03:21:31 commit: partition 0, 0.051 s, attempt 1
+03:21:31 batch: 200 frames, 2982 rows, offsets to 8899
+03:21:31 commit: partition 0, 0.052 s, attempt 1
+03:21:31 batch: 200 frames, 2990 rows, offsets to 9099
+03:21:31 commit: partition 0, 0.047 s, attempt 1
+03:21:31 batch: 100 frames, 1516 rows, offsets to 9199
+03:21:31 commit: partition 0, 0.049 s, attempt 1
+03:21:31 batch: 100 frames, 1511 rows, offsets to 9299
+03:21:31 commit: partition 0, 0.051 s, attempt 1
+03:21:31 batch: 200 frames, 2990 rows, offsets to 9499
+03:21:32 commit: partition 0, 0.050 s, attempt 1
+03:21:32 batch: 100 frames, 1516 rows, offsets to 9599
+03:21:32 commit: partition 0, 0.060 s, attempt 1
+03:21:32 batch: 200 frames, 2962 rows, offsets to 9799
+03:21:32 commit: partition 0, 0.055 s, attempt 1
+03:21:32 batch: 200 frames, 3016 rows, offsets to 9999
+03:21:32 commit: partition 0, 0.052 s, attempt 1
+03:21:32 batch: 100 frames, 1509 rows, offsets to 10099
+03:21:32 commit: partition 0, 0.049 s, attempt 1
+03:21:32 batch: 200 frames, 2988 rows, offsets to 10299
+03:21:32 commit: partition 0, 0.052 s, attempt 1
+03:21:32 batch: 100 frames, 1520 rows, offsets to 10399
+03:21:32 commit: partition 0, 0.049 s, attempt 1
+03:21:32 batch: 200 frames, 2982 rows, offsets to 10599
+03:21:32 commit: partition 0, 0.053 s, attempt 1
+03:21:32 batch: 200 frames, 2990 rows, offsets to 10799
+03:21:32 commit: partition 0, 0.048 s, attempt 1
+03:21:32 batch: 100 frames, 1516 rows, offsets to 10899
+03:21:32 commit: partition 0, 0.052 s, attempt 1
+03:21:32 batch: 100 frames, 1511 rows, offsets to 10999
+03:21:32 commit: partition 0, 0.051 s, attempt 1
+03:21:32 batch: 200 frames, 2990 rows, offsets to 11199
+03:21:32 commit: partition 0, 0.049 s, attempt 1
+03:21:32 batch: 100 frames, 1516 rows, offsets to 11299
+03:21:32 commit: partition 0, 0.052 s, attempt 1
+03:21:32 batch: 200 frames, 2962 rows, offsets to 11499
+03:21:32 commit: partition 0, 0.052 s, attempt 1
+03:21:32 batch: 200 frames, 3016 rows, offsets to 11699
+03:21:33 commit: partition 0, 0.057 s, attempt 1
+03:21:33 batch: 100 frames, 1509 rows, offsets to 11799
+03:21:33 commit: partition 0, 0.051 s, attempt 1
+03:21:33 batch: 200 frames, 2988 rows, offsets to 11999
+03:21:33 commit: partition 0, 0.052 s, attempt 1
+03:21:33 batch: 100 frames, 1520 rows, offsets to 12099
+03:21:33 commit: partition 0, 0.050 s, attempt 1
+03:21:33 batch: 200 frames, 2982 rows, offsets to 12299
+03:21:33 commit: partition 0, 0.054 s, attempt 1
+03:21:33 batch: 200 frames, 2990 rows, offsets to 12499
+03:21:33 commit: partition 0, 0.068 s, attempt 1
+03:21:33 batch: 100 frames, 1516 rows, offsets to 12599
+03:21:33 commit: partition 0, 0.056 s, attempt 1
+03:21:33 batch: 100 frames, 1511 rows, offsets to 12699
+03:21:33 commit: partition 0, 0.056 s, attempt 1
+03:21:33 batch: 200 frames, 2990 rows, offsets to 12899
+03:21:33 commit: partition 0, 0.075 s, attempt 1
+03:21:33 batch: 100 frames, 1516 rows, offsets to 12999
+03:21:33 commit: partition 0, 0.054 s, attempt 1
+03:21:33 batch: 200 frames, 2962 rows, offsets to 13199
+03:21:33 commit: partition 0, 0.059 s, attempt 1
+03:21:33 batch: 200 frames, 3016 rows, offsets to 13399
+03:21:33 commit: partition 0, 0.053 s, attempt 1
+03:21:33 batch: 100 frames, 1509 rows, offsets to 13499
+03:21:33 commit: partition 0, 0.051 s, attempt 1
+03:21:33 batch: 200 frames, 2988 rows, offsets to 13699
+03:21:34 commit: partition 0, 0.050 s, attempt 1
+03:21:34 batch: 100 frames, 1520 rows, offsets to 13799
+03:21:34 commit: partition 0, 0.059 s, attempt 1
+03:21:34 batch: 200 frames, 2982 rows, offsets to 13999
+03:21:34 commit: partition 0, 0.060 s, attempt 1
+03:21:34 batch: 200 frames, 2990 rows, offsets to 14199
+03:21:34 commit: partition 0, 0.062 s, attempt 1
+03:21:34 batch: 100 frames, 1516 rows, offsets to 14299
+03:21:34 commit: partition 0, 0.058 s, attempt 1
+03:21:34 batch: 100 frames, 1511 rows, offsets to 14399
+03:21:34 commit: partition 0, 0.060 s, attempt 1
+03:21:34 batch: 200 frames, 2990 rows, offsets to 14599
+03:21:34 commit: partition 0, 0.059 s, attempt 1
+03:21:34 batch: 100 frames, 1516 rows, offsets to 14699
+03:21:34 commit: partition 0, 0.061 s, attempt 1
+03:21:34 batch: 200 frames, 2962 rows, offsets to 14899
+03:21:34 commit: partition 0, 0.054 s, attempt 1
+03:21:34 batch: 200 frames, 3016 rows, offsets to 15099
+03:21:34 commit: partition 0, 0.057 s, attempt 1
+03:21:34 batch: 100 frames, 1509 rows, offsets to 15199
+03:21:34 commit: partition 0, 0.048 s, attempt 1
+03:21:34 batch: 200 frames, 2988 rows, offsets to 15399
+03:21:34 commit: partition 0, 0.055 s, attempt 1
+03:21:34 batch: 100 frames, 1520 rows, offsets to 15499
+03:21:35 commit: partition 0, 0.050 s, attempt 1
+03:21:35 batch: 200 frames, 2982 rows, offsets to 15699
+03:21:35 commit: partition 0, 0.054 s, attempt 1
+03:21:35 batch: 200 frames, 2990 rows, offsets to 15899
+03:21:35 commit: partition 0, 0.059 s, attempt 1
+03:21:35 batch: 100 frames, 1516 rows, offsets to 15999
+03:21:35 commit: partition 0, 0.051 s, attempt 1
+03:21:35 batch: 100 frames, 1511 rows, offsets to 16099
+03:21:35 commit: partition 0, 0.052 s, attempt 1
+03:21:35 batch: 200 frames, 2990 rows, offsets to 16299
+03:21:35 commit: partition 0, 0.056 s, attempt 1
+03:21:35 batch: 100 frames, 1516 rows, offsets to 16399
+03:21:35 commit: partition 0, 0.052 s, attempt 1
+03:21:35 batch: 200 frames, 2962 rows, offsets to 16599
+03:21:35 commit: partition 0, 0.052 s, attempt 1
+03:21:35 batch: 200 frames, 3016 rows, offsets to 16799
+03:21:35 commit: partition 0, 0.048 s, attempt 1
+03:21:35 batch: 100 frames, 1509 rows, offsets to 16899
+03:21:35 commit: partition 0, 0.052 s, attempt 1
+03:21:35 batch: 200 frames, 2988 rows, offsets to 17099
+03:21:35 commit: partition 0, 0.047 s, attempt 1
+03:21:35 batch: 100 frames, 1520 rows, offsets to 17199
+03:21:35 commit: partition 0, 0.051 s, attempt 1
+03:21:35 batch: 200 frames, 2982 rows, offsets to 17399
+03:21:35 commit: partition 0, 0.054 s, attempt 1
+03:21:35 batch: 200 frames, 2990 rows, offsets to 17599
+03:21:35 commit: partition 0, 0.060 s, attempt 1
+03:21:35 batch: 100 frames, 1516 rows, offsets to 17699
+03:21:36 commit: partition 0, 0.059 s, attempt 1
+03:21:36 batch: 100 frames, 1511 rows, offsets to 17799
+03:21:36 commit: partition 0, 0.053 s, attempt 1
+03:21:36 batch: 200 frames, 2990 rows, offsets to 17999
+03:21:36 commit: partition 0, 0.055 s, attempt 1
+03:21:36 batch: 100 frames, 1516 rows, offsets to 18099
+03:21:36 commit: partition 0, 0.058 s, attempt 1
+03:21:36 batch: 200 frames, 2962 rows, offsets to 18299
+03:21:36 commit: partition 0, 0.051 s, attempt 1
+03:21:36 batch: 200 frames, 3016 rows, offsets to 18499
+03:21:36 commit: partition 0, 0.054 s, attempt 1
+03:21:36 batch: 100 frames, 1509 rows, offsets to 18599
+03:21:36 commit: partition 0, 0.055 s, attempt 1
+03:21:36 batch: 200 frames, 2988 rows, offsets to 18799
+03:21:36 commit: partition 0, 0.056 s, attempt 1
+03:21:36 batch: 100 frames, 1520 rows, offsets to 18899
+03:21:36 commit: partition 0, 0.057 s, attempt 1
+03:21:36 batch: 200 frames, 2982 rows, offsets to 19099
+03:21:36 commit: partition 0, 0.055 s, attempt 1
+03:21:36 batch: 200 frames, 2990 rows, offsets to 19299
+03:21:36 commit: partition 0, 0.057 s, attempt 1
+03:21:36 batch: 100 frames, 1516 rows, offsets to 19399
+03:21:36 commit: partition 0, 0.052 s, attempt 1
+03:21:36 batch: 100 frames, 1511 rows, offsets to 19499
+03:21:36 commit: partition 0, 0.052 s, attempt 1
+03:21:36 batch: 200 frames, 2990 rows, offsets to 19699
+03:21:37 commit: partition 0, 0.054 s, attempt 1
+03:21:37 batch: 100 frames, 1516 rows, offsets to 19799
+03:21:37 commit: partition 0, 0.055 s, attempt 1
+03:21:37 batch: 200 frames, 2962 rows, offsets to 19999
+03:21:37 commit: partition 0, 0.053 s, attempt 1
+03:21:37 batch: 200 frames, 3016 rows, offsets to 20199
+03:21:37 commit: partition 0, 0.052 s, attempt 1
+03:21:37 batch: 100 frames, 1509 rows, offsets to 20299
+03:21:37 commit: partition 0, 0.047 s, attempt 1
+03:21:37 batch: 200 frames, 2988 rows, offsets to 20499
+03:21:37 commit: partition 0, 0.055 s, attempt 1
+03:21:37 batch: 100 frames, 1520 rows, offsets to 20599
+03:21:37 commit: partition 0, 0.055 s, attempt 1
+03:21:37 batch: 200 frames, 2982 rows, offsets to 20799
+03:21:37 commit: partition 0, 0.062 s, attempt 1
+03:21:37 batch: 200 frames, 2990 rows, offsets to 20999
+03:21:37 commit: partition 0, 0.062 s, attempt 1
+03:21:37 batch: 100 frames, 1516 rows, offsets to 21099
+03:21:37 commit: partition 0, 0.051 s, attempt 1
+03:21:37 batch: 100 frames, 1511 rows, offsets to 21199
+03:21:37 commit: partition 0, 0.052 s, attempt 1
+03:21:37 batch: 200 frames, 2990 rows, offsets to 21399
+03:21:37 commit: partition 0, 0.060 s, attempt 1
+03:21:37 batch: 100 frames, 1516 rows, offsets to 21499
+03:21:37 commit: partition 0, 0.051 s, attempt 1
+03:21:37 batch: 200 frames, 2962 rows, offsets to 21699
+03:21:37 commit: partition 0, 0.058 s, attempt 1
+03:21:37 batch: 200 frames, 3016 rows, offsets to 21899
+03:21:38 commit: partition 0, 0.055 s, attempt 1
+03:21:38 batch: 100 frames, 1509 rows, offsets to 21999
+03:21:38 commit: partition 0, 0.053 s, attempt 1
+03:21:38 batch: 200 frames, 2988 rows, offsets to 22199
+03:21:38 commit: partition 0, 0.057 s, attempt 1
+03:21:38 batch: 100 frames, 1520 rows, offsets to 22299
+03:21:38 commit: partition 0, 0.057 s, attempt 1
+03:21:38 batch: 200 frames, 2982 rows, offsets to 22499
+03:21:38 commit: partition 0, 0.056 s, attempt 1
+03:21:38 batch: 200 frames, 2990 rows, offsets to 22699
+03:21:38 commit: partition 0, 0.060 s, attempt 1
+03:21:38 batch: 100 frames, 1516 rows, offsets to 22799
+03:21:38 commit: partition 0, 0.060 s, attempt 1
+03:21:38 batch: 100 frames, 1511 rows, offsets to 22899
+03:21:38 commit: partition 0, 0.065 s, attempt 1
+03:21:38 batch: 200 frames, 2990 rows, offsets to 23099
+03:21:38 commit: partition 0, 0.070 s, attempt 1
+03:21:38 batch: 100 frames, 1516 rows, offsets to 23199
+03:21:38 commit: partition 0, 0.063 s, attempt 1
+03:21:38 batch: 200 frames, 2962 rows, offsets to 23399
+03:21:38 commit: partition 0, 0.064 s, attempt 1
+03:21:38 batch: 200 frames, 3016 rows, offsets to 23599
+03:21:38 commit: partition 0, 0.063 s, attempt 1
+03:21:38 batch: 100 frames, 1509 rows, offsets to 23699
+03:21:39 commit: partition 0, 0.060 s, attempt 1
+03:21:39 batch: 200 frames, 2988 rows, offsets to 23899
+03:21:39 commit: partition 0, 0.054 s, attempt 1
+03:21:39 batch: 100 frames, 1520 rows, offsets to 23999
+03:21:39 commit: partition 0, 0.053 s, attempt 1
+03:21:39 batch: 200 frames, 2982 rows, offsets to 24199
+03:21:39 commit: partition 0, 0.058 s, attempt 1
+03:21:39 batch: 200 frames, 2990 rows, offsets to 24399
+03:21:39 commit: partition 0, 0.072 s, attempt 1
+03:21:39 batch: 100 frames, 1516 rows, offsets to 24499
+03:21:39 commit: partition 0, 0.060 s, attempt 1
+03:21:39 batch: 100 frames, 1511 rows, offsets to 24599
+03:21:39 commit: partition 0, 0.061 s, attempt 1
+03:21:39 batch: 200 frames, 2990 rows, offsets to 24799
+03:21:39 commit: partition 0, 0.061 s, attempt 1
+03:21:39 batch: 100 frames, 1516 rows, offsets to 24899
+03:21:39 commit: partition 0, 0.063 s, attempt 1
+03:21:39 batch: 200 frames, 2962 rows, offsets to 25099
+03:21:39 commit: partition 0, 0.055 s, attempt 1
+03:21:39 batch: 200 frames, 3016 rows, offsets to 25299
+03:21:39 commit: partition 0, 0.054 s, attempt 1
+03:21:39 batch: 100 frames, 1509 rows, offsets to 25399
+03:21:39 commit: partition 0, 0.054 s, attempt 1
+03:21:39 batch: 200 frames, 2988 rows, offsets to 25599
+03:21:40 commit: partition 0, 0.065 s, attempt 1
+03:21:40 batch: 100 frames, 1520 rows, offsets to 25699
+03:21:40 commit: partition 0, 0.058 s, attempt 1
+03:21:40 batch: 200 frames, 2982 rows, offsets to 25899
+03:21:40 commit: partition 0, 0.059 s, attempt 1
+03:21:40 batch: 200 frames, 2990 rows, offsets to 26099
+03:21:40 commit: partition 0, 0.057 s, attempt 1
+03:21:40 batch: 100 frames, 1516 rows, offsets to 26199
+03:21:40 commit: partition 0, 0.067 s, attempt 1
+03:21:40 batch: 100 frames, 1511 rows, offsets to 26299
+03:21:40 commit: partition 0, 0.060 s, attempt 1
+03:21:40 batch: 200 frames, 2990 rows, offsets to 26499
+03:21:40 commit: partition 0, 0.053 s, attempt 1
+03:21:40 batch: 100 frames, 1516 rows, offsets to 26599
+03:21:40 commit: partition 0, 0.058 s, attempt 1
+03:21:40 batch: 200 frames, 2962 rows, offsets to 26799
+03:21:40 commit: partition 0, 0.060 s, attempt 1
+03:21:40 batch: 200 frames, 3016 rows, offsets to 26999
+03:21:40 commit: partition 0, 0.069 s, attempt 1
+03:21:40 batch: 100 frames, 1509 rows, offsets to 27099
+03:21:40 commit: partition 0, 0.055 s, attempt 1
+03:21:40 batch: 200 frames, 2988 rows, offsets to 27299
+03:21:40 commit: partition 0, 0.051 s, attempt 1
+03:21:40 batch: 100 frames, 1520 rows, offsets to 27399
+03:21:41 commit: partition 0, 0.058 s, attempt 1
+03:21:41 batch: 200 frames, 2982 rows, offsets to 27599
+03:21:41 commit: partition 0, 0.055 s, attempt 1
+03:21:41 batch: 200 frames, 2990 rows, offsets to 27799
+03:21:41 commit: partition 0, 0.059 s, attempt 1
+03:21:41 batch: 100 frames, 1516 rows, offsets to 27899
+03:21:41 commit: partition 0, 0.059 s, attempt 1
+03:21:41 batch: 100 frames, 1511 rows, offsets to 27999
+03:21:41 commit: partition 0, 0.080 s, attempt 1
+03:21:41 batch: 200 frames, 2990 rows, offsets to 28199
+03:21:41 commit: partition 0, 0.080 s, attempt 1
+03:21:41 batch: 100 frames, 1516 rows, offsets to 28299
+03:21:41 commit: partition 0, 0.071 s, attempt 1
+03:21:41 batch: 200 frames, 2962 rows, offsets to 28499
+03:21:41 commit: partition 0, 0.062 s, attempt 1
+03:21:41 batch: 200 frames, 3016 rows, offsets to 28699
+03:21:41 commit: partition 0, 0.065 s, attempt 1
+03:21:41 batch: 100 frames, 1509 rows, offsets to 28799
+03:21:41 commit: partition 0, 0.069 s, attempt 1
+03:21:41 batch: 200 frames, 2988 rows, offsets to 28999
+03:21:41 commit: partition 0, 0.065 s, attempt 1
+03:21:41 batch: 100 frames, 1520 rows, offsets to 29099
+03:21:42 commit: partition 0, 0.064 s, attempt 1
+03:21:42 batch: 200 frames, 2982 rows, offsets to 29299
+03:21:42 commit: partition 0, 0.063 s, attempt 1
+03:21:42 batch: 200 frames, 2990 rows, offsets to 29499
+03:21:42 commit: partition 0, 0.071 s, attempt 1
+03:21:42 batch: 100 frames, 1516 rows, offsets to 29599
+03:21:42 commit: partition 0, 0.067 s, attempt 1
+03:21:42 batch: 100 frames, 1511 rows, offsets to 29699
+03:21:42 commit: partition 0, 0.066 s, attempt 1
+03:21:42 batch: 200 frames, 2990 rows, offsets to 29899
+03:21:42 commit: partition 0, 0.065 s, attempt 1
+03:21:42 batch: 100 frames, 1516 rows, offsets to 29999
+03:21:42 commit: partition 0, 0.065 s, attempt 1
+03:21:42 batch: 200 frames, 2962 rows, offsets to 30199
+03:21:42 commit: partition 0, 0.067 s, attempt 1
+03:21:42 batch: 200 frames, 3016 rows, offsets to 30399
+03:21:42 commit: partition 0, 0.060 s, attempt 1
+03:21:42 batch: 100 frames, 1509 rows, offsets to 30499
+03:21:42 commit: partition 0, 0.064 s, attempt 1
+03:21:42 batch: 200 frames, 2988 rows, offsets to 30699
+03:21:42 commit: partition 0, 0.058 s, attempt 1
+03:21:42 batch: 100 frames, 1520 rows, offsets to 30799
+03:21:42 commit: partition 0, 0.058 s, attempt 1
+03:21:42 batch: 200 frames, 2982 rows, offsets to 30999
+03:21:43 commit: partition 0, 0.062 s, attempt 1
+03:21:43 batch: 200 frames, 2990 rows, offsets to 31199
+03:21:43 commit: partition 0, 0.061 s, attempt 1
+03:21:43 batch: 100 frames, 1516 rows, offsets to 31299
+03:21:43 commit: partition 0, 0.066 s, attempt 1
+03:21:43 batch: 100 frames, 1511 rows, offsets to 31399
+03:21:43 commit: partition 0, 0.064 s, attempt 1
+03:21:43 batch: 200 frames, 2990 rows, offsets to 31599
+03:21:43 commit: partition 0, 0.059 s, attempt 1
+03:21:43 batch: 100 frames, 1516 rows, offsets to 31699
+03:21:43 commit: partition 0, 0.058 s, attempt 1
+03:21:43 batch: 200 frames, 2962 rows, offsets to 31899
+03:21:43 commit: partition 0, 0.070 s, attempt 1
+03:21:43 batch: 200 frames, 3016 rows, offsets to 32099
+03:21:43 commit: partition 0, 0.066 s, attempt 1
+03:21:43 batch: 100 frames, 1509 rows, offsets to 32199
+03:21:43 commit: partition 0, 0.075 s, attempt 1
+03:21:43 batch: 200 frames, 2988 rows, offsets to 32399
+03:21:43 commit: partition 0, 0.069 s, attempt 1
+03:21:43 batch: 100 frames, 1520 rows, offsets to 32499
+03:21:43 commit: partition 0, 0.060 s, attempt 1
+03:21:43 batch: 200 frames, 2982 rows, offsets to 32699
+03:21:44 commit: partition 0, 0.059 s, attempt 1
+03:21:44 batch: 200 frames, 2990 rows, offsets to 32899
+03:21:44 commit: partition 0, 0.058 s, attempt 1
+03:21:44 batch: 100 frames, 1516 rows, offsets to 32999
+03:21:44 commit: partition 0, 0.064 s, attempt 1
+03:21:44 batch: 100 frames, 1511 rows, offsets to 33099
+03:21:44 commit: partition 0, 0.059 s, attempt 1
+03:21:44 batch: 200 frames, 2990 rows, offsets to 33299
+03:21:44 commit: partition 0, 0.063 s, attempt 1
+03:21:44 batch: 100 frames, 1516 rows, offsets to 33399
+03:21:44 commit: partition 0, 0.063 s, attempt 1
+03:21:44 batch: 200 frames, 2962 rows, offsets to 33599
+03:21:44 commit: partition 0, 0.065 s, attempt 1
+03:21:44 batch: 200 frames, 3016 rows, offsets to 33799
+03:21:44 commit: partition 0, 0.066 s, attempt 1
+03:21:44 batch: 100 frames, 1509 rows, offsets to 33899
+03:21:44 commit: partition 0, 0.062 s, attempt 1
+03:21:44 batch: 200 frames, 2988 rows, offsets to 34099
+03:21:44 commit: partition 0, 0.058 s, attempt 1
+03:21:44 batch: 100 frames, 1520 rows, offsets to 34199
+03:21:44 commit: partition 0, 0.059 s, attempt 1
+03:21:44 batch: 200 frames, 2982 rows, offsets to 34399
+03:21:44 commit: partition 0, 0.060 s, attempt 1
+03:21:44 batch: 200 frames, 2990 rows, offsets to 34599
+03:21:45 commit: partition 0, 0.061 s, attempt 1
+03:21:45 batch: 100 frames, 1516 rows, offsets to 34699
+03:21:45 commit: partition 0, 0.063 s, attempt 1
+03:21:45 batch: 100 frames, 1511 rows, offsets to 34799
+03:21:45 commit: partition 0, 0.066 s, attempt 1
+03:21:45 batch: 200 frames, 2990 rows, offsets to 34999
+03:21:45 commit: partition 0, 0.060 s, attempt 1
+03:21:45 batch: 100 frames, 1516 rows, offsets to 35099
+03:21:45 commit: partition 0, 0.055 s, attempt 1
+03:21:45 batch: 200 frames, 2962 rows, offsets to 35299
+03:21:45 commit: partition 0, 0.058 s, attempt 1
+03:21:45 batch: 200 frames, 3016 rows, offsets to 35499
+03:21:45 commit: partition 0, 0.058 s, attempt 1
+03:21:45 batch: 100 frames, 1509 rows, offsets to 35599
+03:21:45 commit: partition 0, 0.059 s, attempt 1
+03:21:45 batch: 200 frames, 2988 rows, offsets to 35799
+03:21:45 commit: partition 0, 0.064 s, attempt 1
+03:21:45 batch: 100 frames, 1520 rows, offsets to 35899
+03:21:45 commit: partition 0, 0.055 s, attempt 1
+03:21:45 batch: 200 frames, 2982 rows, offsets to 36099
+03:21:45 commit: partition 0, 0.053 s, attempt 1
+03:21:45 batch: 200 frames, 2990 rows, offsets to 36299
+03:21:45 commit: partition 0, 0.059 s, attempt 1
+03:21:45 batch: 100 frames, 1516 rows, offsets to 36399
+03:21:46 commit: partition 0, 0.058 s, attempt 1
+03:21:46 batch: 100 frames, 1511 rows, offsets to 36499
+03:21:46 commit: partition 0, 0.067 s, attempt 1
+03:21:46 batch: 200 frames, 2990 rows, offsets to 36699
+03:21:46 commit: partition 0, 0.056 s, attempt 1
+03:21:46 batch: 100 frames, 1516 rows, offsets to 36799
+03:21:46 commit: partition 0, 0.056 s, attempt 1
+03:21:46 batch: 200 frames, 2962 rows, offsets to 36999
+03:21:46 commit: partition 0, 0.067 s, attempt 1
+03:21:46 batch: 200 frames, 3016 rows, offsets to 37199
+03:21:46 commit: partition 0, 0.057 s, attempt 1
+03:21:46 batch: 100 frames, 1509 rows, offsets to 37299
+03:21:46 commit: partition 0, 0.050 s, attempt 1
+03:21:46 batch: 200 frames, 2988 rows, offsets to 37499
+03:21:46 commit: partition 0, 0.057 s, attempt 1
+03:21:46 batch: 100 frames, 1520 rows, offsets to 37599
+03:21:46 commit: partition 0, 0.057 s, attempt 1
+03:21:46 batch: 200 frames, 2982 rows, offsets to 37799
+03:21:46 commit: partition 0, 0.061 s, attempt 1
+03:21:46 batch: 200 frames, 2990 rows, offsets to 37999
+03:21:46 commit: partition 0, 0.058 s, attempt 1
+03:21:46 batch: 100 frames, 1516 rows, offsets to 38099
+03:21:46 commit: partition 0, 0.063 s, attempt 1
+03:21:46 batch: 100 frames, 1511 rows, offsets to 38199
+03:21:46 commit: partition 0, 0.058 s, attempt 1
+03:21:46 batch: 200 frames, 2990 rows, offsets to 38399
+03:21:47 commit: partition 0, 0.067 s, attempt 1
+03:21:47 batch: 100 frames, 1516 rows, offsets to 38499
+03:21:47 commit: partition 0, 0.060 s, attempt 1
+03:21:47 batch: 200 frames, 2962 rows, offsets to 38699
+03:21:47 commit: partition 0, 0.063 s, attempt 1
+03:21:47 batch: 200 frames, 3016 rows, offsets to 38899
+03:21:47 commit: partition 0, 0.057 s, attempt 1
+03:21:47 batch: 100 frames, 1509 rows, offsets to 38999
+03:21:47 commit: partition 0, 0.064 s, attempt 1
+03:21:47 batch: 200 frames, 2988 rows, offsets to 39199
+03:21:47 commit: partition 0, 0.060 s, attempt 1
+03:21:47 batch: 100 frames, 1520 rows, offsets to 39299
+03:21:47 commit: partition 0, 0.058 s, attempt 1
+03:21:47 batch: 200 frames, 2982 rows, offsets to 39499
+03:21:47 commit: partition 0, 0.059 s, attempt 1
+03:21:47 batch: 200 frames, 2990 rows, offsets to 39699
+03:21:47 commit: partition 0, 0.062 s, attempt 1
+03:21:47 batch: 100 frames, 1516 rows, offsets to 39799
+03:21:47 commit: partition 0, 0.063 s, attempt 1
+03:21:47 batch: 100 frames, 1511 rows, offsets to 39899
+03:21:47 commit: partition 0, 0.067 s, attempt 1
+03:21:47 batch: 200 frames, 2990 rows, offsets to 40099
+03:21:48 commit: partition 0, 0.070 s, attempt 1
+03:21:48 batch: 100 frames, 1516 rows, offsets to 40199
+03:21:48 commit: partition 0, 0.076 s, attempt 1
+03:21:48 batch: 200 frames, 2962 rows, offsets to 40399
+03:21:48 commit: partition 0, 0.078 s, attempt 1
+03:21:48 batch: 200 frames, 3016 rows, offsets to 40599
+03:21:48 commit: partition 0, 0.070 s, attempt 1
+03:21:48 batch: 100 frames, 1509 rows, offsets to 40699
+03:21:48 commit: partition 0, 0.070 s, attempt 1
+03:21:48 batch: 200 frames, 2988 rows, offsets to 40899
+03:21:48 commit: partition 0, 0.066 s, attempt 1
+03:21:48 batch: 100 frames, 1520 rows, offsets to 40999
+03:21:48 commit: partition 0, 0.066 s, attempt 1
+03:21:48 batch: 200 frames, 2982 rows, offsets to 41199
+03:21:48 commit: partition 0, 0.062 s, attempt 1
+03:21:48 batch: 200 frames, 2990 rows, offsets to 41399
+03:21:48 commit: partition 0, 0.065 s, attempt 1
+03:21:48 batch: 100 frames, 1516 rows, offsets to 41499
+03:21:48 commit: partition 0, 0.062 s, attempt 1
+03:21:48 batch: 100 frames, 1511 rows, offsets to 41599
+03:21:48 commit: partition 0, 0.065 s, attempt 1
+03:21:48 batch: 200 frames, 2990 rows, offsets to 41799
+03:21:49 commit: partition 0, 0.064 s, attempt 1
+03:21:49 batch: 100 frames, 1516 rows, offsets to 41899
+03:21:49 commit: partition 0, 0.063 s, attempt 1
+03:21:49 batch: 200 frames, 2962 rows, offsets to 42099
+03:21:49 commit: partition 0, 0.057 s, attempt 1
+03:21:49 batch: 200 frames, 3016 rows, offsets to 42299
+03:21:49 commit: partition 0, 0.061 s, attempt 1
+03:21:49 batch: 100 frames, 1509 rows, offsets to 42399
+03:21:49 commit: partition 0, 0.057 s, attempt 1
+03:21:49 batch: 200 frames, 2988 rows, offsets to 42599
+03:21:49 commit: partition 0, 0.062 s, attempt 1
+03:21:49 batch: 100 frames, 1520 rows, offsets to 42699
+03:21:49 commit: partition 0, 0.063 s, attempt 1
+03:21:49 batch: 200 frames, 2982 rows, offsets to 42899
+03:21:49 commit: partition 0, 0.065 s, attempt 1
+03:21:49 batch: 200 frames, 2990 rows, offsets to 43099
+03:21:49 commit: partition 0, 0.061 s, attempt 1
+03:21:49 batch: 100 frames, 1516 rows, offsets to 43199
+03:21:49 commit: partition 0, 0.061 s, attempt 1
+03:21:49 batch: 100 frames, 1511 rows, offsets to 43299
+03:21:49 commit: partition 0, 0.056 s, attempt 1
+03:21:49 batch: 200 frames, 2990 rows, offsets to 43499
+03:21:49 commit: partition 0, 0.064 s, attempt 1
+03:21:49 batch: 100 frames, 1516 rows, offsets to 43599
+03:21:50 commit: partition 0, 0.070 s, attempt 1
+03:21:50 batch: 200 frames, 2962 rows, offsets to 43799
+03:21:50 commit: partition 0, 0.068 s, attempt 1
+03:21:50 batch: 200 frames, 3016 rows, offsets to 43999
+03:21:50 commit: partition 0, 0.062 s, attempt 1
+03:21:50 batch: 100 frames, 1509 rows, offsets to 44099
+03:21:50 commit: partition 0, 0.059 s, attempt 1
+03:21:50 batch: 200 frames, 2988 rows, offsets to 44299
+03:21:50 commit: partition 0, 0.064 s, attempt 1
+03:21:50 batch: 100 frames, 1520 rows, offsets to 44399
+03:21:50 commit: partition 0, 0.065 s, attempt 1
+03:21:50 batch: 200 frames, 2982 rows, offsets to 44599
+03:21:50 commit: partition 0, 0.066 s, attempt 1
+03:21:50 batch: 200 frames, 2990 rows, offsets to 44799
+03:21:50 commit: partition 0, 0.068 s, attempt 1
+03:21:50 batch: 100 frames, 1516 rows, offsets to 44899
+03:21:50 commit: partition 0, 0.067 s, attempt 1
+03:21:50 batch: 100 frames, 1511 rows, offsets to 44999
+03:21:50 commit: partition 0, 0.060 s, attempt 1
+03:21:50 batch: 200 frames, 2990 rows, offsets to 45199
+03:21:50 commit: partition 0, 0.067 s, attempt 1
+03:21:50 batch: 100 frames, 1516 rows, offsets to 45299
+03:21:51 commit: partition 0, 0.066 s, attempt 1
+03:21:51 batch: 200 frames, 2962 rows, offsets to 45499
+03:21:51 commit: partition 0, 0.062 s, attempt 1
+03:21:51 batch: 200 frames, 3016 rows, offsets to 45699
+03:21:51 commit: partition 0, 0.068 s, attempt 1
+03:21:51 batch: 100 frames, 1509 rows, offsets to 45799
+03:21:51 commit: partition 0, 0.070 s, attempt 1
+03:21:51 batch: 200 frames, 2988 rows, offsets to 45999
+03:21:51 commit: partition 0, 0.072 s, attempt 1
+03:21:51 batch: 100 frames, 1520 rows, offsets to 46099
+03:21:51 commit: partition 0, 0.056 s, attempt 1
+03:21:51 batch: 200 frames, 2982 rows, offsets to 46299
+03:21:51 commit: partition 0, 0.066 s, attempt 1
+03:21:51 batch: 200 frames, 2990 rows, offsets to 46499
+03:21:51 commit: partition 0, 0.059 s, attempt 1
+03:21:51 batch: 100 frames, 1516 rows, offsets to 46599
+03:21:51 commit: partition 0, 0.068 s, attempt 1
+03:21:51 batch: 100 frames, 1511 rows, offsets to 46699
+03:21:51 commit: partition 0, 0.059 s, attempt 1
+03:21:51 batch: 200 frames, 2990 rows, offsets to 46899
+03:21:51 commit: partition 0, 0.064 s, attempt 1
+03:21:51 batch: 100 frames, 1516 rows, offsets to 46999
+03:21:51 commit: partition 0, 0.072 s, attempt 1
+03:21:51 batch: 200 frames, 2962 rows, offsets to 47199
+03:21:52 commit: partition 0, 0.058 s, attempt 1
+03:21:52 batch: 200 frames, 3016 rows, offsets to 47399
+03:21:52 commit: partition 0, 0.060 s, attempt 1
+03:21:52 batch: 100 frames, 1509 rows, offsets to 47499
+03:21:52 commit: partition 0, 0.054 s, attempt 1
+03:21:52 batch: 200 frames, 2988 rows, offsets to 47699
+03:21:52 commit: partition 0, 0.055 s, attempt 1
+03:21:52 batch: 100 frames, 1520 rows, offsets to 47799
+03:21:52 commit: partition 0, 0.053 s, attempt 1
+03:21:52 batch: 200 frames, 2982 rows, offsets to 47999
+03:21:52 commit: partition 0, 0.054 s, attempt 1
+03:21:52 batch: 200 frames, 2990 rows, offsets to 48199
+03:21:52 commit: partition 0, 0.051 s, attempt 1
+03:21:52 batch: 100 frames, 1516 rows, offsets to 48299
+03:21:52 commit: partition 0, 0.051 s, attempt 1
+03:21:52 batch: 100 frames, 1511 rows, offsets to 48399
+03:21:52 commit: partition 0, 0.056 s, attempt 1
+03:21:52 batch: 200 frames, 2990 rows, offsets to 48599
+03:21:52 commit: partition 0, 0.052 s, attempt 1
+03:21:52 batch: 100 frames, 1516 rows, offsets to 48699
+03:21:52 commit: partition 0, 0.053 s, attempt 1
+03:21:52 batch: 200 frames, 2962 rows, offsets to 48899
+03:21:52 commit: partition 0, 0.050 s, attempt 1
+03:21:52 batch: 200 frames, 3016 rows, offsets to 49099
+03:21:52 commit: partition 0, 0.050 s, attempt 1
+03:21:52 batch: 100 frames, 1509 rows, offsets to 49199
+03:21:53 commit: partition 0, 0.055 s, attempt 1
+03:21:53 batch: 200 frames, 2988 rows, offsets to 49399
+03:21:53 commit: partition 0, 0.054 s, attempt 1
+03:21:53 batch: 100 frames, 1520 rows, offsets to 49499
+03:21:53 commit: partition 0, 0.054 s, attempt 1
+03:21:53 batch: 200 frames, 2982 rows, offsets to 49699
+03:21:53 commit: partition 0, 0.053 s, attempt 1
+03:21:53 batch: 200 frames, 2990 rows, offsets to 49899
+03:21:53 commit: partition 0, 0.053 s, attempt 1
+03:21:53 batch: 100 frames, 1516 rows, offsets to 49999
+03:21:53 commit: partition 0, 0.050 s, attempt 1
+03:21:53 batch: 100 frames, 1511 rows, offsets to 50099
+03:21:53 commit: partition 0, 0.053 s, attempt 1
+03:21:53 batch: 200 frames, 2990 rows, offsets to 50299
+03:21:53 commit: partition 0, 0.055 s, attempt 1
+03:21:53 batch: 100 frames, 1516 rows, offsets to 50399
+03:21:53 commit: partition 0, 0.050 s, attempt 1
+03:21:53 batch: 200 frames, 2962 rows, offsets to 50599
+03:21:53 commit: partition 0, 0.054 s, attempt 1
+03:21:53 batch: 200 frames, 3016 rows, offsets to 50799
+03:21:53 commit: partition 0, 0.055 s, attempt 1
+03:21:53 batch: 100 frames, 1509 rows, offsets to 50899
+03:21:53 commit: partition 0, 0.055 s, attempt 1
+03:21:53 batch: 200 frames, 2988 rows, offsets to 51099
+03:21:53 commit: partition 0, 0.055 s, attempt 1
+03:21:53 batch: 100 frames, 1520 rows, offsets to 51199
+03:21:53 commit: partition 0, 0.054 s, attempt 1
+03:21:53 batch: 200 frames, 2982 rows, offsets to 51399
+03:21:54 commit: partition 0, 0.048 s, attempt 1
+03:21:54 batch: 200 frames, 2990 rows, offsets to 51599
+03:21:54 commit: partition 0, 0.054 s, attempt 1
+03:21:54 batch: 100 frames, 1516 rows, offsets to 51699
+03:21:54 commit: partition 0, 0.056 s, attempt 1
+03:21:54 batch: 100 frames, 1511 rows, offsets to 51799
+03:21:54 commit: partition 0, 0.067 s, attempt 1
+03:21:54 batch: 200 frames, 2990 rows, offsets to 51999
+03:21:54 commit: partition 0, 0.056 s, attempt 1
+03:21:54 batch: 100 frames, 1516 rows, offsets to 52099
+03:21:54 commit: partition 0, 0.058 s, attempt 1
+03:21:54 batch: 200 frames, 2962 rows, offsets to 52299
+03:21:54 commit: partition 0, 0.053 s, attempt 1
+03:21:54 batch: 200 frames, 3016 rows, offsets to 52499
+03:21:54 commit: partition 0, 0.061 s, attempt 1
+03:21:54 batch: 100 frames, 1509 rows, offsets to 52599
+03:21:54 commit: partition 0, 0.058 s, attempt 1
+03:21:54 batch: 200 frames, 2988 rows, offsets to 52799
+03:21:54 commit: partition 0, 0.061 s, attempt 1
+03:21:54 batch: 100 frames, 1520 rows, offsets to 52899
+03:21:54 commit: partition 0, 0.062 s, attempt 1
+03:21:54 batch: 200 frames, 2982 rows, offsets to 53099
+03:21:54 commit: partition 0, 0.056 s, attempt 1
+03:21:54 batch: 200 frames, 2990 rows, offsets to 53299
+03:21:55 commit: partition 0, 0.065 s, attempt 1
+03:21:55 batch: 100 frames, 1516 rows, offsets to 53399
+03:21:55 commit: partition 0, 0.061 s, attempt 1
+03:21:55 batch: 100 frames, 1511 rows, offsets to 53499
+03:21:55 commit: partition 0, 0.053 s, attempt 1
+03:21:55 batch: 200 frames, 2990 rows, offsets to 53699
+03:21:55 commit: partition 0, 0.059 s, attempt 1
+03:21:55 batch: 100 frames, 1516 rows, offsets to 53799
+03:21:55 commit: partition 0, 0.055 s, attempt 1
+03:21:55 batch: 200 frames, 2962 rows, offsets to 53999
+03:21:55 commit: partition 0, 0.053 s, attempt 1
+03:21:55 batch: 200 frames, 3016 rows, offsets to 54199
+03:21:55 commit: partition 0, 0.053 s, attempt 1
+03:21:55 batch: 100 frames, 1509 rows, offsets to 54299
+03:21:55 commit: partition 0, 0.061 s, attempt 1
+03:21:55 batch: 200 frames, 2988 rows, offsets to 54499
+03:21:55 commit: partition 0, 0.068 s, attempt 1
+03:21:55 batch: 100 frames, 1520 rows, offsets to 54599
+03:21:55 commit: partition 0, 0.065 s, attempt 1
+03:21:55 batch: 200 frames, 2982 rows, offsets to 54799
+03:21:55 commit: partition 0, 0.077 s, attempt 1
+03:21:55 batch: 200 frames, 2990 rows, offsets to 54999
+03:21:55 commit: partition 0, 0.070 s, attempt 1
+03:21:55 batch: 100 frames, 1516 rows, offsets to 55099
+03:21:56 commit: partition 0, 0.068 s, attempt 1
+03:21:56 batch: 100 frames, 1511 rows, offsets to 55199
+03:21:56 commit: partition 0, 0.055 s, attempt 1
+03:21:56 batch: 200 frames, 2990 rows, offsets to 55399
+03:21:56 commit: partition 0, 0.054 s, attempt 1
+03:21:56 batch: 100 frames, 1516 rows, offsets to 55499
+03:21:56 commit: partition 0, 0.056 s, attempt 1
+03:21:56 batch: 200 frames, 2962 rows, offsets to 55699
+03:21:56 commit: partition 0, 0.057 s, attempt 1
+03:21:56 batch: 200 frames, 3016 rows, offsets to 55899
+03:21:56 commit: partition 0, 0.059 s, attempt 1
+03:21:56 batch: 100 frames, 1509 rows, offsets to 55999
+03:21:56 commit: partition 0, 0.060 s, attempt 1
+03:21:56 batch: 200 frames, 2988 rows, offsets to 56199
+03:21:56 commit: partition 0, 0.055 s, attempt 1
+03:21:56 batch: 100 frames, 1520 rows, offsets to 56299
+03:21:56 commit: partition 0, 0.055 s, attempt 1
+03:21:56 batch: 200 frames, 2982 rows, offsets to 56499
+03:21:56 commit: partition 0, 0.063 s, attempt 1
+03:21:56 batch: 200 frames, 2990 rows, offsets to 56699
+03:21:56 commit: partition 0, 0.056 s, attempt 1
+03:21:56 batch: 100 frames, 1516 rows, offsets to 56799
+03:21:56 commit: partition 0, 0.060 s, attempt 1
+03:21:56 batch: 100 frames, 1511 rows, offsets to 56899
+03:21:56 commit: partition 0, 0.060 s, attempt 1
+03:21:56 batch: 200 frames, 2990 rows, offsets to 57099
+03:21:57 commit: partition 0, 0.074 s, attempt 1
+03:21:57 batch: 100 frames, 1516 rows, offsets to 57199
+03:21:57 commit: partition 0, 0.059 s, attempt 1
+03:21:57 batch: 200 frames, 2962 rows, offsets to 57399
+03:21:57 commit: partition 0, 0.066 s, attempt 1
+03:21:57 batch: 200 frames, 3016 rows, offsets to 57599
+03:21:57 commit: partition 0, 0.066 s, attempt 1
+03:21:57 batch: 100 frames, 1509 rows, offsets to 57699
+03:21:57 commit: partition 0, 0.074 s, attempt 1
+03:21:57 batch: 200 frames, 2988 rows, offsets to 57899
+03:21:57 commit: partition 0, 0.074 s, attempt 1
+03:21:57 batch: 100 frames, 1520 rows, offsets to 57999
+03:21:57 commit: partition 0, 0.064 s, attempt 1
+03:21:57 batch: 200 frames, 2982 rows, offsets to 58199
+03:21:57 commit: partition 0, 0.061 s, attempt 1
+03:21:57 batch: 200 frames, 2990 rows, offsets to 58399
+03:21:57 commit: partition 0, 0.069 s, attempt 1
+03:21:57 batch: 100 frames, 1516 rows, offsets to 58499
+03:21:57 commit: partition 0, 0.060 s, attempt 1
+03:21:57 batch: 100 frames, 1511 rows, offsets to 58599
+03:21:58 commit: partition 0, 0.060 s, attempt 1
+03:21:58 batch: 200 frames, 2990 rows, offsets to 58799
+03:21:58 commit: partition 0, 0.062 s, attempt 1
+03:21:58 batch: 100 frames, 1516 rows, offsets to 58899
+03:21:58 commit: partition 0, 0.060 s, attempt 1
+03:21:58 batch: 200 frames, 2962 rows, offsets to 59099
+03:21:58 commit: partition 0, 0.052 s, attempt 1
+03:21:58 batch: 200 frames, 3016 rows, offsets to 59299
+03:21:58 commit: partition 0, 0.055 s, attempt 1
+03:21:58 batch: 100 frames, 1509 rows, offsets to 59399
+03:21:58 commit: partition 0, 0.074 s, attempt 1
+03:21:58 batch: 200 frames, 2988 rows, offsets to 59599
+03:21:58 commit: partition 0, 0.057 s, attempt 1
+03:21:58 batch: 100 frames, 1520 rows, offsets to 59699
+03:21:58 commit: partition 0, 0.061 s, attempt 1
+03:21:58 batch: 200 frames, 2982 rows, offsets to 59899
+03:21:58 commit: partition 0, 0.058 s, attempt 1
+03:21:58 batch: 200 frames, 2990 rows, offsets to 60099
+03:21:58 commit: partition 0, 0.058 s, attempt 1
+03:21:58 batch: 100 frames, 1516 rows, offsets to 60199
+03:21:58 commit: partition 0, 0.058 s, attempt 1
+03:21:58 batch: 100 frames, 1511 rows, offsets to 60299
+03:21:58 commit: partition 0, 0.054 s, attempt 1
+03:21:58 batch: 200 frames, 2990 rows, offsets to 60499
+03:21:58 commit: partition 0, 0.063 s, attempt 1
+03:21:58 batch: 100 frames, 1516 rows, offsets to 60599
+03:21:59 commit: partition 0, 0.055 s, attempt 1
+03:21:59 batch: 200 frames, 2962 rows, offsets to 60799
+03:21:59 commit: partition 0, 0.058 s, attempt 1
+03:21:59 batch: 200 frames, 3016 rows, offsets to 60999
+03:21:59 commit: partition 0, 0.054 s, attempt 1
+03:21:59 batch: 100 frames, 1509 rows, offsets to 61099
+03:21:59 commit: partition 0, 0.054 s, attempt 1
+03:21:59 batch: 200 frames, 2988 rows, offsets to 61299
+03:21:59 commit: partition 0, 0.055 s, attempt 1
+03:21:59 batch: 100 frames, 1520 rows, offsets to 61399
+03:21:59 commit: partition 0, 0.057 s, attempt 1
+03:21:59 batch: 200 frames, 2982 rows, offsets to 61599
+03:21:59 commit: partition 0, 0.049 s, attempt 1
+03:21:59 batch: 200 frames, 2990 rows, offsets to 61799
+03:21:59 commit: partition 0, 0.052 s, attempt 1
+03:21:59 batch: 100 frames, 1516 rows, offsets to 61899
+03:21:59 commit: partition 0, 0.054 s, attempt 1
+03:21:59 batch: 100 frames, 1511 rows, offsets to 61999
+03:21:59 commit: partition 0, 0.056 s, attempt 1
+03:21:59 batch: 200 frames, 2990 rows, offsets to 62199
+03:21:59 commit: partition 0, 0.052 s, attempt 1
+03:21:59 batch: 100 frames, 1516 rows, offsets to 62299
+03:21:59 commit: partition 0, 0.053 s, attempt 1
+03:21:59 batch: 200 frames, 2962 rows, offsets to 62499
+03:21:59 commit: partition 0, 0.051 s, attempt 1
+03:21:59 batch: 200 frames, 3016 rows, offsets to 62699
+03:22:00 commit: partition 0, 0.056 s, attempt 1
+03:22:00 batch: 100 frames, 1509 rows, offsets to 62799
+03:22:00 commit: partition 0, 0.055 s, attempt 1
+03:22:00 batch: 200 frames, 2988 rows, offsets to 62999
+03:22:00 commit: partition 0, 0.056 s, attempt 1
+03:22:00 batch: 100 frames, 1520 rows, offsets to 63099
+03:22:00 commit: partition 0, 0.055 s, attempt 1
+03:22:00 batch: 200 frames, 2982 rows, offsets to 63299
+03:22:00 commit: partition 0, 0.051 s, attempt 1
+03:22:00 batch: 200 frames, 2990 rows, offsets to 63499
+03:22:00 commit: partition 0, 0.057 s, attempt 1
+03:22:00 batch: 100 frames, 1516 rows, offsets to 63599
+03:22:00 commit: partition 0, 0.059 s, attempt 1
+03:22:00 batch: 100 frames, 1511 rows, offsets to 63699
+03:22:00 commit: partition 0, 0.058 s, attempt 1
+03:22:00 batch: 200 frames, 2990 rows, offsets to 63899
+03:22:00 commit: partition 0, 0.063 s, attempt 1
+03:22:00 batch: 100 frames, 1516 rows, offsets to 63999
+03:22:00 commit: partition 0, 0.054 s, attempt 1
+03:22:00 batch: 200 frames, 2962 rows, offsets to 64199
+03:22:00 commit: partition 0, 0.055 s, attempt 1
+03:22:00 batch: 200 frames, 3016 rows, offsets to 64399
+03:22:00 commit: partition 0, 0.060 s, attempt 1
+03:22:00 batch: 100 frames, 1509 rows, offsets to 64499
+03:22:00 commit: partition 0, 0.051 s, attempt 1
+03:22:00 batch: 200 frames, 2988 rows, offsets to 64699
+03:22:01 commit: partition 0, 0.057 s, attempt 1
+03:22:01 batch: 100 frames, 1520 rows, offsets to 64799
+03:22:01 commit: partition 0, 0.058 s, attempt 1
+03:22:01 batch: 200 frames, 2982 rows, offsets to 64999
+03:22:01 commit: partition 0, 0.053 s, attempt 1
+03:22:01 batch: 200 frames, 2990 rows, offsets to 65199
+03:22:01 commit: partition 0, 0.052 s, attempt 1
+03:22:01 batch: 100 frames, 1516 rows, offsets to 65299
+03:22:01 commit: partition 0, 0.060 s, attempt 1
+03:22:01 batch: 100 frames, 1511 rows, offsets to 65399
+03:22:01 commit: partition 0, 0.050 s, attempt 1
+03:22:01 batch: 200 frames, 2990 rows, offsets to 65599
+03:22:01 commit: partition 0, 0.051 s, attempt 1
+03:22:01 batch: 100 frames, 1516 rows, offsets to 65699
+03:22:01 commit: partition 0, 0.051 s, attempt 1
+03:22:01 batch: 200 frames, 2962 rows, offsets to 65899
+03:22:01 commit: partition 0, 0.054 s, attempt 1
+03:22:01 batch: 200 frames, 3016 rows, offsets to 66099
+03:22:01 commit: partition 0, 0.055 s, attempt 1
+03:22:01 batch: 100 frames, 1509 rows, offsets to 66199
+03:22:01 commit: partition 0, 0.061 s, attempt 1
+03:22:01 batch: 200 frames, 2988 rows, offsets to 66399
+03:22:01 commit: partition 0, 0.068 s, attempt 1
+03:22:01 batch: 100 frames, 1520 rows, offsets to 66499
+03:22:01 commit: partition 0, 0.054 s, attempt 1
+03:22:01 batch: 200 frames, 2982 rows, offsets to 66699
+03:22:02 commit: partition 0, 0.056 s, attempt 1
+03:22:02 batch: 200 frames, 2990 rows, offsets to 66899
+03:22:02 commit: partition 0, 0.062 s, attempt 1
+03:22:02 batch: 100 frames, 1516 rows, offsets to 66999
+03:22:02 commit: partition 0, 0.058 s, attempt 1
+03:22:02 batch: 100 frames, 1511 rows, offsets to 67099
+03:22:02 commit: partition 0, 0.053 s, attempt 1
+03:22:02 batch: 200 frames, 2990 rows, offsets to 67299
+03:22:02 commit: partition 0, 0.063 s, attempt 1
+03:22:02 batch: 100 frames, 1516 rows, offsets to 67399
+03:22:02 commit: partition 0, 0.066 s, attempt 1
+03:22:02 batch: 200 frames, 2962 rows, offsets to 67599
+03:22:02 commit: partition 0, 0.056 s, attempt 1
+03:22:02 batch: 200 frames, 3016 rows, offsets to 67799
+03:22:02 commit: partition 0, 0.071 s, attempt 1
+03:22:02 batch: 100 frames, 1509 rows, offsets to 67899
+03:22:02 commit: partition 0, 0.055 s, attempt 1
+03:22:02 batch: 200 frames, 2988 rows, offsets to 68099
+03:22:02 commit: partition 0, 0.051 s, attempt 1
+03:22:02 batch: 100 frames, 1520 rows, offsets to 68199
+03:22:02 commit: partition 0, 0.050 s, attempt 1
+03:22:02 batch: 200 frames, 2982 rows, offsets to 68399
+03:22:02 commit: partition 0, 0.053 s, attempt 1
+03:22:02 batch: 200 frames, 2990 rows, offsets to 68599
+03:22:02 commit: partition 0, 0.052 s, attempt 1
+03:22:02 batch: 100 frames, 1516 rows, offsets to 68699
+03:22:03 commit: partition 0, 0.056 s, attempt 1
+03:22:03 batch: 100 frames, 1511 rows, offsets to 68799
+03:22:03 commit: partition 0, 0.052 s, attempt 1
+03:22:03 batch: 200 frames, 2990 rows, offsets to 68999
+03:22:03 commit: partition 0, 0.063 s, attempt 1
+03:22:03 batch: 100 frames, 1516 rows, offsets to 69099
+03:22:03 commit: partition 0, 0.059 s, attempt 1
+03:22:03 batch: 200 frames, 2962 rows, offsets to 69299
+03:22:03 commit: partition 0, 0.056 s, attempt 1
+03:22:03 batch: 200 frames, 3016 rows, offsets to 69499
+03:22:03 commit: partition 0, 0.052 s, attempt 1
+03:22:03 batch: 100 frames, 1509 rows, offsets to 69599
+03:22:03 commit: partition 0, 0.060 s, attempt 1
+03:22:03 batch: 200 frames, 2988 rows, offsets to 69799
+03:22:03 commit: partition 0, 0.054 s, attempt 1
+03:22:03 batch: 100 frames, 1520 rows, offsets to 69899
+03:22:03 commit: partition 0, 0.052 s, attempt 1
+03:22:03 batch: 200 frames, 2982 rows, offsets to 70099
+03:22:03 commit: partition 0, 0.066 s, attempt 1
+03:22:03 batch: 200 frames, 2990 rows, offsets to 70299
+03:22:03 commit: partition 0, 0.057 s, attempt 1
+03:22:03 batch: 100 frames, 1516 rows, offsets to 70399
+03:22:03 commit: partition 0, 0.054 s, attempt 1
+03:22:03 batch: 100 frames, 1511 rows, offsets to 70499
+03:22:03 commit: partition 0, 0.051 s, attempt 1
+03:22:03 batch: 200 frames, 2990 rows, offsets to 70699
+03:22:04 commit: partition 0, 0.053 s, attempt 1
+03:22:04 batch: 100 frames, 1516 rows, offsets to 70799
+03:22:04 commit: partition 0, 0.056 s, attempt 1
+03:22:04 batch: 200 frames, 2962 rows, offsets to 70999
+03:22:04 commit: partition 0, 0.057 s, attempt 1
+03:22:04 batch: 200 frames, 3016 rows, offsets to 71199
+03:22:04 commit: partition 0, 0.056 s, attempt 1
+03:22:04 batch: 100 frames, 1509 rows, offsets to 71299
+03:22:04 commit: partition 0, 0.052 s, attempt 1
+03:22:04 batch: 200 frames, 2988 rows, offsets to 71499
+03:22:04 commit: partition 0, 0.055 s, attempt 1
+03:22:04 batch: 100 frames, 1520 rows, offsets to 71599
+03:22:04 commit: partition 0, 0.055 s, attempt 1
+03:22:04 batch: 200 frames, 2982 rows, offsets to 71799
+03:22:04 commit: partition 0, 0.053 s, attempt 1
+03:22:04 batch: 200 frames, 2990 rows, offsets to 71999
+03:22:04 commit: partition 0, 0.055 s, attempt 1
+03:22:04 batch: 100 frames, 1516 rows, offsets to 72099
+03:22:04 commit: partition 0, 0.050 s, attempt 1
+03:22:04 batch: 100 frames, 1511 rows, offsets to 72199
+03:22:04 commit: partition 0, 0.056 s, attempt 1
+03:22:04 batch: 200 frames, 2990 rows, offsets to 72399
+03:22:04 commit: partition 0, 0.057 s, attempt 1
+03:22:04 batch: 100 frames, 1516 rows, offsets to 72499
+03:22:04 commit: partition 0, 0.058 s, attempt 1
+03:22:04 batch: 200 frames, 2962 rows, offsets to 72699
+03:22:05 commit: partition 0, 0.058 s, attempt 1
+03:22:05 batch: 200 frames, 3016 rows, offsets to 72899
+03:22:05 commit: partition 0, 0.056 s, attempt 1
+03:22:05 batch: 100 frames, 1509 rows, offsets to 72999
+03:22:05 commit: partition 0, 0.056 s, attempt 1
+03:22:05 batch: 200 frames, 2988 rows, offsets to 73199
+03:22:05 commit: partition 0, 0.055 s, attempt 1
+03:22:05 batch: 100 frames, 1520 rows, offsets to 73299
+03:22:05 commit: partition 0, 0.055 s, attempt 1
+03:22:05 batch: 200 frames, 2982 rows, offsets to 73499
+03:22:05 commit: partition 0, 0.050 s, attempt 1
+03:22:05 batch: 200 frames, 2990 rows, offsets to 73699
+03:22:05 commit: partition 0, 0.053 s, attempt 1
+03:22:05 batch: 100 frames, 1516 rows, offsets to 73799
+03:22:05 commit: partition 0, 0.050 s, attempt 1
+03:22:05 batch: 100 frames, 1511 rows, offsets to 73899
+03:22:05 commit: partition 0, 0.056 s, attempt 1
+03:22:05 batch: 200 frames, 2990 rows, offsets to 74099
+03:22:05 commit: partition 0, 0.060 s, attempt 1
+03:22:05 batch: 100 frames, 1516 rows, offsets to 74199
+03:22:05 commit: partition 0, 0.059 s, attempt 1
+03:22:05 batch: 200 frames, 2962 rows, offsets to 74399
+03:22:05 commit: partition 0, 0.063 s, attempt 1
+03:22:05 batch: 200 frames, 3016 rows, offsets to 74599
+03:22:05 commit: partition 0, 0.060 s, attempt 1
+03:22:05 batch: 100 frames, 1509 rows, offsets to 74699
+03:22:06 commit: partition 0, 0.054 s, attempt 1
+03:22:06 batch: 200 frames, 2988 rows, offsets to 74899
+03:22:06 commit: partition 0, 0.055 s, attempt 1
+03:22:06 batch: 100 frames, 1520 rows, offsets to 74999
+03:22:06 commit: partition 0, 0.054 s, attempt 1
+03:22:06 batch: 200 frames, 2982 rows, offsets to 75199
+03:22:06 commit: partition 0, 0.050 s, attempt 1
+03:22:06 batch: 200 frames, 2990 rows, offsets to 75399
+03:22:06 commit: partition 0, 0.050 s, attempt 1
+03:22:06 batch: 100 frames, 1516 rows, offsets to 75499
+03:22:06 commit: partition 0, 0.067 s, attempt 1
+03:22:06 batch: 100 frames, 1511 rows, offsets to 75599
+03:22:06 commit: partition 0, 0.057 s, attempt 1
+03:22:06 batch: 200 frames, 2990 rows, offsets to 75799
+03:22:06 commit: partition 0, 0.059 s, attempt 1
+03:22:06 batch: 100 frames, 1516 rows, offsets to 75899
+03:22:06 commit: partition 0, 0.054 s, attempt 1
+03:22:06 batch: 200 frames, 2962 rows, offsets to 76099
+03:22:06 commit: partition 0, 0.056 s, attempt 1
+03:22:06 batch: 200 frames, 3016 rows, offsets to 76299
+03:22:06 commit: partition 0, 0.074 s, attempt 1
+03:22:06 batch: 100 frames, 1509 rows, offsets to 76399
+03:22:06 commit: partition 0, 0.066 s, attempt 1
+03:22:06 batch: 200 frames, 2988 rows, offsets to 76599
+03:22:06 commit: partition 0, 0.065 s, attempt 1
+03:22:06 batch: 100 frames, 1520 rows, offsets to 76699
+03:22:07 commit: partition 0, 0.067 s, attempt 1
+03:22:07 batch: 200 frames, 2982 rows, offsets to 76899
+03:22:07 commit: partition 0, 0.066 s, attempt 1
+03:22:07 batch: 200 frames, 2990 rows, offsets to 77099
+03:22:07 commit: partition 0, 0.062 s, attempt 1
+03:22:07 batch: 100 frames, 1516 rows, offsets to 77199
+03:22:07 commit: partition 0, 0.061 s, attempt 1
+03:22:07 batch: 100 frames, 1511 rows, offsets to 77299
+03:22:07 commit: partition 0, 0.051 s, attempt 1
+03:22:07 batch: 200 frames, 2990 rows, offsets to 77499
+03:22:07 commit: partition 0, 0.060 s, attempt 1
+03:22:07 batch: 100 frames, 1516 rows, offsets to 77599
+03:22:07 commit: partition 0, 0.060 s, attempt 1
+03:22:07 batch: 200 frames, 2962 rows, offsets to 77799
+03:22:07 commit: partition 0, 0.055 s, attempt 1
+03:22:07 batch: 200 frames, 3016 rows, offsets to 77999
+03:22:07 commit: partition 0, 0.057 s, attempt 1
+03:22:07 batch: 100 frames, 1509 rows, offsets to 78099
+03:22:07 commit: partition 0, 0.054 s, attempt 1
+03:22:07 batch: 200 frames, 2988 rows, offsets to 78299
+03:22:07 commit: partition 0, 0.062 s, attempt 1
+03:22:07 batch: 100 frames, 1520 rows, offsets to 78399
+03:22:07 commit: partition 0, 0.058 s, attempt 1
+03:22:07 batch: 200 frames, 2982 rows, offsets to 78599
+03:22:08 commit: partition 0, 0.054 s, attempt 1
+03:22:08 batch: 200 frames, 2990 rows, offsets to 78799
+03:22:08 commit: partition 0, 0.057 s, attempt 1
+03:22:08 batch: 100 frames, 1516 rows, offsets to 78899
+03:22:08 commit: partition 0, 0.052 s, attempt 1
+03:22:08 batch: 100 frames, 1511 rows, offsets to 78999
+03:22:08 commit: partition 0, 0.054 s, attempt 1
+03:22:08 batch: 200 frames, 2990 rows, offsets to 79199
+03:22:08 commit: partition 0, 0.055 s, attempt 1
+03:22:08 batch: 100 frames, 1516 rows, offsets to 79299
+03:22:08 commit: partition 0, 0.051 s, attempt 1
+03:22:08 batch: 200 frames, 2962 rows, offsets to 79499
+03:22:08 commit: partition 0, 0.059 s, attempt 1
+03:22:08 batch: 200 frames, 3016 rows, offsets to 79699
+03:22:08 commit: partition 0, 0.066 s, attempt 1
+03:22:08 batch: 100 frames, 1509 rows, offsets to 79799
+03:22:08 commit: partition 0, 0.062 s, attempt 1
+03:22:08 batch: 200 frames, 2988 rows, offsets to 79999
+03:22:08 commit: partition 0, 0.070 s, attempt 1
+03:22:08 batch: 100 frames, 1520 rows, offsets to 80099
+03:22:08 commit: partition 0, 0.069 s, attempt 1
+03:22:08 batch: 200 frames, 2982 rows, offsets to 80299
+03:22:08 commit: partition 0, 0.071 s, attempt 1
+03:22:08 batch: 200 frames, 2990 rows, offsets to 80499
+03:22:09 commit: partition 0, 0.066 s, attempt 1
+03:22:09 batch: 100 frames, 1516 rows, offsets to 80599
+03:22:09 commit: partition 0, 0.060 s, attempt 1
+03:22:09 batch: 100 frames, 1511 rows, offsets to 80699
+03:22:09 commit: partition 0, 0.064 s, attempt 1
+03:22:09 batch: 200 frames, 2990 rows, offsets to 80899
+03:22:09 commit: partition 0, 0.067 s, attempt 1
+03:22:09 batch: 100 frames, 1516 rows, offsets to 80999
+03:22:09 commit: partition 0, 0.061 s, attempt 1
+03:22:09 batch: 200 frames, 2962 rows, offsets to 81199
+03:22:09 commit: partition 0, 0.065 s, attempt 1
+03:22:09 batch: 200 frames, 3016 rows, offsets to 81399
+03:22:09 commit: partition 0, 0.068 s, attempt 1
+03:22:09 batch: 100 frames, 1509 rows, offsets to 81499
+03:22:09 commit: partition 0, 0.062 s, attempt 1
+03:22:09 batch: 200 frames, 2988 rows, offsets to 81699
+03:22:09 commit: partition 0, 0.068 s, attempt 1
+03:22:09 batch: 100 frames, 1520 rows, offsets to 81799
+03:22:09 commit: partition 0, 0.063 s, attempt 1
+03:22:09 batch: 200 frames, 2982 rows, offsets to 81999
+03:22:09 commit: partition 0, 0.073 s, attempt 1
+03:22:09 batch: 200 frames, 2990 rows, offsets to 82199
+03:22:10 commit: partition 0, 0.063 s, attempt 1
+03:22:10 batch: 100 frames, 1516 rows, offsets to 82299
+03:22:10 commit: partition 0, 0.064 s, attempt 1
+03:22:10 batch: 100 frames, 1511 rows, offsets to 82399
+03:22:10 commit: partition 0, 0.065 s, attempt 1
+03:22:10 batch: 200 frames, 2990 rows, offsets to 82599
+03:22:10 commit: partition 0, 0.065 s, attempt 1
+03:22:10 batch: 100 frames, 1516 rows, offsets to 82699
+03:22:10 commit: partition 0, 0.066 s, attempt 1
+03:22:10 batch: 200 frames, 2962 rows, offsets to 82899
+03:22:10 commit: partition 0, 0.064 s, attempt 1
+03:22:10 batch: 200 frames, 3016 rows, offsets to 83099
+03:22:10 commit: partition 0, 0.074 s, attempt 1
+03:22:10 batch: 100 frames, 1509 rows, offsets to 83199
+03:22:10 commit: partition 0, 0.067 s, attempt 1
+03:22:10 batch: 200 frames, 2988 rows, offsets to 83399
+03:22:10 commit: partition 0, 0.067 s, attempt 1
+03:22:10 batch: 100 frames, 1520 rows, offsets to 83499
+03:22:10 commit: partition 0, 0.066 s, attempt 1
+03:22:10 batch: 200 frames, 2982 rows, offsets to 83699
+03:22:10 commit: partition 0, 0.069 s, attempt 1
+03:22:10 batch: 200 frames, 2990 rows, offsets to 83899
+03:22:11 commit: partition 0, 0.056 s, attempt 1
+03:22:11 batch: 100 frames, 1516 rows, offsets to 83999
+03:22:11 commit: partition 0, 0.062 s, attempt 1
+03:22:11 batch: 100 frames, 1511 rows, offsets to 84099
+03:22:11 commit: partition 0, 0.064 s, attempt 1
+03:22:11 batch: 200 frames, 2990 rows, offsets to 84299
+03:22:11 commit: partition 0, 0.065 s, attempt 1
+03:22:11 batch: 100 frames, 1516 rows, offsets to 84399
+03:22:11 commit: partition 0, 0.066 s, attempt 1
+03:22:11 batch: 200 frames, 2962 rows, offsets to 84599
+03:22:11 commit: partition 0, 0.072 s, attempt 1
+03:22:11 batch: 200 frames, 3016 rows, offsets to 84799
+03:22:11 commit: partition 0, 0.068 s, attempt 1
+03:22:11 batch: 100 frames, 1509 rows, offsets to 84899
+03:22:11 commit: partition 0, 0.059 s, attempt 1
+03:22:11 batch: 200 frames, 2988 rows, offsets to 85099
+03:22:11 commit: partition 0, 0.065 s, attempt 1
+03:22:11 batch: 100 frames, 1520 rows, offsets to 85199
+03:22:11 commit: partition 0, 0.062 s, attempt 1
+03:22:11 batch: 200 frames, 2982 rows, offsets to 85399
+03:22:11 commit: partition 0, 0.060 s, attempt 1
+03:22:11 batch: 200 frames, 2990 rows, offsets to 85599
+03:22:11 commit: partition 0, 0.058 s, attempt 1
+03:22:11 batch: 100 frames, 1516 rows, offsets to 85699
+03:22:12 commit: partition 0, 0.054 s, attempt 1
+03:22:12 batch: 100 frames, 1511 rows, offsets to 85799
+03:22:12 commit: partition 0, 0.057 s, attempt 1
+03:22:12 batch: 200 frames, 2990 rows, offsets to 85999
+03:22:12 commit: partition 0, 0.057 s, attempt 1
+03:22:12 batch: 100 frames, 1516 rows, offsets to 86099
+03:22:12 commit: partition 0, 0.065 s, attempt 1
+03:22:12 batch: 200 frames, 2962 rows, offsets to 86299
+03:22:12 commit: partition 0, 0.058 s, attempt 1
+03:22:12 batch: 200 frames, 3016 rows, offsets to 86499
+03:22:12 commit: partition 0, 0.061 s, attempt 1
+03:22:12 batch: 100 frames, 1509 rows, offsets to 86599
+03:22:12 commit: partition 0, 0.072 s, attempt 1
+03:22:12 batch: 200 frames, 2988 rows, offsets to 86799
+03:22:12 commit: partition 0, 0.077 s, attempt 1
+03:22:12 batch: 100 frames, 1520 rows, offsets to 86899
+03:22:12 commit: partition 0, 0.066 s, attempt 1
+03:22:12 batch: 200 frames, 2982 rows, offsets to 87099
+03:22:12 commit: partition 0, 0.070 s, attempt 1
+03:22:12 batch: 200 frames, 2990 rows, offsets to 87299
+03:22:12 commit: partition 0, 0.068 s, attempt 1
+03:22:12 batch: 100 frames, 1516 rows, offsets to 87399
+03:22:13 commit: partition 0, 0.064 s, attempt 1
+03:22:13 batch: 100 frames, 1511 rows, offsets to 87499
+03:22:13 commit: partition 0, 0.075 s, attempt 1
+03:22:13 batch: 200 frames, 2990 rows, offsets to 87699
+03:22:13 commit: partition 0, 0.069 s, attempt 1
+03:22:13 batch: 100 frames, 1516 rows, offsets to 87799
+03:22:13 commit: partition 0, 0.064 s, attempt 1
+03:22:13 batch: 200 frames, 2962 rows, offsets to 87999
+03:22:13 commit: partition 0, 0.062 s, attempt 1
+03:22:13 batch: 200 frames, 3016 rows, offsets to 88199
+03:22:13 commit: partition 0, 0.061 s, attempt 1
+03:22:13 batch: 100 frames, 1509 rows, offsets to 88299
+03:22:13 commit: partition 0, 0.061 s, attempt 1
+03:22:13 batch: 200 frames, 2988 rows, offsets to 88499
+03:22:13 commit: partition 0, 0.055 s, attempt 1
+03:22:13 batch: 100 frames, 1520 rows, offsets to 88599
+03:22:13 commit: partition 0, 0.074 s, attempt 1
+03:22:13 batch: 200 frames, 2982 rows, offsets to 88799
+03:22:13 commit: partition 0, 0.066 s, attempt 1
+03:22:13 batch: 200 frames, 2990 rows, offsets to 88999
+03:22:13 commit: partition 0, 0.063 s, attempt 1
+03:22:13 batch: 100 frames, 1516 rows, offsets to 89099
+03:22:13 commit: partition 0, 0.065 s, attempt 1
+03:22:13 batch: 100 frames, 1511 rows, offsets to 89199
+03:22:14 commit: partition 0, 0.055 s, attempt 1
+03:22:14 batch: 200 frames, 2990 rows, offsets to 89399
+03:22:14 commit: partition 0, 0.067 s, attempt 1
+03:22:14 batch: 100 frames, 1516 rows, offsets to 89499
+03:22:14 commit: partition 0, 0.063 s, attempt 1
+03:22:14 batch: 200 frames, 2962 rows, offsets to 89699
+03:22:14 commit: partition 0, 0.064 s, attempt 1
+03:22:14 batch: 200 frames, 3016 rows, offsets to 89899
+03:22:14 commit: partition 0, 0.055 s, attempt 1
+03:22:14 batch: 100 frames, 1509 rows, offsets to 89999
+03:22:14 commit: partition 0, 0.058 s, attempt 1
+03:22:14 batch: 200 frames, 2988 rows, offsets to 90199
+03:22:14 commit: partition 0, 0.060 s, attempt 1
+03:22:14 batch: 100 frames, 1520 rows, offsets to 90299
+03:22:14 commit: partition 0, 0.055 s, attempt 1
+03:22:14 batch: 200 frames, 2982 rows, offsets to 90499
+03:22:14 commit: partition 0, 0.065 s, attempt 1
+03:22:14 batch: 200 frames, 2990 rows, offsets to 90699
+03:22:14 commit: partition 0, 0.058 s, attempt 1
+03:22:14 batch: 100 frames, 1516 rows, offsets to 90799
+03:22:14 commit: partition 0, 0.061 s, attempt 1
+03:22:14 batch: 100 frames, 1511 rows, offsets to 90899
+03:22:14 commit: partition 0, 0.062 s, attempt 1
+03:22:14 batch: 200 frames, 2990 rows, offsets to 91099
+03:22:15 commit: partition 0, 0.064 s, attempt 1
+03:22:15 batch: 100 frames, 1516 rows, offsets to 91199
+03:22:15 commit: partition 0, 0.068 s, attempt 1
+03:22:15 batch: 200 frames, 2962 rows, offsets to 91399
+03:22:15 commit: partition 0, 0.065 s, attempt 1
+03:22:15 batch: 200 frames, 3016 rows, offsets to 91599
+03:22:15 commit: partition 0, 0.065 s, attempt 1
+03:22:15 batch: 100 frames, 1509 rows, offsets to 91699
+03:22:15 commit: partition 0, 0.063 s, attempt 1
+03:22:15 batch: 200 frames, 2988 rows, offsets to 91899
+03:22:15 commit: partition 0, 0.072 s, attempt 1
+03:22:15 batch: 100 frames, 1520 rows, offsets to 91999
+03:22:15 commit: partition 0, 0.059 s, attempt 1
+03:22:15 batch: 200 frames, 2982 rows, offsets to 92199
+03:22:15 commit: partition 0, 0.059 s, attempt 1
+03:22:15 batch: 200 frames, 2990 rows, offsets to 92399
+03:22:15 commit: partition 0, 0.051 s, attempt 1
+03:22:15 batch: 100 frames, 1516 rows, offsets to 92499
+03:22:15 commit: partition 0, 0.055 s, attempt 1
+03:22:15 batch: 100 frames, 1511 rows, offsets to 92599
+03:22:15 commit: partition 0, 0.056 s, attempt 1
+03:22:15 batch: 200 frames, 2990 rows, offsets to 92799
+03:22:15 commit: partition 0, 0.063 s, attempt 1
+03:22:15 batch: 100 frames, 1516 rows, offsets to 92899
+03:22:16 commit: partition 0, 0.059 s, attempt 1
+03:22:16 batch: 200 frames, 2962 rows, offsets to 93099
+03:22:16 commit: partition 0, 0.071 s, attempt 1
+03:22:16 batch: 200 frames, 3016 rows, offsets to 93299
+03:22:16 commit: partition 0, 0.054 s, attempt 1
+03:22:16 batch: 100 frames, 1509 rows, offsets to 93399
+03:22:16 commit: partition 0, 0.058 s, attempt 1
+03:22:16 batch: 200 frames, 2988 rows, offsets to 93599
+03:22:16 commit: partition 0, 0.054 s, attempt 1
+03:22:16 batch: 100 frames, 1520 rows, offsets to 93699
+03:22:16 commit: partition 0, 0.055 s, attempt 1
+03:22:16 batch: 200 frames, 2982 rows, offsets to 93899
+03:22:16 commit: partition 0, 0.053 s, attempt 1
+03:22:16 batch: 200 frames, 2990 rows, offsets to 94099
+03:22:16 commit: partition 0, 0.066 s, attempt 1
+03:22:16 batch: 100 frames, 1516 rows, offsets to 94199
+03:22:16 commit: partition 0, 0.055 s, attempt 1
+03:22:16 batch: 100 frames, 1511 rows, offsets to 94299
+03:22:16 commit: partition 0, 0.058 s, attempt 1
+03:22:16 batch: 200 frames, 2990 rows, offsets to 94499
+03:22:16 commit: partition 0, 0.057 s, attempt 1
+03:22:16 batch: 100 frames, 1516 rows, offsets to 94599
+03:22:16 commit: partition 0, 0.057 s, attempt 1
+03:22:16 batch: 200 frames, 2962 rows, offsets to 94799
+03:22:17 commit: partition 0, 0.056 s, attempt 1
+03:22:17 batch: 200 frames, 3016 rows, offsets to 94999
+03:22:17 commit: partition 0, 0.056 s, attempt 1
+03:22:17 batch: 100 frames, 1509 rows, offsets to 95099
+03:22:17 commit: partition 0, 0.052 s, attempt 1
+03:22:17 batch: 200 frames, 2988 rows, offsets to 95299
+03:22:17 commit: partition 0, 0.052 s, attempt 1
+03:22:17 batch: 100 frames, 1520 rows, offsets to 95399
+03:22:17 commit: partition 0, 0.053 s, attempt 1
+03:22:17 batch: 200 frames, 2982 rows, offsets to 95599
+03:22:17 commit: partition 0, 0.062 s, attempt 1
+03:22:17 batch: 200 frames, 2990 rows, offsets to 95799
+03:22:17 commit: partition 0, 0.056 s, attempt 1
+03:22:17 batch: 100 frames, 1516 rows, offsets to 95899
+03:22:17 commit: partition 0, 0.060 s, attempt 1
+03:22:17 batch: 100 frames, 1511 rows, offsets to 95999
+03:22:17 commit: partition 0, 0.056 s, attempt 1
+03:22:17 batch: 200 frames, 2990 rows, offsets to 96199
+03:22:17 commit: partition 0, 0.057 s, attempt 1
+03:22:17 batch: 100 frames, 1516 rows, offsets to 96299
+03:22:17 commit: partition 0, 0.064 s, attempt 1
+03:22:17 batch: 200 frames, 2962 rows, offsets to 96499
+03:22:17 commit: partition 0, 0.060 s, attempt 1
+03:22:17 batch: 200 frames, 3016 rows, offsets to 96699
+03:22:17 commit: partition 0, 0.061 s, attempt 1
+03:22:17 batch: 100 frames, 1509 rows, offsets to 96799
+03:22:18 commit: partition 0, 0.052 s, attempt 1
+03:22:18 batch: 200 frames, 2988 rows, offsets to 96999
+03:22:18 commit: partition 0, 0.063 s, attempt 1
+03:22:18 batch: 100 frames, 1520 rows, offsets to 97099
+03:22:18 commit: partition 0, 0.060 s, attempt 1
+03:22:18 batch: 200 frames, 2982 rows, offsets to 97299
+03:22:18 commit: partition 0, 0.055 s, attempt 1
+03:22:18 batch: 200 frames, 2990 rows, offsets to 97499
+03:22:18 commit: partition 0, 0.059 s, attempt 1
+03:22:18 batch: 100 frames, 1516 rows, offsets to 97599
+03:22:18 commit: partition 0, 0.059 s, attempt 1
+03:22:18 batch: 100 frames, 1511 rows, offsets to 97699
+03:22:18 commit: partition 0, 0.064 s, attempt 1
+03:22:18 batch: 200 frames, 2990 rows, offsets to 97899
+03:22:18 commit: partition 0, 0.062 s, attempt 1
+03:22:18 batch: 100 frames, 1516 rows, offsets to 97999
+03:22:18 commit: partition 0, 0.057 s, attempt 1
+03:22:18 batch: 200 frames, 2962 rows, offsets to 98199
+03:22:18 commit: partition 0, 0.064 s, attempt 1
+03:22:18 batch: 200 frames, 3016 rows, offsets to 98399
+03:22:18 commit: partition 0, 0.058 s, attempt 1
+03:22:18 batch: 100 frames, 1509 rows, offsets to 98499
+03:22:18 commit: partition 0, 0.064 s, attempt 1
+03:22:18 batch: 200 frames, 2988 rows, offsets to 98699
+03:22:19 commit: partition 0, 0.063 s, attempt 1
+03:22:19 batch: 100 frames, 1520 rows, offsets to 98799
+03:22:19 commit: partition 0, 0.053 s, attempt 1
+03:22:19 batch: 200 frames, 2982 rows, offsets to 98999
+03:22:19 commit: partition 0, 0.062 s, attempt 1
+03:22:19 batch: 200 frames, 2990 rows, offsets to 99199
+03:22:19 commit: partition 0, 0.059 s, attempt 1
+03:22:19 batch: 100 frames, 1516 rows, offsets to 99299
+03:22:19 commit: partition 0, 0.054 s, attempt 1
+03:22:19 batch: 100 frames, 1511 rows, offsets to 99399
+03:22:19 commit: partition 0, 0.052 s, attempt 1
+03:22:19 batch: 200 frames, 2990 rows, offsets to 99599
+03:22:19 commit: partition 0, 0.053 s, attempt 1
+03:22:19 batch: 100 frames, 1516 rows, offsets to 99699
+03:22:19 commit: partition 0, 0.049 s, attempt 1
+03:22:19 batch: 200 frames, 2962 rows, offsets to 99899
+03:22:19 commit: partition 0, 0.049 s, attempt 1
+03:22:19 batch: 200 frames, 3016 rows, offsets to 100099
+03:22:19 commit: partition 0, 0.054 s, attempt 1
+03:22:19 batch: 100 frames, 1509 rows, offsets to 100199
+03:22:19 commit: partition 0, 0.052 s, attempt 1
+03:22:19 batch: 200 frames, 2988 rows, offsets to 100399
+03:22:19 commit: partition 0, 0.050 s, attempt 1
+03:22:19 batch: 100 frames, 1520 rows, offsets to 100499
+03:22:19 commit: partition 0, 0.053 s, attempt 1
+03:22:19 batch: 200 frames, 2982 rows, offsets to 100699
+03:22:19 commit: partition 0, 0.057 s, attempt 1
+03:22:19 batch: 200 frames, 2990 rows, offsets to 100899
+03:22:20 commit: partition 0, 0.052 s, attempt 1
+03:22:20 batch: 100 frames, 1516 rows, offsets to 100999
+03:22:20 commit: partition 0, 0.049 s, attempt 1
+03:22:20 batch: 100 frames, 1511 rows, offsets to 101099
+03:22:20 commit: partition 0, 0.056 s, attempt 1
+03:22:20 batch: 200 frames, 2990 rows, offsets to 101299
+03:22:20 commit: partition 0, 0.056 s, attempt 1
+03:22:20 batch: 100 frames, 1516 rows, offsets to 101399
+03:22:20 commit: partition 0, 0.053 s, attempt 1
+03:22:20 batch: 200 frames, 2962 rows, offsets to 101599
+03:22:20 commit: partition 0, 0.054 s, attempt 1
+03:22:20 batch: 200 frames, 3016 rows, offsets to 101799
+03:22:20 commit: partition 0, 0.050 s, attempt 1
+03:22:20 batch: 100 frames, 1509 rows, offsets to 101899
+03:22:20 commit: partition 0, 0.052 s, attempt 1
+03:22:20 batch: 200 frames, 2988 rows, offsets to 102099
+03:22:20 commit: partition 0, 0.055 s, attempt 1
+03:22:20 batch: 100 frames, 1520 rows, offsets to 102199
+03:22:20 commit: partition 0, 0.056 s, attempt 1
+03:22:20 batch: 200 frames, 2982 rows, offsets to 102399
+03:22:20 commit: partition 0, 0.057 s, attempt 1
+03:22:20 batch: 200 frames, 2990 rows, offsets to 102599
+03:22:20 commit: partition 0, 0.055 s, attempt 1
+03:22:20 batch: 100 frames, 1516 rows, offsets to 102699
+03:22:20 commit: partition 0, 0.056 s, attempt 1
+03:22:20 batch: 100 frames, 1511 rows, offsets to 102799
+03:22:21 commit: partition 0, 0.063 s, attempt 1
+03:22:21 batch: 200 frames, 2990 rows, offsets to 102999
+03:22:21 commit: partition 0, 0.061 s, attempt 1
+03:22:21 batch: 100 frames, 1516 rows, offsets to 103099
+03:22:21 commit: partition 0, 0.059 s, attempt 1
+03:22:21 batch: 200 frames, 2962 rows, offsets to 103299
+03:22:21 commit: partition 0, 0.058 s, attempt 1
+03:22:21 batch: 200 frames, 3016 rows, offsets to 103499
+03:22:21 commit: partition 0, 0.058 s, attempt 1
+03:22:21 batch: 100 frames, 1509 rows, offsets to 103599
+03:22:21 commit: partition 0, 0.071 s, attempt 1
+03:22:21 batch: 200 frames, 2988 rows, offsets to 103799
+03:22:21 commit: partition 0, 0.061 s, attempt 1
+03:22:21 batch: 100 frames, 1520 rows, offsets to 103899
+03:22:21 commit: partition 0, 0.057 s, attempt 1
+03:22:21 batch: 200 frames, 2982 rows, offsets to 104099
+03:22:21 commit: partition 0, 0.057 s, attempt 1
+03:22:21 batch: 200 frames, 2990 rows, offsets to 104299
+03:22:21 commit: partition 0, 0.054 s, attempt 1
+03:22:21 batch: 100 frames, 1516 rows, offsets to 104399
+03:22:21 commit: partition 0, 0.062 s, attempt 1
+03:22:21 batch: 100 frames, 1511 rows, offsets to 104499
+03:22:21 commit: partition 0, 0.063 s, attempt 1
+03:22:21 batch: 200 frames, 2990 rows, offsets to 104699
+03:22:21 commit: partition 0, 0.061 s, attempt 1
+03:22:21 batch: 100 frames, 1516 rows, offsets to 104799
+03:22:22 commit: partition 0, 0.063 s, attempt 1
+03:22:22 batch: 200 frames, 2962 rows, offsets to 104999
+03:22:22 commit: partition 0, 0.062 s, attempt 1
+03:22:22 batch: 200 frames, 3016 rows, offsets to 105199
+03:22:22 commit: partition 0, 0.058 s, attempt 1
+03:22:22 batch: 100 frames, 1509 rows, offsets to 105299
+03:22:22 commit: partition 0, 0.055 s, attempt 1
+03:22:22 batch: 200 frames, 2988 rows, offsets to 105499
+03:22:22 commit: partition 0, 0.056 s, attempt 1
+03:22:22 batch: 100 frames, 1520 rows, offsets to 105599
+03:22:22 commit: partition 0, 0.059 s, attempt 1
+03:22:22 batch: 200 frames, 2982 rows, offsets to 105799
+03:22:22 commit: partition 0, 0.056 s, attempt 1
+03:22:22 batch: 200 frames, 2990 rows, offsets to 105999
+03:22:22 commit: partition 0, 0.058 s, attempt 1
+03:22:22 batch: 100 frames, 1516 rows, offsets to 106099
+03:22:22 commit: partition 0, 0.058 s, attempt 1
+03:22:22 batch: 100 frames, 1511 rows, offsets to 106199
+03:22:22 commit: partition 0, 0.056 s, attempt 1
+03:22:22 batch: 200 frames, 2990 rows, offsets to 106399
+03:22:22 commit: partition 0, 0.056 s, attempt 1
+03:22:22 batch: 100 frames, 1516 rows, offsets to 106499
+03:22:22 commit: partition 0, 0.061 s, attempt 1
+03:22:22 batch: 200 frames, 2962 rows, offsets to 106699
+03:22:23 commit: partition 0, 0.064 s, attempt 1
+03:22:23 batch: 200 frames, 3016 rows, offsets to 106899
+03:22:23 commit: partition 0, 0.072 s, attempt 1
+03:22:23 batch: 100 frames, 1509 rows, offsets to 106999
+03:22:23 commit: partition 0, 0.056 s, attempt 1
+03:22:23 batch: 200 frames, 2988 rows, offsets to 107199
+03:22:23 commit: partition 0, 0.058 s, attempt 1
+03:22:23 batch: 100 frames, 1520 rows, offsets to 107299
+03:22:23 commit: partition 0, 0.056 s, attempt 1
+03:22:23 batch: 200 frames, 2982 rows, offsets to 107499
+03:22:23 commit: partition 0, 0.056 s, attempt 1
+03:22:23 batch: 200 frames, 2990 rows, offsets to 107699
+03:22:23 commit: partition 0, 0.057 s, attempt 1
+03:22:23 batch: 100 frames, 1516 rows, offsets to 107799
+03:22:23 commit: partition 0, 0.057 s, attempt 1
+03:22:23 batch: 100 frames, 1511 rows, offsets to 107899
+03:22:23 commit: partition 0, 0.056 s, attempt 1
+03:22:23 batch: 200 frames, 2990 rows, offsets to 108099
+03:22:23 commit: partition 0, 0.060 s, attempt 1
+03:22:23 batch: 100 frames, 1516 rows, offsets to 108199
+03:22:23 commit: partition 0, 0.065 s, attempt 1
+03:22:23 batch: 200 frames, 2962 rows, offsets to 108399
+03:22:23 commit: partition 0, 0.059 s, attempt 1
+03:22:23 batch: 200 frames, 3016 rows, offsets to 108599
+03:22:23 commit: partition 0, 0.058 s, attempt 1
+03:22:23 batch: 100 frames, 1509 rows, offsets to 108699
+03:22:24 commit: partition 0, 0.060 s, attempt 1
+03:22:24 batch: 200 frames, 2988 rows, offsets to 108899
+03:22:24 commit: partition 0, 0.059 s, attempt 1
+03:22:24 batch: 100 frames, 1520 rows, offsets to 108999
+03:22:24 commit: partition 0, 0.056 s, attempt 1
+03:22:24 batch: 200 frames, 2982 rows, offsets to 109199
+03:22:24 commit: partition 0, 0.056 s, attempt 1
+03:22:24 batch: 200 frames, 2990 rows, offsets to 109399
+03:22:24 commit: partition 0, 0.059 s, attempt 1
+03:22:24 batch: 100 frames, 1516 rows, offsets to 109499
+03:22:24 commit: partition 0, 0.053 s, attempt 1
+03:22:24 batch: 100 frames, 1511 rows, offsets to 109599
+03:22:24 commit: partition 0, 0.064 s, attempt 1
+03:22:24 batch: 200 frames, 2990 rows, offsets to 109799
+03:22:24 commit: partition 0, 0.055 s, attempt 1
+03:22:24 batch: 100 frames, 1516 rows, offsets to 109899
+03:22:24 commit: partition 0, 0.056 s, attempt 1
+03:22:24 batch: 200 frames, 2962 rows, offsets to 110099
+03:22:24 commit: partition 0, 0.055 s, attempt 1
+03:22:24 batch: 200 frames, 3016 rows, offsets to 110299
+03:22:24 commit: partition 0, 0.059 s, attempt 1
+03:22:24 batch: 100 frames, 1509 rows, offsets to 110399
+03:22:24 commit: partition 0, 0.063 s, attempt 1
+03:22:24 batch: 200 frames, 2988 rows, offsets to 110599
+03:22:25 commit: partition 0, 0.061 s, attempt 1
+03:22:25 batch: 100 frames, 1520 rows, offsets to 110699
+03:22:25 commit: partition 0, 0.056 s, attempt 1
+03:22:25 batch: 200 frames, 2982 rows, offsets to 110899
+03:22:25 commit: partition 0, 0.060 s, attempt 1
+03:22:25 batch: 200 frames, 2990 rows, offsets to 111099
+03:22:25 commit: partition 0, 0.062 s, attempt 1
+03:22:25 batch: 100 frames, 1516 rows, offsets to 111199
+03:22:25 commit: partition 0, 0.062 s, attempt 1
+03:22:25 batch: 100 frames, 1511 rows, offsets to 111299
+03:22:25 commit: partition 0, 0.076 s, attempt 1
+03:22:25 batch: 200 frames, 2990 rows, offsets to 111499
+03:22:25 commit: partition 0, 0.062 s, attempt 1
+03:22:25 batch: 100 frames, 1516 rows, offsets to 111599
+03:22:25 commit: partition 0, 0.062 s, attempt 1
+03:22:25 batch: 200 frames, 2962 rows, offsets to 111799
+03:22:25 commit: partition 0, 0.058 s, attempt 1
+03:22:25 batch: 200 frames, 3016 rows, offsets to 111999
+03:22:25 commit: partition 0, 0.067 s, attempt 1
+03:22:25 batch: 100 frames, 1509 rows, offsets to 112099
+03:22:25 commit: partition 0, 0.058 s, attempt 1
+03:22:25 batch: 200 frames, 2988 rows, offsets to 112299
+03:22:25 commit: partition 0, 0.069 s, attempt 1
+03:22:25 batch: 100 frames, 1520 rows, offsets to 112399
+03:22:26 commit: partition 0, 0.065 s, attempt 1
+03:22:26 batch: 200 frames, 2982 rows, offsets to 112599
+03:22:26 commit: partition 0, 0.071 s, attempt 1
+03:22:26 batch: 200 frames, 2990 rows, offsets to 112799
+03:22:26 commit: partition 0, 0.069 s, attempt 1
+03:22:26 batch: 100 frames, 1516 rows, offsets to 112899
+03:22:26 commit: partition 0, 0.064 s, attempt 1
+03:22:26 batch: 100 frames, 1511 rows, offsets to 112999
+03:22:26 commit: partition 0, 0.064 s, attempt 1
+03:22:26 batch: 200 frames, 2990 rows, offsets to 113199
+03:22:26 commit: partition 0, 0.067 s, attempt 1
+03:22:26 batch: 100 frames, 1516 rows, offsets to 113299
+03:22:26 commit: partition 0, 0.066 s, attempt 1
+03:22:26 batch: 200 frames, 2962 rows, offsets to 113499
+03:22:26 commit: partition 0, 0.061 s, attempt 1
+03:22:26 batch: 200 frames, 3016 rows, offsets to 113699
+03:22:26 commit: partition 0, 0.061 s, attempt 1
+03:22:26 batch: 100 frames, 1509 rows, offsets to 113799
+03:22:26 commit: partition 0, 0.065 s, attempt 1
+03:22:26 batch: 200 frames, 2988 rows, offsets to 113999
+03:22:26 commit: partition 0, 0.062 s, attempt 1
+03:22:26 batch: 100 frames, 1520 rows, offsets to 114099
+03:22:26 commit: partition 0, 0.057 s, attempt 1
+03:22:26 batch: 200 frames, 2982 rows, offsets to 114299
+03:22:27 commit: partition 0, 0.059 s, attempt 1
+03:22:27 batch: 200 frames, 2990 rows, offsets to 114499
+03:22:27 commit: partition 0, 0.066 s, attempt 1
+03:22:27 batch: 100 frames, 1516 rows, offsets to 114599
+03:22:27 commit: partition 0, 0.072 s, attempt 1
+03:22:27 batch: 100 frames, 1511 rows, offsets to 114699
+03:22:27 commit: partition 0, 0.058 s, attempt 1
+03:22:27 batch: 200 frames, 2990 rows, offsets to 114899
+03:22:27 commit: partition 0, 0.065 s, attempt 1
+03:22:27 batch: 100 frames, 1516 rows, offsets to 114999
+03:22:27 commit: partition 0, 0.066 s, attempt 1
+03:22:27 batch: 200 frames, 2962 rows, offsets to 115199
+03:22:27 commit: partition 0, 0.069 s, attempt 1
+03:22:27 batch: 200 frames, 3016 rows, offsets to 115399
+03:22:27 commit: partition 0, 0.063 s, attempt 1
+03:22:27 batch: 100 frames, 1509 rows, offsets to 115499
+03:22:27 commit: partition 0, 0.059 s, attempt 1
+03:22:27 batch: 200 frames, 2988 rows, offsets to 115699
+03:22:27 commit: partition 0, 0.058 s, attempt 1
+03:22:27 batch: 100 frames, 1520 rows, offsets to 115799
+03:22:27 commit: partition 0, 0.062 s, attempt 1
+03:22:27 batch: 200 frames, 2982 rows, offsets to 115999
+03:22:28 commit: partition 0, 0.067 s, attempt 1
+03:22:28 batch: 200 frames, 2990 rows, offsets to 116199
+03:22:28 commit: partition 0, 0.068 s, attempt 1
+03:22:28 batch: 100 frames, 1516 rows, offsets to 116299
+03:22:28 commit: partition 0, 0.053 s, attempt 1
+03:22:28 batch: 100 frames, 1511 rows, offsets to 116399
+03:22:28 commit: partition 0, 0.055 s, attempt 1
+03:22:28 batch: 200 frames, 2990 rows, offsets to 116599
+03:22:28 commit: partition 0, 0.056 s, attempt 1
+03:22:28 batch: 100 frames, 1516 rows, offsets to 116699
+03:22:28 commit: partition 0, 0.055 s, attempt 1
+03:22:28 batch: 200 frames, 2962 rows, offsets to 116899
+03:22:28 commit: partition 0, 0.062 s, attempt 1
+03:22:28 batch: 200 frames, 3016 rows, offsets to 117099
+03:22:28 commit: partition 0, 0.055 s, attempt 1
+03:22:28 batch: 100 frames, 1509 rows, offsets to 117199
+03:22:28 commit: partition 0, 0.056 s, attempt 1
+03:22:28 batch: 200 frames, 2988 rows, offsets to 117399
+03:22:28 commit: partition 0, 0.059 s, attempt 1
+03:22:28 batch: 100 frames, 1520 rows, offsets to 117499
+03:22:28 commit: partition 0, 0.064 s, attempt 1
+03:22:28 batch: 200 frames, 2982 rows, offsets to 117699
+03:22:28 commit: partition 0, 0.060 s, attempt 1
+03:22:28 batch: 200 frames, 2990 rows, offsets to 117899
+03:22:28 commit: partition 0, 0.059 s, attempt 1
+03:22:28 batch: 100 frames, 1516 rows, offsets to 117999
+03:22:29 commit: partition 0, 0.057 s, attempt 1
+03:22:29 batch: 100 frames, 1511 rows, offsets to 118099
+03:22:29 commit: partition 0, 0.064 s, attempt 1
+03:22:29 batch: 200 frames, 2990 rows, offsets to 118299
+03:22:29 commit: partition 0, 0.054 s, attempt 1
+03:22:29 batch: 100 frames, 1516 rows, offsets to 118399
+03:22:29 commit: partition 0, 0.059 s, attempt 1
+03:22:29 batch: 200 frames, 2962 rows, offsets to 118599
+03:22:29 commit: partition 0, 0.056 s, attempt 1
+03:22:29 batch: 200 frames, 3016 rows, offsets to 118799
+03:22:29 commit: partition 0, 0.063 s, attempt 1
+03:22:29 batch: 100 frames, 1509 rows, offsets to 118899
+03:22:29 commit: partition 0, 0.063 s, attempt 1
+03:22:29 batch: 200 frames, 2988 rows, offsets to 119099
+03:22:29 commit: partition 0, 0.061 s, attempt 1
+03:22:29 batch: 100 frames, 1520 rows, offsets to 119199
+03:22:29 commit: partition 0, 0.060 s, attempt 1
+03:22:29 batch: 200 frames, 2982 rows, offsets to 119399
+03:22:29 commit: partition 0, 0.061 s, attempt 1
+03:22:29 batch: 200 frames, 2990 rows, offsets to 119599
+03:22:29 commit: partition 0, 0.067 s, attempt 1
+03:22:29 batch: 100 frames, 1516 rows, offsets to 119699
+03:22:29 commit: partition 0, 0.063 s, attempt 1
+03:22:29 batch: 100 frames, 1511 rows, offsets to 119799
+03:22:30 commit: partition 0, 0.078 s, attempt 1
+03:22:30 batch: 200 frames, 2990 rows, offsets to 119999
+03:22:30 commit: partition 0, 0.077 s, attempt 1
+03:22:30 batch: 100 frames, 1516 rows, offsets to 120099
+03:22:30 commit: partition 0, 0.068 s, attempt 1
+03:22:30 batch: 200 frames, 2962 rows, offsets to 120299
+03:22:30 commit: partition 0, 0.067 s, attempt 1
+03:22:30 batch: 200 frames, 3016 rows, offsets to 120499
+03:22:30 commit: partition 0, 0.067 s, attempt 1
+03:22:30 batch: 100 frames, 1509 rows, offsets to 120599
+03:22:30 commit: partition 0, 0.066 s, attempt 1
+03:22:30 batch: 200 frames, 2988 rows, offsets to 120799
+03:22:30 commit: partition 0, 0.063 s, attempt 1
+03:22:30 batch: 100 frames, 1520 rows, offsets to 120899
+03:22:30 commit: partition 0, 0.073 s, attempt 1
+03:22:30 batch: 200 frames, 2982 rows, offsets to 121099
+03:22:30 commit: partition 0, 0.079 s, attempt 1
+03:22:30 batch: 200 frames, 2990 rows, offsets to 121299
+03:22:30 commit: partition 0, 0.069 s, attempt 1
+03:22:30 batch: 100 frames, 1516 rows, offsets to 121399
+03:22:31 commit: partition 0, 0.061 s, attempt 1
+03:22:31 batch: 100 frames, 1511 rows, offsets to 121499
+03:22:31 commit: partition 0, 0.069 s, attempt 1
+03:22:31 batch: 200 frames, 2990 rows, offsets to 121699
+03:22:31 commit: partition 0, 0.078 s, attempt 1
+03:22:31 batch: 100 frames, 1516 rows, offsets to 121799
+03:22:31 commit: partition 0, 0.066 s, attempt 1
+03:22:31 batch: 200 frames, 2962 rows, offsets to 121999
+03:22:31 commit: partition 0, 0.067 s, attempt 1
+03:22:31 batch: 200 frames, 3016 rows, offsets to 122199
+03:22:31 commit: partition 0, 0.063 s, attempt 1
+03:22:31 batch: 100 frames, 1509 rows, offsets to 122299
+03:22:31 commit: partition 0, 0.073 s, attempt 1
+03:22:31 batch: 200 frames, 2988 rows, offsets to 122499
+03:22:31 commit: partition 0, 0.080 s, attempt 1
+03:22:31 batch: 100 frames, 1520 rows, offsets to 122599
+03:22:31 commit: partition 0, 0.060 s, attempt 1
+03:22:31 batch: 200 frames, 2982 rows, offsets to 122799
+03:22:31 commit: partition 0, 0.068 s, attempt 1
+03:22:31 batch: 200 frames, 2990 rows, offsets to 122999
+03:22:31 commit: partition 0, 0.068 s, attempt 1
+03:22:31 batch: 100 frames, 1516 rows, offsets to 123099
+03:22:32 commit: partition 0, 0.060 s, attempt 1
+03:22:32 batch: 100 frames, 1511 rows, offsets to 123199
+03:22:32 commit: partition 0, 0.069 s, attempt 1
+03:22:32 batch: 200 frames, 2990 rows, offsets to 123399
+03:22:32 commit: partition 0, 0.066 s, attempt 1
+03:22:32 batch: 100 frames, 1516 rows, offsets to 123499
+03:22:32 commit: partition 0, 0.064 s, attempt 1
+03:22:32 batch: 200 frames, 2962 rows, offsets to 123699
+03:22:32 commit: partition 0, 0.066 s, attempt 1
+03:22:32 batch: 200 frames, 3016 rows, offsets to 123899
+03:22:32 commit: partition 0, 0.071 s, attempt 1
+03:22:32 batch: 100 frames, 1509 rows, offsets to 123999
+03:22:32 commit: partition 0, 0.072 s, attempt 1
+03:22:32 batch: 200 frames, 2988 rows, offsets to 124199
+03:22:32 commit: partition 0, 0.079 s, attempt 1
+03:22:32 batch: 100 frames, 1520 rows, offsets to 124299
+03:22:32 commit: partition 0, 0.066 s, attempt 1
+03:22:32 batch: 200 frames, 2982 rows, offsets to 124499
+03:22:32 commit: partition 0, 0.067 s, attempt 1
+03:22:32 batch: 200 frames, 2990 rows, offsets to 124699
+03:22:32 commit: partition 0, 0.060 s, attempt 1
+03:22:32 batch: 100 frames, 1516 rows, offsets to 124799
+03:22:33 commit: partition 0, 0.065 s, attempt 1
+03:22:33 batch: 100 frames, 1511 rows, offsets to 124899
+03:22:33 commit: partition 0, 0.064 s, attempt 1
+03:22:33 batch: 200 frames, 2990 rows, offsets to 125099
+03:22:33 commit: partition 0, 0.067 s, attempt 1
+03:22:33 batch: 100 frames, 1516 rows, offsets to 125199
+03:22:33 commit: partition 0, 0.068 s, attempt 1
+03:22:33 batch: 200 frames, 2962 rows, offsets to 125399
+03:22:33 commit: partition 0, 0.067 s, attempt 1
+03:22:33 batch: 200 frames, 3016 rows, offsets to 125599
+03:22:33 commit: partition 0, 0.058 s, attempt 1
+03:22:33 batch: 100 frames, 1509 rows, offsets to 125699
+03:22:33 commit: partition 0, 0.060 s, attempt 1
+03:22:33 batch: 200 frames, 2988 rows, offsets to 125899
+03:22:33 commit: partition 0, 0.061 s, attempt 1
+03:22:33 batch: 100 frames, 1520 rows, offsets to 125999
+03:22:33 commit: partition 0, 0.068 s, attempt 1
+03:22:33 batch: 200 frames, 2982 rows, offsets to 126199
+03:22:33 commit: partition 0, 0.069 s, attempt 1
+03:22:33 batch: 200 frames, 2990 rows, offsets to 126399
+03:22:33 commit: partition 0, 0.064 s, attempt 1
+03:22:33 batch: 100 frames, 1516 rows, offsets to 126499
+03:22:33 commit: partition 0, 0.066 s, attempt 1
+03:22:33 batch: 100 frames, 1511 rows, offsets to 126599
+03:22:34 commit: partition 0, 0.062 s, attempt 1
+03:22:34 batch: 200 frames, 2990 rows, offsets to 126799
+03:22:34 commit: partition 0, 0.065 s, attempt 1
+03:22:34 batch: 100 frames, 1516 rows, offsets to 126899
+03:22:34 commit: partition 0, 0.063 s, attempt 1
+03:22:34 batch: 200 frames, 2962 rows, offsets to 127099
+03:22:34 commit: partition 0, 0.057 s, attempt 1
+03:22:34 batch: 200 frames, 3016 rows, offsets to 127299
+03:22:34 commit: partition 0, 0.057 s, attempt 1
+03:22:34 batch: 100 frames, 1509 rows, offsets to 127399
+03:22:34 commit: partition 0, 0.057 s, attempt 1
+03:22:34 batch: 200 frames, 2988 rows, offsets to 127599
+03:22:34 commit: partition 0, 0.055 s, attempt 1
+03:22:34 batch: 100 frames, 1520 rows, offsets to 127699
+03:22:34 commit: partition 0, 0.057 s, attempt 1
+03:22:34 batch: 200 frames, 2982 rows, offsets to 127899
+03:22:34 commit: partition 0, 0.054 s, attempt 1
+03:22:34 batch: 200 frames, 2990 rows, offsets to 128099
+03:22:34 commit: partition 0, 0.053 s, attempt 1
+03:22:34 batch: 100 frames, 1516 rows, offsets to 128199
+03:22:34 commit: partition 0, 0.049 s, attempt 1
+03:22:34 batch: 100 frames, 1511 rows, offsets to 128299
+03:22:34 commit: partition 0, 0.051 s, attempt 1
+03:22:34 batch: 200 frames, 2990 rows, offsets to 128499
+03:22:34 commit: partition 0, 0.055 s, attempt 1
+03:22:34 batch: 100 frames, 1516 rows, offsets to 128599
+03:22:35 commit: partition 0, 0.055 s, attempt 1
+03:22:35 batch: 200 frames, 2962 rows, offsets to 128799
+03:22:35 commit: partition 0, 0.061 s, attempt 1
+03:22:35 batch: 200 frames, 3016 rows, offsets to 128999
+03:22:35 commit: partition 0, 0.058 s, attempt 1
+03:22:35 batch: 100 frames, 1509 rows, offsets to 129099
+03:22:35 commit: partition 0, 0.061 s, attempt 1
+03:22:35 batch: 200 frames, 2988 rows, offsets to 129299
+03:22:35 commit: partition 0, 0.057 s, attempt 1
+03:22:35 batch: 100 frames, 1520 rows, offsets to 129399
+03:22:35 commit: partition 0, 0.057 s, attempt 1
+03:22:35 batch: 200 frames, 2982 rows, offsets to 129599
+03:22:35 commit: partition 0, 0.058 s, attempt 1
+03:22:35 batch: 200 frames, 2990 rows, offsets to 129799
+03:22:35 commit: partition 0, 0.069 s, attempt 1
+03:22:35 batch: 100 frames, 1516 rows, offsets to 129899
+03:22:35 commit: partition 0, 0.056 s, attempt 1
+03:22:35 batch: 100 frames, 1511 rows, offsets to 129999
+03:22:35 commit: partition 0, 0.060 s, attempt 1
+03:22:35 batch: 200 frames, 2990 rows, offsets to 130199
+03:22:35 commit: partition 0, 0.054 s, attempt 1
+03:22:35 batch: 100 frames, 1516 rows, offsets to 130299
+03:22:35 commit: partition 0, 0.058 s, attempt 1
+03:22:35 batch: 200 frames, 2962 rows, offsets to 130499
+03:22:36 commit: partition 0, 0.054 s, attempt 1
+03:22:36 batch: 200 frames, 3016 rows, offsets to 130699
+03:22:36 commit: partition 0, 0.056 s, attempt 1
+03:22:36 batch: 100 frames, 1509 rows, offsets to 130799
+03:22:36 commit: partition 0, 0.053 s, attempt 1
+03:22:36 batch: 200 frames, 2988 rows, offsets to 130999
+03:22:36 commit: partition 0, 0.053 s, attempt 1
+03:22:36 batch: 100 frames, 1520 rows, offsets to 131099
+03:22:36 commit: partition 0, 0.056 s, attempt 1
+03:22:36 batch: 200 frames, 2982 rows, offsets to 131299
+03:22:36 commit: partition 0, 0.053 s, attempt 1
+03:22:36 batch: 200 frames, 2990 rows, offsets to 131499
+03:22:36 commit: partition 0, 0.066 s, attempt 1
+03:22:36 batch: 100 frames, 1516 rows, offsets to 131599
+03:22:36 commit: partition 0, 0.062 s, attempt 1
+03:22:36 batch: 100 frames, 1511 rows, offsets to 131699
+03:22:36 commit: partition 0, 0.063 s, attempt 1
+03:22:36 batch: 200 frames, 2990 rows, offsets to 131899
+03:22:36 commit: partition 0, 0.054 s, attempt 1
+03:22:36 batch: 100 frames, 1516 rows, offsets to 131999
+03:22:36 commit: partition 0, 0.054 s, attempt 1
+03:22:36 batch: 200 frames, 2962 rows, offsets to 132199
+03:22:36 commit: partition 0, 0.058 s, attempt 1
+03:22:36 batch: 200 frames, 3016 rows, offsets to 132399
+03:22:36 commit: partition 0, 0.056 s, attempt 1
+03:22:36 batch: 100 frames, 1509 rows, offsets to 132499
+03:22:37 commit: partition 0, 0.055 s, attempt 1
+03:22:37 batch: 200 frames, 2988 rows, offsets to 132699
+03:22:37 commit: partition 0, 0.058 s, attempt 1
+03:22:37 batch: 100 frames, 1520 rows, offsets to 132799
+03:22:37 commit: partition 0, 0.060 s, attempt 1
+03:22:37 batch: 200 frames, 2982 rows, offsets to 132999
+03:22:37 commit: partition 0, 0.058 s, attempt 1
+03:22:37 batch: 200 frames, 2990 rows, offsets to 133199
+03:22:37 commit: partition 0, 0.061 s, attempt 1
+03:22:37 batch: 100 frames, 1516 rows, offsets to 133299
+03:22:37 commit: partition 0, 0.056 s, attempt 1
+03:22:37 batch: 100 frames, 1511 rows, offsets to 133399
+03:22:37 commit: partition 0, 0.053 s, attempt 1
+03:22:37 batch: 200 frames, 2990 rows, offsets to 133599
+03:22:37 commit: partition 0, 0.058 s, attempt 1
+03:22:37 batch: 100 frames, 1516 rows, offsets to 133699
+03:22:37 commit: partition 0, 0.059 s, attempt 1
+03:22:37 batch: 200 frames, 2962 rows, offsets to 133899
+03:22:37 commit: partition 0, 0.068 s, attempt 1
+03:22:37 batch: 200 frames, 3016 rows, offsets to 134099
+03:22:37 commit: partition 0, 0.055 s, attempt 1
+03:22:37 batch: 100 frames, 1509 rows, offsets to 134199
+03:22:37 commit: partition 0, 0.056 s, attempt 1
+03:22:37 batch: 200 frames, 2988 rows, offsets to 134399
+03:22:38 commit: partition 0, 0.056 s, attempt 1
+03:22:38 batch: 100 frames, 1520 rows, offsets to 134499
+03:22:38 commit: partition 0, 0.054 s, attempt 1
+03:22:38 batch: 200 frames, 2982 rows, offsets to 134699
+03:22:38 commit: partition 0, 0.060 s, attempt 1
+03:22:38 batch: 200 frames, 2990 rows, offsets to 134899
+03:22:38 commit: partition 0, 0.065 s, attempt 1
+03:22:38 batch: 100 frames, 1516 rows, offsets to 134999
+03:22:38 commit: partition 0, 0.064 s, attempt 1
+03:22:38 batch: 100 frames, 1511 rows, offsets to 135099
+03:22:38 commit: partition 0, 0.059 s, attempt 1
+03:22:38 batch: 200 frames, 2990 rows, offsets to 135299
+03:22:38 commit: partition 0, 0.070 s, attempt 1
+03:22:38 batch: 100 frames, 1516 rows, offsets to 135399
+03:22:38 commit: partition 0, 0.076 s, attempt 1
+03:22:38 batch: 200 frames, 2962 rows, offsets to 135599
+03:22:38 commit: partition 0, 0.068 s, attempt 1
+03:22:38 batch: 200 frames, 3016 rows, offsets to 135799
+03:22:38 commit: partition 0, 0.080 s, attempt 1
+03:22:38 batch: 100 frames, 1509 rows, offsets to 135899
+03:22:38 commit: partition 0, 0.059 s, attempt 1
+03:22:38 batch: 200 frames, 2988 rows, offsets to 136099
+03:22:38 commit: partition 0, 0.059 s, attempt 1
+03:22:38 batch: 100 frames, 1520 rows, offsets to 136199
+03:22:39 commit: partition 0, 0.060 s, attempt 1
+03:22:39 batch: 200 frames, 2982 rows, offsets to 136399
+03:22:39 commit: partition 0, 0.073 s, attempt 1
+03:22:39 batch: 200 frames, 2990 rows, offsets to 136599
+03:22:39 commit: partition 0, 0.058 s, attempt 1
+03:22:39 batch: 100 frames, 1516 rows, offsets to 136699
+03:22:39 commit: partition 0, 0.064 s, attempt 1
+03:22:39 batch: 100 frames, 1511 rows, offsets to 136799
+03:22:39 commit: partition 0, 0.057 s, attempt 1
+03:22:39 batch: 200 frames, 2990 rows, offsets to 136999
+03:22:39 commit: partition 0, 0.065 s, attempt 1
+03:22:39 batch: 100 frames, 1516 rows, offsets to 137099
+03:22:39 commit: partition 0, 0.061 s, attempt 1
+03:22:39 batch: 200 frames, 2962 rows, offsets to 137299
+03:22:39 commit: partition 0, 0.055 s, attempt 1
+03:22:39 batch: 200 frames, 3016 rows, offsets to 137499
+03:22:39 commit: partition 0, 0.059 s, attempt 1
+03:22:39 batch: 100 frames, 1509 rows, offsets to 137599
+03:22:39 commit: partition 0, 0.056 s, attempt 1
+03:22:39 batch: 200 frames, 2988 rows, offsets to 137799
+03:22:39 commit: partition 0, 0.059 s, attempt 1
+03:22:39 batch: 100 frames, 1520 rows, offsets to 137899
+03:22:39 commit: partition 0, 0.055 s, attempt 1
+03:22:39 batch: 200 frames, 2982 rows, offsets to 138099
+03:22:40 commit: partition 0, 0.056 s, attempt 1
+03:22:40 batch: 200 frames, 2990 rows, offsets to 138299
+03:22:40 commit: partition 0, 0.058 s, attempt 1
+03:22:40 batch: 100 frames, 1516 rows, offsets to 138399
+03:22:40 commit: partition 0, 0.057 s, attempt 1
+03:22:40 batch: 100 frames, 1511 rows, offsets to 138499
+03:22:40 commit: partition 0, 0.066 s, attempt 1
+03:22:40 batch: 200 frames, 2990 rows, offsets to 138699
+03:22:40 commit: partition 0, 0.058 s, attempt 1
+03:22:40 batch: 100 frames, 1516 rows, offsets to 138799
+03:22:40 commit: partition 0, 0.070 s, attempt 1
+03:22:40 batch: 200 frames, 2962 rows, offsets to 138999
+03:22:40 commit: partition 0, 0.053 s, attempt 1
+03:22:40 batch: 200 frames, 3016 rows, offsets to 139199
+03:22:40 commit: partition 0, 0.059 s, attempt 1
+03:22:40 batch: 100 frames, 1509 rows, offsets to 139299
+03:22:40 commit: partition 0, 0.056 s, attempt 1
+03:22:40 batch: 200 frames, 2988 rows, offsets to 139499
+03:22:40 commit: partition 0, 0.066 s, attempt 1
+03:22:40 batch: 100 frames, 1520 rows, offsets to 139599
+03:22:40 commit: partition 0, 0.069 s, attempt 1
+03:22:40 batch: 200 frames, 2982 rows, offsets to 139799
+03:22:40 commit: partition 0, 0.067 s, attempt 1
+03:22:40 batch: 200 frames, 2990 rows, offsets to 139999
+03:22:41 commit: partition 0, 0.062 s, attempt 1
+03:22:41 batch: 100 frames, 1516 rows, offsets to 140099
+03:22:41 commit: partition 0, 0.062 s, attempt 1
+03:22:41 batch: 100 frames, 1511 rows, offsets to 140199
+03:22:41 commit: partition 0, 0.060 s, attempt 1
+03:22:41 batch: 200 frames, 2990 rows, offsets to 140399
+03:22:41 commit: partition 0, 0.055 s, attempt 1
+03:22:41 batch: 100 frames, 1516 rows, offsets to 140499
+03:22:41 commit: partition 0, 0.058 s, attempt 1
+03:22:41 batch: 200 frames, 2962 rows, offsets to 140699
+03:22:41 commit: partition 0, 0.057 s, attempt 1
+03:22:41 batch: 200 frames, 3016 rows, offsets to 140899
+03:22:41 commit: partition 0, 0.052 s, attempt 1
+03:22:41 batch: 100 frames, 1509 rows, offsets to 140999
+03:22:41 commit: partition 0, 0.065 s, attempt 1
+03:22:41 batch: 200 frames, 2988 rows, offsets to 141199
+03:22:41 commit: partition 0, 0.059 s, attempt 1
+03:22:41 batch: 100 frames, 1520 rows, offsets to 141299
+03:22:41 commit: partition 0, 0.063 s, attempt 1
+03:22:41 batch: 200 frames, 2982 rows, offsets to 141499
+03:22:41 commit: partition 0, 0.060 s, attempt 1
+03:22:41 batch: 200 frames, 2990 rows, offsets to 141699
+03:22:41 commit: partition 0, 0.058 s, attempt 1
+03:22:41 batch: 100 frames, 1516 rows, offsets to 141799
+03:22:41 commit: partition 0, 0.055 s, attempt 1
+03:22:41 batch: 100 frames, 1511 rows, offsets to 141899
+03:22:42 commit: partition 0, 0.060 s, attempt 1
+03:22:42 batch: 200 frames, 2990 rows, offsets to 142099
+03:22:42 commit: partition 0, 0.052 s, attempt 1
+03:22:42 batch: 100 frames, 1516 rows, offsets to 142199
+03:22:42 commit: partition 0, 0.061 s, attempt 1
+03:22:42 batch: 200 frames, 2962 rows, offsets to 142399
+03:22:42 commit: partition 0, 0.059 s, attempt 1
+03:22:42 batch: 200 frames, 3016 rows, offsets to 142599
+03:22:42 commit: partition 0, 0.062 s, attempt 1
+03:22:42 batch: 100 frames, 1509 rows, offsets to 142699
+03:22:42 commit: partition 0, 0.063 s, attempt 1
+03:22:42 batch: 200 frames, 2988 rows, offsets to 142899
+03:22:42 commit: partition 0, 0.064 s, attempt 1
+03:22:42 batch: 100 frames, 1520 rows, offsets to 142999
+03:22:42 commit: partition 0, 0.059 s, attempt 1
+03:22:42 batch: 200 frames, 2982 rows, offsets to 143199
+03:22:42 commit: partition 0, 0.061 s, attempt 1
+03:22:42 batch: 200 frames, 2990 rows, offsets to 143399
+03:22:42 commit: partition 0, 0.059 s, attempt 1
+03:22:42 batch: 100 frames, 1516 rows, offsets to 143499
+03:22:42 commit: partition 0, 0.059 s, attempt 1
+03:22:42 batch: 100 frames, 1511 rows, offsets to 143599
+03:22:42 commit: partition 0, 0.056 s, attempt 1
+03:22:42 batch: 200 frames, 2990 rows, offsets to 143799
+03:22:43 commit: partition 0, 0.053 s, attempt 1
+03:22:43 batch: 100 frames, 1516 rows, offsets to 143899
+03:22:43 commit: partition 0, 0.054 s, attempt 1
+03:22:43 batch: 200 frames, 2962 rows, offsets to 144099
+03:22:43 commit: partition 0, 0.066 s, attempt 1
+03:22:43 batch: 200 frames, 3016 rows, offsets to 144299
+03:22:43 commit: partition 0, 0.062 s, attempt 1
+03:22:43 batch: 100 frames, 1509 rows, offsets to 144399
+03:22:43 commit: partition 0, 0.070 s, attempt 1
+03:22:43 batch: 200 frames, 2988 rows, offsets to 144599
+03:22:43 commit: partition 0, 0.058 s, attempt 1
+03:22:43 batch: 100 frames, 1520 rows, offsets to 144699
+03:22:43 commit: partition 0, 0.063 s, attempt 1
+03:22:43 batch: 200 frames, 2982 rows, offsets to 144899
+03:22:43 commit: partition 0, 0.064 s, attempt 1
+03:22:43 batch: 200 frames, 2990 rows, offsets to 145099
+03:22:43 commit: partition 0, 0.073 s, attempt 1
+03:22:43 batch: 100 frames, 1516 rows, offsets to 145199
+03:22:43 commit: partition 0, 0.062 s, attempt 1
+03:22:43 batch: 100 frames, 1511 rows, offsets to 145299
+03:22:43 commit: partition 0, 0.072 s, attempt 1
+03:22:43 batch: 200 frames, 2990 rows, offsets to 145499
+03:22:43 commit: partition 0, 0.068 s, attempt 1
+03:22:43 batch: 100 frames, 1516 rows, offsets to 145599
+03:22:44 commit: partition 0, 0.060 s, attempt 1
+03:22:44 batch: 200 frames, 2962 rows, offsets to 145799
+03:22:44 commit: partition 0, 0.066 s, attempt 1
+03:22:44 batch: 200 frames, 3016 rows, offsets to 145999
+03:22:44 commit: partition 0, 0.059 s, attempt 1
+03:22:44 batch: 100 frames, 1509 rows, offsets to 146099
+03:22:44 commit: partition 0, 0.061 s, attempt 1
+03:22:44 batch: 200 frames, 2988 rows, offsets to 146299
+03:22:44 commit: partition 0, 0.058 s, attempt 1
+03:22:44 batch: 100 frames, 1520 rows, offsets to 146399
+03:22:44 commit: partition 0, 0.063 s, attempt 1
+03:22:44 batch: 200 frames, 2982 rows, offsets to 146599
+03:22:44 commit: partition 0, 0.056 s, attempt 1
+03:22:44 batch: 200 frames, 2990 rows, offsets to 146799
+03:22:44 commit: partition 0, 0.063 s, attempt 1
+03:22:44 batch: 100 frames, 1516 rows, offsets to 146899
+03:22:44 commit: partition 0, 0.065 s, attempt 1
+03:22:44 batch: 100 frames, 1511 rows, offsets to 146999
+03:22:44 commit: partition 0, 0.063 s, attempt 1
+03:22:44 batch: 200 frames, 2990 rows, offsets to 147199
+03:22:44 commit: partition 0, 0.062 s, attempt 1
+03:22:44 batch: 100 frames, 1516 rows, offsets to 147299
+03:22:44 commit: partition 0, 0.059 s, attempt 1
+03:22:44 batch: 200 frames, 2962 rows, offsets to 147499
+03:22:45 commit: partition 0, 0.055 s, attempt 1
+03:22:45 batch: 200 frames, 3016 rows, offsets to 147699
+03:22:45 commit: partition 0, 0.057 s, attempt 1
+03:22:45 batch: 100 frames, 1509 rows, offsets to 147799
+03:22:45 commit: partition 0, 0.056 s, attempt 1
+03:22:45 batch: 200 frames, 2988 rows, offsets to 147999
+03:22:45 commit: partition 0, 0.054 s, attempt 1
+03:22:45 batch: 100 frames, 1520 rows, offsets to 148099
+03:22:45 commit: partition 0, 0.060 s, attempt 1
+03:22:45 batch: 200 frames, 2982 rows, offsets to 148299
+03:22:45 commit: partition 0, 0.055 s, attempt 1
+03:22:45 batch: 200 frames, 2990 rows, offsets to 148499
+03:22:45 commit: partition 0, 0.058 s, attempt 1
+03:22:45 batch: 100 frames, 1516 rows, offsets to 148599
+03:22:45 commit: partition 0, 0.055 s, attempt 1
+03:22:45 batch: 100 frames, 1511 rows, offsets to 148699
+03:22:45 commit: partition 0, 0.054 s, attempt 1
+03:22:45 batch: 200 frames, 2990 rows, offsets to 148899
+03:22:45 commit: partition 0, 0.060 s, attempt 1
+03:22:45 batch: 100 frames, 1516 rows, offsets to 148999
+03:22:45 commit: partition 0, 0.057 s, attempt 1
+03:22:45 batch: 200 frames, 2962 rows, offsets to 149199
+03:22:45 commit: partition 0, 0.059 s, attempt 1
+03:22:45 batch: 200 frames, 3016 rows, offsets to 149399
+03:22:46 commit: partition 0, 0.060 s, attempt 1
+03:22:46 batch: 100 frames, 1509 rows, offsets to 149499
+03:22:46 commit: partition 0, 0.056 s, attempt 1
+03:22:46 batch: 200 frames, 2988 rows, offsets to 149699
+03:22:46 commit: partition 0, 0.067 s, attempt 1
+03:22:46 batch: 100 frames, 1520 rows, offsets to 149799
+03:22:46 commit: partition 0, 0.058 s, attempt 1
+03:22:46 batch: 200 frames, 2982 rows, offsets to 149999
+03:22:46 commit: partition 0, 0.059 s, attempt 1
+03:22:46 batch: 200 frames, 2990 rows, offsets to 150199
+03:22:46 commit: partition 0, 0.059 s, attempt 1
+03:22:46 batch: 100 frames, 1516 rows, offsets to 150299
+03:22:46 commit: partition 0, 0.060 s, attempt 1
+03:22:46 batch: 100 frames, 1511 rows, offsets to 150399
+03:22:46 commit: partition 0, 0.059 s, attempt 1
+03:22:46 batch: 200 frames, 2990 rows, offsets to 150599
+03:22:46 commit: partition 0, 0.058 s, attempt 1
+03:22:46 batch: 100 frames, 1516 rows, offsets to 150699
+03:22:46 commit: partition 0, 0.055 s, attempt 1
+03:22:46 batch: 200 frames, 2962 rows, offsets to 150899
+03:22:46 commit: partition 0, 0.057 s, attempt 1
+03:22:46 batch: 200 frames, 3016 rows, offsets to 151099
+03:22:46 commit: partition 0, 0.053 s, attempt 1
+03:22:46 batch: 100 frames, 1509 rows, offsets to 151199
+03:22:46 commit: partition 0, 0.059 s, attempt 1
+03:22:46 batch: 200 frames, 2988 rows, offsets to 151399
+03:22:47 commit: partition 0, 0.061 s, attempt 1
+03:22:47 batch: 100 frames, 1520 rows, offsets to 151499
+03:22:47 commit: partition 0, 0.053 s, attempt 1
+03:22:47 batch: 200 frames, 2982 rows, offsets to 151699
+03:22:47 commit: partition 0, 0.057 s, attempt 1
+03:22:47 batch: 200 frames, 2990 rows, offsets to 151899
+03:22:47 commit: partition 0, 0.058 s, attempt 1
+03:22:47 batch: 100 frames, 1516 rows, offsets to 151999
+03:22:47 commit: partition 0, 0.055 s, attempt 1
+03:22:47 batch: 100 frames, 1511 rows, offsets to 152099
+03:22:47 commit: partition 0, 0.051 s, attempt 1
+03:22:47 batch: 200 frames, 2990 rows, offsets to 152299
+03:22:47 commit: partition 0, 0.057 s, attempt 1
+03:22:47 batch: 100 frames, 1516 rows, offsets to 152399
+03:22:47 commit: partition 0, 0.054 s, attempt 1
+03:22:47 batch: 200 frames, 2962 rows, offsets to 152599
+03:22:47 commit: partition 0, 0.055 s, attempt 1
+03:22:47 batch: 200 frames, 3016 rows, offsets to 152799
+03:22:47 commit: partition 0, 0.061 s, attempt 1
+03:22:47 batch: 100 frames, 1509 rows, offsets to 152899
+03:22:47 commit: partition 0, 0.056 s, attempt 1
+03:22:47 batch: 200 frames, 2988 rows, offsets to 153099
+03:22:47 commit: partition 0, 0.054 s, attempt 1
+03:22:47 batch: 100 frames, 1520 rows, offsets to 153199
+03:22:47 commit: partition 0, 0.055 s, attempt 1
+03:22:47 batch: 200 frames, 2982 rows, offsets to 153399
+03:22:48 commit: partition 0, 0.053 s, attempt 1
+03:22:48 batch: 200 frames, 2990 rows, offsets to 153599
+03:22:48 commit: partition 0, 0.054 s, attempt 1
+03:22:48 batch: 100 frames, 1516 rows, offsets to 153699
+03:22:48 commit: partition 0, 0.055 s, attempt 1
+03:22:48 batch: 100 frames, 1511 rows, offsets to 153799
+03:22:48 commit: partition 0, 0.050 s, attempt 1
+03:22:48 batch: 200 frames, 2990 rows, offsets to 153999
+03:22:48 commit: partition 0, 0.061 s, attempt 1
+03:22:48 batch: 100 frames, 1516 rows, offsets to 154099
+03:22:48 commit: partition 0, 0.051 s, attempt 1
+03:22:48 batch: 200 frames, 2962 rows, offsets to 154299
+03:22:48 commit: partition 0, 0.055 s, attempt 1
+03:22:48 batch: 200 frames, 3016 rows, offsets to 154499
+03:22:48 commit: partition 0, 0.061 s, attempt 1
+03:22:48 batch: 100 frames, 1509 rows, offsets to 154599
+03:22:48 commit: partition 0, 0.064 s, attempt 1
+03:22:48 batch: 200 frames, 2988 rows, offsets to 154799
+03:22:48 commit: partition 0, 0.055 s, attempt 1
+03:22:48 batch: 100 frames, 1520 rows, offsets to 154899
+03:22:48 commit: partition 0, 0.055 s, attempt 1
+03:22:48 batch: 200 frames, 2982 rows, offsets to 155099
+03:22:48 commit: partition 0, 0.055 s, attempt 1
+03:22:48 batch: 200 frames, 2990 rows, offsets to 155299
+03:22:48 commit: partition 0, 0.056 s, attempt 1
+03:22:48 batch: 100 frames, 1516 rows, offsets to 155399
+03:22:49 commit: partition 0, 0.055 s, attempt 1
+03:22:49 batch: 100 frames, 1511 rows, offsets to 155499
+03:22:49 commit: partition 0, 0.052 s, attempt 1
+03:22:49 batch: 200 frames, 2990 rows, offsets to 155699
+03:22:49 commit: partition 0, 0.052 s, attempt 1
+03:22:49 batch: 100 frames, 1516 rows, offsets to 155799
+03:22:49 commit: partition 0, 0.047 s, attempt 1
+03:22:49 batch: 200 frames, 2962 rows, offsets to 155999
+03:22:49 commit: partition 0, 0.051 s, attempt 1
+03:22:49 batch: 200 frames, 3016 rows, offsets to 156199
+03:22:49 commit: partition 0, 0.055 s, attempt 1
+03:22:49 batch: 100 frames, 1509 rows, offsets to 156299
+03:22:49 commit: partition 0, 0.052 s, attempt 1
+03:22:49 batch: 200 frames, 2988 rows, offsets to 156499
+03:22:49 commit: partition 0, 0.051 s, attempt 1
+03:22:49 batch: 100 frames, 1520 rows, offsets to 156599
+03:22:49 commit: partition 0, 0.049 s, attempt 1
+03:22:49 batch: 200 frames, 2982 rows, offsets to 156799
+03:22:49 commit: partition 0, 0.051 s, attempt 1
+03:22:49 batch: 200 frames, 2990 rows, offsets to 156999
+03:22:49 commit: partition 0, 0.053 s, attempt 1
+03:22:49 batch: 100 frames, 1516 rows, offsets to 157099
+03:22:49 commit: partition 0, 0.055 s, attempt 1
+03:22:49 batch: 100 frames, 1511 rows, offsets to 157199
+03:22:49 commit: partition 0, 0.057 s, attempt 1
+03:22:49 batch: 200 frames, 2990 rows, offsets to 157399
+03:22:49 commit: partition 0, 0.053 s, attempt 1
+03:22:49 batch: 100 frames, 1516 rows, offsets to 157499
+03:22:50 commit: partition 0, 0.052 s, attempt 1
+03:22:50 batch: 200 frames, 2962 rows, offsets to 157699
+03:22:50 commit: partition 0, 0.058 s, attempt 1
+03:22:50 batch: 200 frames, 3016 rows, offsets to 157899
+03:22:50 commit: partition 0, 0.053 s, attempt 1
+03:22:50 batch: 100 frames, 1509 rows, offsets to 157999
+03:22:50 commit: partition 0, 0.055 s, attempt 1
+03:22:50 batch: 200 frames, 2988 rows, offsets to 158199
+03:22:50 commit: partition 0, 0.058 s, attempt 1
+03:22:50 batch: 100 frames, 1520 rows, offsets to 158299
+03:22:50 commit: partition 0, 0.052 s, attempt 1
+03:22:50 batch: 200 frames, 2982 rows, offsets to 158499
+03:22:50 commit: partition 0, 0.056 s, attempt 1
+03:22:50 batch: 200 frames, 2990 rows, offsets to 158699
+03:22:50 commit: partition 0, 0.062 s, attempt 1
+03:22:50 batch: 100 frames, 1516 rows, offsets to 158799
+03:22:50 commit: partition 0, 0.053 s, attempt 1
+03:22:50 batch: 100 frames, 1511 rows, offsets to 158899
+03:22:50 commit: partition 0, 0.058 s, attempt 1
+03:22:50 batch: 200 frames, 2990 rows, offsets to 159099
+03:22:50 commit: partition 0, 0.054 s, attempt 1
+03:22:50 batch: 100 frames, 1516 rows, offsets to 159199
+03:22:50 commit: partition 0, 0.054 s, attempt 1
+03:22:50 batch: 200 frames, 2962 rows, offsets to 159399
+03:22:50 commit: partition 0, 0.053 s, attempt 1
+03:22:50 batch: 200 frames, 3016 rows, offsets to 159599
+03:22:51 commit: partition 0, 0.059 s, attempt 1
+03:22:51 batch: 100 frames, 1509 rows, offsets to 159699
+03:22:51 commit: partition 0, 0.054 s, attempt 1
+03:22:51 batch: 200 frames, 2988 rows, offsets to 159899
+03:22:51 commit: partition 0, 0.059 s, attempt 1
+03:22:51 batch: 100 frames, 1520 rows, offsets to 159999
+03:22:51 commit: partition 0, 0.059 s, attempt 1
+03:22:51 batch: 200 frames, 2982 rows, offsets to 160199
+03:22:51 commit: partition 0, 0.057 s, attempt 1
+03:22:51 batch: 200 frames, 2990 rows, offsets to 160399
+03:22:51 commit: partition 0, 0.063 s, attempt 1
+03:22:51 batch: 100 frames, 1516 rows, offsets to 160499
+03:22:51 commit: partition 0, 0.059 s, attempt 1
+03:22:51 batch: 100 frames, 1511 rows, offsets to 160599
+03:22:51 commit: partition 0, 0.063 s, attempt 1
+03:22:51 batch: 200 frames, 2990 rows, offsets to 160799
+03:22:51 commit: partition 0, 0.065 s, attempt 1
+03:22:51 batch: 100 frames, 1516 rows, offsets to 160899
+03:22:51 commit: partition 0, 0.062 s, attempt 1
+03:22:51 batch: 200 frames, 2962 rows, offsets to 161099
+03:22:51 commit: partition 0, 0.069 s, attempt 1
+03:22:51 batch: 200 frames, 3016 rows, offsets to 161299
+03:22:51 commit: partition 0, 0.063 s, attempt 1
+03:22:51 batch: 100 frames, 1509 rows, offsets to 161399
+03:22:51 commit: partition 0, 0.059 s, attempt 1
+03:22:51 batch: 200 frames, 2988 rows, offsets to 161599
+03:22:52 commit: partition 0, 0.061 s, attempt 1
+03:22:52 batch: 100 frames, 1520 rows, offsets to 161699
+03:22:52 commit: partition 0, 0.061 s, attempt 1
+03:22:52 batch: 200 frames, 2982 rows, offsets to 161899
+03:22:52 commit: partition 0, 0.061 s, attempt 1
+03:22:52 batch: 200 frames, 2990 rows, offsets to 162099
+03:22:52 commit: partition 0, 0.065 s, attempt 1
+03:22:52 batch: 100 frames, 1516 rows, offsets to 162199
+03:22:52 commit: partition 0, 0.056 s, attempt 1
+03:22:52 batch: 100 frames, 1511 rows, offsets to 162299
+03:22:52 commit: partition 0, 0.058 s, attempt 1
+03:22:52 batch: 200 frames, 2990 rows, offsets to 162499
+03:22:52 commit: partition 0, 0.063 s, attempt 1
+03:22:52 batch: 100 frames, 1516 rows, offsets to 162599
+03:22:52 commit: partition 0, 0.077 s, attempt 1
+03:22:52 batch: 200 frames, 2962 rows, offsets to 162799
+03:22:52 commit: partition 0, 0.065 s, attempt 1
+03:22:52 batch: 200 frames, 3016 rows, offsets to 162999
+03:22:52 commit: partition 0, 0.063 s, attempt 1
+03:22:52 batch: 100 frames, 1509 rows, offsets to 163099
+03:22:52 commit: partition 0, 0.059 s, attempt 1
+03:22:52 batch: 200 frames, 2988 rows, offsets to 163299
+03:22:53 commit: partition 0, 0.068 s, attempt 1
+03:22:53 batch: 100 frames, 1520 rows, offsets to 163399
+03:22:53 commit: partition 0, 0.058 s, attempt 1
+03:22:53 batch: 200 frames, 2982 rows, offsets to 163599
+03:22:53 commit: partition 0, 0.057 s, attempt 1
+03:22:53 batch: 200 frames, 2990 rows, offsets to 163799
+03:22:53 commit: partition 0, 0.059 s, attempt 1
+03:22:53 batch: 100 frames, 1516 rows, offsets to 163899
+03:22:53 commit: partition 0, 0.058 s, attempt 1
+03:22:53 batch: 100 frames, 1511 rows, offsets to 163999
+03:22:53 commit: partition 0, 0.063 s, attempt 1
+03:22:53 batch: 200 frames, 2990 rows, offsets to 164199
+03:22:53 commit: partition 0, 0.066 s, attempt 1
+03:22:53 batch: 100 frames, 1516 rows, offsets to 164299
+03:22:53 commit: partition 0, 0.061 s, attempt 1
+03:22:53 batch: 200 frames, 2962 rows, offsets to 164499
+03:22:53 commit: partition 0, 0.058 s, attempt 1
+03:22:53 batch: 200 frames, 3016 rows, offsets to 164699
+03:22:53 commit: partition 0, 0.063 s, attempt 1
+03:22:53 batch: 100 frames, 1509 rows, offsets to 164799
+03:22:53 commit: partition 0, 0.069 s, attempt 1
+03:22:53 batch: 200 frames, 2988 rows, offsets to 164999
+03:22:53 commit: partition 0, 0.063 s, attempt 1
+03:22:53 batch: 100 frames, 1520 rows, offsets to 165099
+03:22:54 commit: partition 0, 0.063 s, attempt 1
+03:22:54 batch: 200 frames, 2982 rows, offsets to 165299
+03:22:54 commit: partition 0, 0.061 s, attempt 1
+03:22:54 batch: 200 frames, 2990 rows, offsets to 165499
+03:22:54 commit: partition 0, 0.058 s, attempt 1
+03:22:54 batch: 100 frames, 1516 rows, offsets to 165599
+03:22:54 commit: partition 0, 0.056 s, attempt 1
+03:22:54 batch: 100 frames, 1511 rows, offsets to 165699
+03:22:54 commit: partition 0, 0.054 s, attempt 1
+03:22:54 batch: 200 frames, 2990 rows, offsets to 165899
+03:22:54 commit: partition 0, 0.053 s, attempt 1
+03:22:54 batch: 100 frames, 1516 rows, offsets to 165999
+03:22:54 commit: partition 0, 0.056 s, attempt 1
+03:22:54 batch: 200 frames, 2962 rows, offsets to 166199
+03:22:54 commit: partition 0, 0.057 s, attempt 1
+03:22:54 batch: 200 frames, 3016 rows, offsets to 166399
+03:22:54 commit: partition 0, 0.055 s, attempt 1
+03:22:54 batch: 100 frames, 1509 rows, offsets to 166499
+03:22:54 commit: partition 0, 0.057 s, attempt 1
+03:22:54 batch: 200 frames, 2988 rows, offsets to 166699
+03:22:54 commit: partition 0, 0.067 s, attempt 1
+03:22:54 batch: 100 frames, 1520 rows, offsets to 166799
+03:22:54 commit: partition 0, 0.058 s, attempt 1
+03:22:54 batch: 200 frames, 2982 rows, offsets to 166999
+03:22:54 commit: partition 0, 0.065 s, attempt 1
+03:22:54 batch: 200 frames, 2990 rows, offsets to 167199
+03:22:55 commit: partition 0, 0.068 s, attempt 1
+03:22:55 batch: 100 frames, 1516 rows, offsets to 167299
+03:22:55 commit: partition 0, 0.062 s, attempt 1
+03:22:55 batch: 100 frames, 1511 rows, offsets to 167399
+03:22:55 commit: partition 0, 0.061 s, attempt 1
+03:22:55 batch: 200 frames, 2990 rows, offsets to 167599
+03:22:55 commit: partition 0, 0.057 s, attempt 1
+03:22:55 batch: 100 frames, 1516 rows, offsets to 167699
+03:22:55 commit: partition 0, 0.063 s, attempt 1
+03:22:55 batch: 200 frames, 2962 rows, offsets to 167899
+03:22:55 commit: partition 0, 0.060 s, attempt 1
+03:22:55 batch: 200 frames, 3016 rows, offsets to 168099
+03:22:55 commit: partition 0, 0.061 s, attempt 1
+03:22:55 batch: 100 frames, 1509 rows, offsets to 168199
+03:22:55 commit: partition 0, 0.055 s, attempt 1
+03:22:55 batch: 200 frames, 2988 rows, offsets to 168399
+03:22:55 commit: partition 0, 0.061 s, attempt 1
+03:22:55 batch: 100 frames, 1520 rows, offsets to 168499
+03:22:55 commit: partition 0, 0.054 s, attempt 1
+03:22:55 batch: 200 frames, 2982 rows, offsets to 168699
+03:22:55 commit: partition 0, 0.052 s, attempt 1
+03:22:55 batch: 200 frames, 2990 rows, offsets to 168899
+03:22:55 commit: partition 0, 0.057 s, attempt 1
+03:22:55 batch: 100 frames, 1516 rows, offsets to 168999
+03:22:56 commit: partition 0, 0.059 s, attempt 1
+03:22:56 batch: 100 frames, 1511 rows, offsets to 169099
+03:22:56 commit: partition 0, 0.056 s, attempt 1
+03:22:56 batch: 200 frames, 2990 rows, offsets to 169299
+03:22:56 commit: partition 0, 0.061 s, attempt 1
+03:22:56 batch: 100 frames, 1516 rows, offsets to 169399
+03:22:56 commit: partition 0, 0.060 s, attempt 1
+03:22:56 batch: 200 frames, 2962 rows, offsets to 169599
+03:22:56 commit: partition 0, 0.056 s, attempt 1
+03:22:56 batch: 200 frames, 3016 rows, offsets to 169799
+03:22:56 commit: partition 0, 0.052 s, attempt 1
+03:22:56 batch: 100 frames, 1509 rows, offsets to 169899
+03:22:56 commit: partition 0, 0.062 s, attempt 1
+03:22:56 batch: 200 frames, 2988 rows, offsets to 170099
+03:22:56 commit: partition 0, 0.057 s, attempt 1
+03:22:56 batch: 100 frames, 1520 rows, offsets to 170199
+03:22:56 commit: partition 0, 0.068 s, attempt 1
+03:22:56 batch: 200 frames, 2982 rows, offsets to 170399
+03:22:56 commit: partition 0, 0.075 s, attempt 1
+03:22:56 batch: 200 frames, 2990 rows, offsets to 170599
+03:22:56 commit: partition 0, 0.080 s, attempt 1
+03:22:56 batch: 100 frames, 1516 rows, offsets to 170699
+03:22:56 commit: partition 0, 0.058 s, attempt 1
+03:22:56 batch: 100 frames, 1511 rows, offsets to 170799
+03:22:57 commit: partition 0, 0.059 s, attempt 1
+03:22:57 batch: 200 frames, 2990 rows, offsets to 170999
+03:22:57 commit: partition 0, 0.063 s, attempt 1
+03:22:57 batch: 100 frames, 1516 rows, offsets to 171099
+03:22:57 commit: partition 0, 0.067 s, attempt 1
+03:22:57 batch: 200 frames, 2962 rows, offsets to 171299
+03:22:57 commit: partition 0, 0.052 s, attempt 1
+03:22:57 batch: 200 frames, 3016 rows, offsets to 171499
+03:22:57 commit: partition 0, 0.065 s, attempt 1
+03:22:57 batch: 100 frames, 1509 rows, offsets to 171599
+03:22:57 commit: partition 0, 0.059 s, attempt 1
+03:22:57 batch: 200 frames, 2988 rows, offsets to 171799
+03:22:57 commit: partition 0, 0.055 s, attempt 1
+03:22:57 batch: 100 frames, 1520 rows, offsets to 171899
+03:22:57 commit: partition 0, 0.056 s, attempt 1
+03:22:57 batch: 200 frames, 2982 rows, offsets to 172099
+03:22:57 commit: partition 0, 0.065 s, attempt 1
+03:22:57 batch: 200 frames, 2990 rows, offsets to 172299
+03:22:57 commit: partition 0, 0.059 s, attempt 1
+03:22:57 batch: 100 frames, 1516 rows, offsets to 172399
+03:22:57 commit: partition 0, 0.058 s, attempt 1
+03:22:57 batch: 100 frames, 1511 rows, offsets to 172499
+03:22:57 commit: partition 0, 0.055 s, attempt 1
+03:22:57 batch: 200 frames, 2990 rows, offsets to 172699
+03:22:57 commit: partition 0, 0.063 s, attempt 1
+03:22:57 batch: 100 frames, 1516 rows, offsets to 172799
+03:22:58 commit: partition 0, 0.056 s, attempt 1
+03:22:58 batch: 200 frames, 2962 rows, offsets to 172999
+03:22:58 commit: partition 0, 0.057 s, attempt 1
+03:22:58 batch: 200 frames, 3016 rows, offsets to 173199
+03:22:58 commit: partition 0, 0.057 s, attempt 1
+03:22:58 batch: 100 frames, 1509 rows, offsets to 173299
+03:22:58 commit: partition 0, 0.061 s, attempt 1
+03:22:58 batch: 200 frames, 2988 rows, offsets to 173499
+03:22:58 commit: partition 0, 0.061 s, attempt 1
+03:22:58 batch: 100 frames, 1520 rows, offsets to 173599
+03:22:58 commit: partition 0, 0.067 s, attempt 1
+03:22:58 batch: 200 frames, 2982 rows, offsets to 173799
+03:22:58 commit: partition 0, 0.058 s, attempt 1
+03:22:58 batch: 200 frames, 2990 rows, offsets to 173999
+03:22:58 commit: partition 0, 0.059 s, attempt 1
+03:22:58 batch: 100 frames, 1516 rows, offsets to 174099
+03:22:58 commit: partition 0, 0.059 s, attempt 1
+03:22:58 batch: 100 frames, 1511 rows, offsets to 174199
+03:22:58 commit: partition 0, 0.063 s, attempt 1
+03:22:58 batch: 200 frames, 2990 rows, offsets to 174399
+03:22:58 commit: partition 0, 0.057 s, attempt 1
+03:22:58 batch: 100 frames, 1516 rows, offsets to 174499
+03:22:58 commit: partition 0, 0.059 s, attempt 1
+03:22:58 batch: 200 frames, 2962 rows, offsets to 174699
+03:22:59 commit: partition 0, 0.061 s, attempt 1
+03:22:59 batch: 200 frames, 3016 rows, offsets to 174899
+03:22:59 commit: partition 0, 0.059 s, attempt 1
+03:22:59 batch: 100 frames, 1509 rows, offsets to 174999
+03:22:59 commit: partition 0, 0.056 s, attempt 1
+03:22:59 batch: 200 frames, 2988 rows, offsets to 175199
+03:22:59 commit: partition 0, 0.063 s, attempt 1
+03:22:59 batch: 100 frames, 1520 rows, offsets to 175299
+03:22:59 commit: partition 0, 0.068 s, attempt 1
+03:22:59 batch: 200 frames, 2982 rows, offsets to 175499
+03:22:59 commit: partition 0, 0.062 s, attempt 1
+03:22:59 batch: 200 frames, 2990 rows, offsets to 175699
+03:22:59 commit: partition 0, 0.059 s, attempt 1
+03:22:59 batch: 100 frames, 1516 rows, offsets to 175799
+03:22:59 commit: partition 0, 0.056 s, attempt 1
+03:22:59 batch: 100 frames, 1511 rows, offsets to 175899
+03:22:59 commit: partition 0, 0.057 s, attempt 1
+03:22:59 batch: 200 frames, 2990 rows, offsets to 176099
+03:22:59 commit: partition 0, 0.059 s, attempt 1
+03:22:59 batch: 100 frames, 1516 rows, offsets to 176199
+03:22:59 commit: partition 0, 0.071 s, attempt 1
+03:22:59 batch: 200 frames, 2962 rows, offsets to 176399
+03:22:59 commit: partition 0, 0.058 s, attempt 1
+03:22:59 batch: 200 frames, 3016 rows, offsets to 176599
+03:23:00 commit: partition 0, 0.059 s, attempt 1
+03:23:00 batch: 100 frames, 1509 rows, offsets to 176699
+03:23:00 commit: partition 0, 0.058 s, attempt 1
+03:23:00 batch: 200 frames, 2988 rows, offsets to 176899
+03:23:00 commit: partition 0, 0.066 s, attempt 1
+03:23:00 batch: 100 frames, 1520 rows, offsets to 176999
+03:23:00 commit: partition 0, 0.063 s, attempt 1
+03:23:00 batch: 200 frames, 2982 rows, offsets to 177199
+03:23:00 commit: partition 0, 0.069 s, attempt 1
+03:23:00 batch: 200 frames, 2990 rows, offsets to 177399
+03:23:00 commit: partition 0, 0.068 s, attempt 1
+03:23:00 batch: 100 frames, 1516 rows, offsets to 177499
+03:23:00 commit: partition 0, 0.061 s, attempt 1
+03:23:00 batch: 100 frames, 1511 rows, offsets to 177599
+03:23:00 commit: partition 0, 0.063 s, attempt 1
+03:23:00 batch: 200 frames, 2990 rows, offsets to 177799
+03:23:00 commit: partition 0, 0.066 s, attempt 1
+03:23:00 batch: 100 frames, 1516 rows, offsets to 177899
+03:23:00 commit: partition 0, 0.075 s, attempt 1
+03:23:00 batch: 200 frames, 2962 rows, offsets to 178099
+03:23:00 commit: partition 0, 0.073 s, attempt 1
+03:23:00 batch: 200 frames, 3016 rows, offsets to 178299
+03:23:01 commit: partition 0, 0.066 s, attempt 1
+03:23:01 batch: 100 frames, 1509 rows, offsets to 178399
+03:23:01 commit: partition 0, 0.062 s, attempt 1
+03:23:01 batch: 200 frames, 2988 rows, offsets to 178599
+03:23:01 commit: partition 0, 0.060 s, attempt 1
+03:23:01 batch: 100 frames, 1520 rows, offsets to 178699
+03:23:01 commit: partition 0, 0.061 s, attempt 1
+03:23:01 batch: 200 frames, 2982 rows, offsets to 178899
+03:23:01 commit: partition 0, 0.062 s, attempt 1
+03:23:01 batch: 200 frames, 2990 rows, offsets to 179099
+03:23:01 commit: partition 0, 0.061 s, attempt 1
+03:23:01 batch: 100 frames, 1516 rows, offsets to 179199
+03:23:01 commit: partition 0, 0.058 s, attempt 1
+03:23:01 batch: 100 frames, 1511 rows, offsets to 179299
+03:23:01 commit: partition 0, 0.063 s, attempt 1
+03:23:01 batch: 200 frames, 2990 rows, offsets to 179499
+03:23:01 commit: partition 0, 0.068 s, attempt 1
+03:23:01 batch: 100 frames, 1516 rows, offsets to 179599
+03:23:01 commit: partition 0, 0.068 s, attempt 1
+03:23:01 batch: 200 frames, 2962 rows, offsets to 179799
+03:23:01 commit: partition 0, 0.065 s, attempt 1
+03:23:01 batch: 200 frames, 3016 rows, offsets to 179999
+03:23:01 commit: partition 0, 0.058 s, attempt 1
+03:23:01 batch: 100 frames, 1509 rows, offsets to 180099
+03:23:02 commit: partition 0, 0.055 s, attempt 1
+03:23:02 batch: 200 frames, 2988 rows, offsets to 180299
+03:23:02 commit: partition 0, 0.061 s, attempt 1
+03:23:02 batch: 100 frames, 1520 rows, offsets to 180399
+03:23:02 commit: partition 0, 0.066 s, attempt 1
+03:23:02 batch: 200 frames, 2982 rows, offsets to 180599
+03:23:02 commit: partition 0, 0.066 s, attempt 1
+03:23:02 batch: 200 frames, 2990 rows, offsets to 180799
+03:23:02 commit: partition 0, 0.068 s, attempt 1
+03:23:02 batch: 100 frames, 1516 rows, offsets to 180899
+03:23:02 commit: partition 0, 0.066 s, attempt 1
+03:23:02 batch: 100 frames, 1511 rows, offsets to 180999
+03:23:02 commit: partition 0, 0.062 s, attempt 1
+03:23:02 batch: 200 frames, 2990 rows, offsets to 181199
+03:23:02 commit: partition 0, 0.066 s, attempt 1
+03:23:02 batch: 100 frames, 1516 rows, offsets to 181299
+03:23:02 commit: partition 0, 0.055 s, attempt 1
+03:23:02 batch: 200 frames, 2962 rows, offsets to 181499
+03:23:02 commit: partition 0, 0.056 s, attempt 1
+03:23:02 batch: 200 frames, 3016 rows, offsets to 181699
+03:23:02 commit: partition 0, 0.054 s, attempt 1
+03:23:02 batch: 100 frames, 1509 rows, offsets to 181799
+03:23:02 commit: partition 0, 0.053 s, attempt 1
+03:23:02 batch: 200 frames, 2988 rows, offsets to 181999
+03:23:02 commit: partition 0, 0.054 s, attempt 1
+03:23:02 batch: 100 frames, 1520 rows, offsets to 182099
+03:23:03 commit: partition 0, 0.053 s, attempt 1
+03:23:03 batch: 200 frames, 2982 rows, offsets to 182299
+03:23:03 commit: partition 0, 0.054 s, attempt 1
+03:23:03 batch: 200 frames, 2990 rows, offsets to 182499
+03:23:03 commit: partition 0, 0.059 s, attempt 1
+03:23:03 batch: 100 frames, 1516 rows, offsets to 182599
+03:23:03 commit: partition 0, 0.060 s, attempt 1
+03:23:03 batch: 100 frames, 1511 rows, offsets to 182699
+03:23:03 commit: partition 0, 0.067 s, attempt 1
+03:23:03 batch: 200 frames, 2990 rows, offsets to 182899
+03:23:03 commit: partition 0, 0.060 s, attempt 1
+03:23:03 batch: 100 frames, 1516 rows, offsets to 182999
+03:23:03 commit: partition 0, 0.058 s, attempt 1
+03:23:03 batch: 200 frames, 2962 rows, offsets to 183199
+03:23:03 commit: partition 0, 0.053 s, attempt 1
+03:23:03 batch: 200 frames, 3016 rows, offsets to 183399
+03:23:03 commit: partition 0, 0.059 s, attempt 1
+03:23:03 batch: 100 frames, 1509 rows, offsets to 183499
+03:23:04 commit: partition 0, 0.058 s, attempt 1
+03:23:04 batch: 100 frames, 1492 rows, offsets to 183599

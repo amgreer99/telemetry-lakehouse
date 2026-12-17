@@ -32,7 +32,7 @@
 | `detect.det_outlier` | Residual-sigma outlier minutes |
 | `detect.det_trend_mk` | Mann-Kendall temperature trends |
 | `reports.pass_summary` | Per-pass statistics |
-| `ops.day_state`, `ops.kafka_offsets` | Writer state |
+| `ops.day_state`, `ops.kafka_offsets` | Writer state. `kafka_offsets` is append-only, one row per live-batch commit; the next offset of a partition is `max(next_offset)` (a DELETE there made parallel writers conflict, see [d1-ingest](d1-ingest.md)) |
 
 ## HTTP
 

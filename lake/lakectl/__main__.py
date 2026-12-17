@@ -263,16 +263,17 @@ def ingest():
     c = writer()
     load_dict_from_lake(c)
     layouts = load_layouts()
-    r = c.execute("SELECT next_offset FROM lake.ops.kafka_offsets WHERE topic = ? AND part = 0", [config.TOPIC_RT]).fetchall()
-    start = r[0][0] if r else 0
+    part = config.INGEST_PARTITION       # one writer per partition; frames are keyed by packet, so each owns its packets
+    r = c.execute("SELECT max(next_offset) FROM lake.ops.kafka_offsets WHERE topic = ? AND part = ?", [config.TOPIC_RT, part]).fetchall()
+    start = r[0][0] if r and r[0][0] is not None else 0
     cons = Consumer({"bootstrap.servers": config.KAFKA, "group.id": "lakectl", "enable.auto.commit": False})
-    cons.assign([TopicPartition(config.TOPIC_RT, 0, start)])
-    log(f"ingest from offset {start}")
+    cons.assign([TopicPartition(config.TOPIC_RT, part, start)])
+    log(f"ingest partition {part} from offset {start}, batch timer {config.FLUSH_S:g} s")
     buf, first_off, last_off, t_flush, parked = [], None, None, time.time(), []
-    FLUSH_S, MAX_ROWS = 60, 2_000_000
+    FLUSH_S, MAX_ROWS = config.FLUSH_S, config.MAX_ROWS
     nrows = 0
     while True:
-        msgs = cons.consume(5000, timeout=1.0)
+        msgs = cons.consume(config.POLL_MAX, timeout=1.0)
         for m in msgs:
             if m.error():
                 log("kafka error", m.error()); continue
@@ -304,7 +305,7 @@ def ingest():
                 "dn": np.concatenate([b[3] for b in buf]),
                 "eu": pa.array(np.concatenate([b[4] for b in buf]), from_pandas=True),
                 "dict_version": np.concatenate([np.full(len(b[0]), b[5], dtype=np.int16) for b in buf])})
-            write_live_batch(c, tbl, first_off, last_off)
+            write_live_batch(c, tbl, first_off, last_off, part)
             buf, first_off, nrows, t_flush = [], None, 0, time.time()
             log(f"batch: {n} frames, {tbl.num_rows} rows, offsets to {last_off}")
 
@@ -330,7 +331,7 @@ def load_layouts():
     return out
 
 
-def write_live_batch(c, tbl, first_off, last_off):
+def write_live_batch(c, tbl, first_off, last_off, part=0):
     c.register("batch_in", tbl)
     c.execute(f"""CREATE OR REPLACE TEMP TABLE batch AS
       SELECT b.channel_id::INTEGER AS channel_id, make_timestamp_ms(scet_ms) AS scet, make_timestamp_ms(ert_ms) AS ert,
@@ -343,26 +344,43 @@ def write_live_batch(c, tbl, first_off, last_off):
     days = [r[0] for r in c.execute("SELECT DISTINCT scet::DATE FROM batch ORDER BY 1").fetchall()]
     paths = []
     for d in days:
-        k = keys.live_key(d, f"{first_off:012d}-{last_off:012d}")
+        bid = f"{first_off:012d}-{last_off:012d}" if part == 0 else f"p{part:03d}-{first_off:012d}-{last_off:012d}"
+        k = keys.live_key(d, bid)
         c.execute(f"""COPY (SELECT * FROM batch WHERE scet >= '{d}'::TIMESTAMP AND scet < '{d}'::TIMESTAMP + INTERVAL 1 DAY
                       ORDER BY channel_id, scet) TO '{k}' ({PARQUET})""")
         paths.append((d, k))
-    c.execute("BEGIN")
-    catalog.commit_message(c, AUTHOR, f"live batch {config.TOPIC_RT} offsets {first_off}-{last_off}")
-    for d, k in paths:
-        catalog.register(c, k)
-        if not c.execute("SELECT 1 FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, d]).fetchall():
-            set_day_state(c, d, "live", 0, 0)
-    c.execute("DELETE FROM lake.ops.kafka_offsets WHERE topic = ? AND part = 0", [config.TOPIC_RT])
-    c.execute("INSERT INTO lake.ops.kafka_offsets VALUES (?, 0, ?, now())", [config.TOPIC_RT, last_off + 1])
-    c.execute("COMMIT")
+    for attempt in range(config.COMMIT_RETRIES + 1):    # parallel writers (D1) can conflict in the catalog
+        t_commit = time.time()
+        try:
+            c.execute("BEGIN")
+            catalog.commit_message(c, AUTHOR, f"live batch {config.TOPIC_RT}[{part}] offsets {first_off}-{last_off}")
+            for d, k in paths:
+                catalog.register(c, k)
+                if not c.execute("SELECT 1 FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, d]).fetchall():
+                    set_day_state(c, d, "live", 0, 0)
+            # append-only: a DELETE here made every concurrent writer's commit conflict (D1 commit storm), because
+            # DuckLake refuses an insert into a table another transaction deleted from. Readers take max(next_offset).
+            c.execute("INSERT INTO lake.ops.kafka_offsets VALUES (?, ?, ?, now())", [config.TOPIC_RT, part, last_off + 1])
+            c.execute("COMMIT")
+            log(f"commit: partition {part}, {time.time() - t_commit:.3f} s, attempt {attempt + 1}")
+            return
+        except Exception as e:
+            try:
+                c.execute("ROLLBACK")
+            except Exception:
+                pass
+            if attempt == config.COMMIT_RETRIES:
+                raise
+            log(f"commit conflict: partition {part}, attempt {attempt + 1}: {str(e).splitlines()[0][:200]}")
+            time.sleep(0.05 * (attempt + 1))
 
 
 def status():
     c = duck.connect()
     duck.attach_reader(c)
     print(c.sql("SELECT * FROM lake.ops.day_state ORDER BY day"))
-    print(c.sql("SELECT * FROM lake.ops.kafka_offsets"))
+    print(c.sql("""SELECT topic, part, max(next_offset) AS next_offset, max(updated_at) AS updated_at
+                   FROM lake.ops.kafka_offsets GROUP BY ALL ORDER BY ALL"""))
     print(c.sql("""SELECT count(*) AS files, sum(record_count) AS rows, round(sum(file_size_bytes) / 1e6) AS mb
                    FROM __ducklake_metadata_lake.ducklake_data_file WHERE end_snapshot IS NULL"""))
 
