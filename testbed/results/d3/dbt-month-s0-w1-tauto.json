@@ -1,0 +1,74 @@
+{
+ "job": "dbt",
+ "label": "",
+ "dataset": "month-s0",
+ "dataset_rows": 330480000,
+ "workers": 1,
+ "threads": null,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T01:05:22+00:00",
+ "synthetic": true,
+ "days": 30,
+ "models": [
+  "bus_power",
+  "alarms",
+  "det_outlier",
+  "det_threshold",
+  "det_trend_mk"
+ ],
+ "strategy": "delete+insert",
+ "refill": false,
+ "wall_s": 15.81,
+ "retries": 0,
+ "conflicts": 0,
+ "workers_out": [
+  {
+   "worker": 0,
+   "days": 30,
+   "first": "2026-01-01",
+   "last": "2026-01-30",
+   "seconds": 15.79,
+   "exit": 0,
+   "retries": 0,
+   "conflicts": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "digest": {
+  "derived.bus_power": [
+   2592000,
+   "18423299334860765910"
+  ],
+  "derived.alarms": [
+   15705,
+   "17558315377481856482"
+  ],
+  "detect.det_outlier": [
+   206,
+   "9472817184650168867"
+  ],
+  "detect.det_threshold": [
+   110,
+   "9182558309000249430"
+  ],
+  "detect.det_trend_mk": [
+   106,
+   "16586737897965088356"
+  ]
+ },
+ "rss_peak_mb": {
+  "w0": 8136
+ },
+ "host_used_peak_gb": 9.68,
+ "postgres_cpu_pct_max": 7.67,
+ "postgres_cpu_pct_mean": 2.6,
+ "versity_cpu_pct_max": 63.71,
+ "versity_cpu_pct_mean": 22.4,
+ "apache_cpu_pct_max": 0.21,
+ "apache_cpu_pct_mean": 0.1
+}

@@ -36,6 +36,8 @@ wait_init() {
     sleep 3
   done
   kill $LOGPID 2>/dev/null || true
+  # the second mission database (command log); idempotent, so volumes created before it existed get it too
+  $DC exec -T postgres psql -q -U postgres -f /docker-entrypoint-initdb.d/20-mission-ops.sql >/dev/null
   echo -n "Waiting for the services"
   for _ in $(seq 1 100); do
     if curl -sf http://localhost:8080/live/v1/status >/dev/null && curl -sf http://localhost:8080/api/v1/stats >/dev/null \

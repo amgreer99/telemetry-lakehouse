@@ -1,0 +1,63 @@
+{
+ "job": "trino",
+ "label": "trino-1node",
+ "dataset": "month-s0",
+ "rows_seen": 330480000,
+ "setup_s": 4.75,
+ "synthetic": true,
+ "scans": {
+  "Q05": [
+   {
+    "rep": 0,
+    "wall_s": 36.3,
+    "correct": true,
+    "check": "20 rows match"
+   },
+   {
+    "rep": 1,
+    "wall_s": 29.521,
+    "correct": true,
+    "check": "20 rows match"
+   },
+   {
+    "rep": 2,
+    "wall_s": 28.255,
+    "correct": true,
+    "check": "20 rows match"
+   },
+   {
+    "rep": 3,
+    "wall_s": 27.517,
+    "correct": true,
+    "check": "20 rows match"
+   }
+  ],
+  "Q09": [
+   {
+    "rep": 0,
+    "wall_s": 14.332,
+    "correct": true,
+    "check": "2,190 rows match"
+   },
+   {
+    "rep": 1,
+    "wall_s": 13.336,
+    "correct": true,
+    "check": "2,190 rows match"
+   },
+   {
+    "rep": 2,
+    "wall_s": 12.659,
+    "correct": true,
+    "check": "2,190 rows match"
+   },
+   {
+    "rep": 3,
+    "wall_s": 13.086,
+    "correct": true,
+    "check": "2,190 rows match"
+   }
+  ]
+ },
+ "started": "2026-12-17T02:16:39+00:00"
+}

@@ -1,0 +1,225 @@
+{
+ "job": "close",
+ "label": "",
+ "dataset": "month-s0",
+ "dataset_rows": 330480000,
+ "workers": 8,
+ "threads": 1,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T01:28:04+00:00",
+ "synthetic": true,
+ "days": 30,
+ "rows": 330480000,
+ "wall_s": 322.08,
+ "rows_per_s": 1026080,
+ "correct": false,
+ "conflicts": 33,
+ "wasted_s": 906.1,
+ "workers_out": [
+  {
+   "worker": 1,
+   "days": 4,
+   "seconds": 284.932,
+   "conflicts": 8,
+   "wasted_s": 220.83,
+   "conflict_samples": [
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it"
+   ],
+   "per_day": [
+    {
+     "day": "2026-01-02",
+     "s": 17.296,
+     "attempts": 6
+    },
+    {
+     "day": "2026-01-10",
+     "s": 13.963,
+     "attempts": 2
+    },
+    {
+     "day": "2026-01-18",
+     "s": 12.951,
+     "attempts": 2
+    },
+    {
+     "day": "2026-01-26",
+     "s": 13.082,
+     "attempts": 2
+    }
+   ]
+  },
+  {
+   "worker": 2,
+   "days": 4,
+   "seconds": 213.49,
+   "conflicts": 3,
+   "wasted_s": 67.77,
+   "conflict_samples": [
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it"
+   ],
+   "per_day": [
+    {
+     "day": "2026-01-03",
+     "s": 88.714,
+     "attempts": 2
+    },
+    {
+     "day": "2026-01-11",
+     "s": 19.656,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-19",
+     "s": 21.359,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-27",
+     "s": 15.193,
+     "attempts": 3
+    }
+   ]
+  },
+  {
+   "worker": 3,
+   "days": 4,
+   "seconds": 319.596,
+   "conflicts": 10,
+   "wasted_s": 251.27,
+   "conflict_samples": [
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it"
+   ],
+   "per_day": [
+    {
+     "day": "2026-01-04",
+     "s": 13.961,
+     "attempts": 8
+    },
+    {
+     "day": "2026-01-12",
+     "s": 13.291,
+     "attempts": 2
+    },
+    {
+     "day": "2026-01-20",
+     "s": 12.324,
+     "attempts": 2
+    },
+    {
+     "day": "2026-01-28",
+     "s": 11.944,
+     "attempts": 2
+    }
+   ]
+  },
+  {
+   "worker": 4,
+   "error": "TransactionException: TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it"
+  },
+  {
+   "worker": 5,
+   "days": 4,
+   "seconds": 300.769,
+   "conflicts": 9,
+   "wasted_s": 236.59,
+   "conflict_samples": [
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it"
+   ],
+   "per_day": [
+    {
+     "day": "2026-01-06",
+     "s": 14.268,
+     "attempts": 7
+    },
+    {
+     "day": "2026-01-14",
+     "s": 13.702,
+     "attempts": 2
+    },
+    {
+     "day": "2026-01-22",
+     "s": 12.173,
+     "attempts": 2
+    },
+    {
+     "day": "2026-01-30",
+     "s": 12.233,
+     "attempts": 2
+    }
+   ]
+  },
+  {
+   "worker": 6,
+   "days": 3,
+   "seconds": 194.977,
+   "conflicts": 3,
+   "wasted_s": 129.64,
+   "conflict_samples": [
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it",
+    "TransactionContext Error: Failed to commit: Failed to commit DuckLake transaction.\nTransaction conflict - attempting to insert into table with index \"14\" - but another transaction has deleted from it"
+   ],
+   "per_day": [
+    {
+     "day": "2026-01-07",
+     "s": 26.472,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-15",
+     "s": 19.169,
+     "attempts": 4
+    },
+    {
+     "day": "2026-01-23",
+     "s": 18.293,
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "worker": null,
+   "error": "exit code -9"
+  },
+  {
+   "worker": null,
+   "error": "exit code -9"
+  }
+ ],
+ "lake_rows": 209304000,
+ "telemetry_files": 190,
+ "snapshots": 66,
+ "day_states": {
+  "verified": 19
+ },
+ "rss_peak_mb": {
+  "w0": 1836,
+  "w1": 2237,
+  "w2": 2243,
+  "w3": 2205,
+  "w4": 2362,
+  "w5": 2186,
+  "w6": 2305,
+  "w7": 1970
+ },
+ "host_used_peak_gb": 14.67,
+ "host_cpu_pct_mean": 87.1,
+ "postgres_cpu_pct_max": 37.63,
+ "postgres_cpu_pct_mean": 3.3,
+ "versity_cpu_pct_max": 12.38,
+ "versity_cpu_pct_mean": 3.7,
+ "apache_cpu_pct_max": 0.55,
+ "apache_cpu_pct_mean": 0.1
+}

@@ -1,4 +1,4 @@
-{{ config(materialized='incremental', incremental_strategy='delete+insert', unique_key='day', pre_hook="{{ stamp() }}",
+{{ config(materialized='incremental', incremental_strategy=var('incremental_strategy', 'delete+insert'), unique_key='day', pre_hook="{{ stamp() }}",
           tags=['detection'],
           meta={'recipe': 'Mann-Kendall trend', 'channel': 'BATT_TEMP', 'window_min': 30, 'abs_s_min': 348}) }}
 {% set t = ch('BATT_TEMP') %}

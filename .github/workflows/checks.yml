@@ -1,0 +1,13 @@
+# Checks that need no running stack: derived-channel unit tests and notebook lint. ./lake.sh test covers the rest.
+name: checks
+on: [push, pull_request]
+jobs:
+  channels-and-notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install duckdb==2.0.0 narwhals==2.31.0 polars==2.2.0 pytest==9.2.0 marimo==0.26.1
+      - run: pytest -q channels
+      - run: marimo check notebooks/marimo/*.py
