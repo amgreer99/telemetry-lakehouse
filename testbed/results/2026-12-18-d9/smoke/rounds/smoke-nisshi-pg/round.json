@@ -1,0 +1,56 @@
+{
+  "config": {
+    "round": "d9",
+    "out": "results/d9/rounds/smoke-nisshi-pg",
+    "timeout_s": 3600,
+    "limits": {
+      "threads": 4
+    },
+    "datasets": [
+      {
+        "tier": "tiny",
+        "seed": 0,
+        "dir": "data/tiny-s0"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "lakectl-smoke-nisshi-pg",
+        "adapter": "testbed_adapter:TelemetryLakehouse",
+        "kwargs": {
+          "read": "catalog"
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "clean-100x",
+        "kind": "stream",
+        "path": "kafka-frames",
+        "profile": "clean",
+        "pace": "speed:100",
+        "visible_timeout_s": 900,
+        "repeats": 2,
+        "sink": {
+          "bootstrap": "localhost:9092",
+          "rt_topic": "tlm.rt",
+          "dict_topic": "tlm.dict",
+          "stamp": true
+        }
+      }
+    ]
+  },
+  "environment": {
+    "host": "vm",
+    "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpus": 4,
+    "testbed_version": "0.2.0",
+    "mem_total_gb": 15.7,
+    "duckdb": "2.0.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "confluent_kafka": "2.16.2"
+  },
+  "started": "2026-12-18T05:22:09.211914+00:00"
+}

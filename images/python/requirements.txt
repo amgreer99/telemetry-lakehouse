@@ -31,3 +31,5 @@ polars==2.2.0
 pytest==9.2.0
 # marimo's AI panel talks to any OpenAI-compatible endpoint through pydantic-ai (no model or key is bundled).
 pydantic-ai-slim[openai]==2.80.0
+nats-py==2.17.0
+apache-iggy==0.10.0

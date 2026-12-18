@@ -1,0 +1,26 @@
+# D9 nats-restart: written by testbed/d9/d9.py. SYNTHETIC DATA ONLY.
+round = "d9"
+out = "results/d9/rounds/nats-restart"
+timeout_s = 3600
+[limits]
+threads = 4
+[[datasets]]
+tier = "tiny"
+seed = 0
+dir = "data/tiny-s0"
+[[stacks]]
+name = "lakectl-nats-restart"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "catalog" }
+[[scenarios]]
+name = "clean-100x"
+kind = "stream"
+path = "nats-frames"
+profile = "clean"
+pace = "speed:100"
+visible_timeout_s = 900
+repeats = 2
+[scenarios.sink]
+url = "nats://127.0.0.1:4222"
+stamp = true
+msg_id = false

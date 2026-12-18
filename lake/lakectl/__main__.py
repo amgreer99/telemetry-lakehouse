@@ -37,8 +37,11 @@ def s3():
 
 def wait_for_services():
     import socket
-    for host, port in [(config.PG_HOST, int(config.PG_PORT)), tuple(config.S3_ENDPOINT.split(":")),
-                       config.KAFKA.split(",")[0].split(":")]:
+    from urllib.parse import urlsplit
+    from lakecore import brokers
+    broker = {"nats": lambda: urlsplit(brokers.NATS_URL), "iggy": lambda: urlsplit(brokers.IGGY_URL)}.get(brokers.BROKER)
+    bhp = (broker().hostname, broker().port) if broker else config.KAFKA.split(",")[0].split(":")
+    for host, port in [(config.PG_HOST, int(config.PG_PORT)), tuple(config.S3_ENDPOINT.split(":")), bhp]:
         for _ in range(120):
             try:
                 socket.create_connection((host, int(port)), timeout=2).close()
@@ -268,11 +271,11 @@ def create_topics():
 
 # ------------------------------------------------------------------------------------------------ ingest
 def ingest():
-    """Consume tlm.rt with assign() and offsets from the lake; one commit per batch holds the files and the offsets."""
+    """Consume tlm.rt from offsets stored in the lake; one commit per batch holds the files and the offsets.
+    The broker is Kafka (or any Kafka-protocol broker) unless LAKE_BROKER says nats or iggy (lakecore.brokers, D9)."""
     import numpy as np
     import pyarrow as pa
-    from confluent_kafka import Consumer, TopicPartition
-    from lakecore import frames
+    from lakecore import brokers, frames
     wait_for_services()
     c = writer()
     load_dict_from_lake(c)
@@ -280,37 +283,33 @@ def ingest():
     part = config.INGEST_PARTITION       # one writer per partition; frames are keyed by packet, so each owns its packets
     r = c.execute("SELECT max(next_offset) FROM lake.ops.kafka_offsets WHERE topic = ? AND part = ?", [config.TOPIC_RT, part]).fetchall()
     start = r[0][0] if r and r[0][0] is not None else 0
-    cons = Consumer({"bootstrap.servers": config.KAFKA, "group.id": "lakectl", "enable.auto.commit": False})
-    cons.assign([TopicPartition(config.TOPIC_RT, part, start)])
-    log(f"ingest partition {part} from offset {start}, batch timer {config.FLUSH_S:g} s")
+    src = brokers.open_source(config.TOPIC_RT, part, start, kafka=config.KAFKA)
+    log(f"ingest {brokers.BROKER} partition {part} from offset {start}, batch timer {config.FLUSH_S:g} s")
     buf, first_off, last_off, t_flush, parked = [], None, None, time.time(), []
     FLUSH_S, MAX_ROWS = config.FLUSH_S, config.MAX_ROWS
     nrows = 0
     while True:
-        msgs = cons.consume(config.POLL_MAX, timeout=1.0)
-        for m in msgs:
-            if m.error():
-                log("kafka error", m.error()); continue
-            d = frames.decode(m.value(), layouts)
+        for value, off, ert in src.poll(config.POLL_MAX, timeout=1.0):
+            d = frames.decode(value, layouts)
             if d is None:                       # unknown layout: park it and reload the dictionary, never guess
-                parked.append(m); layouts = load_layouts(); load_dict_from_lake(c); continue   # new layouts may mean a new dictionary
-            lay, scet, dn, eu = d
-            ert = m.timestamp()[1]
-            buf.append((lay.cids, scet, ert, dn, eu, lay.dict_version))
-            nrows += len(dn)
+                parked.append((value, ert)); layouts = load_layouts(); load_dict_from_lake(c)   # new layouts may mean a new dictionary
+            else:
+                lay, scet, dn, eu = d
+                buf.append((lay.cids, scet, ert, dn, eu, lay.dict_version))
+                nrows += len(dn)
             if first_off is None:
-                first_off = m.offset()
-            last_off = m.offset()
+                first_off = off
+            last_off = off
         if parked:
             still = []
-            for m in parked:
-                d = frames.decode(m.value(), layouts)
+            for value, ert in parked:
+                d = frames.decode(value, layouts)
                 if d is None:
-                    still.append(m); continue
+                    still.append((value, ert)); continue
                 lay, scet, dn, eu = d
-                buf.append((lay.cids, scet, m.timestamp()[1], dn, eu, lay.dict_version)); nrows += len(dn)
+                buf.append((lay.cids, scet, ert, dn, eu, lay.dict_version)); nrows += len(dn)
             parked = still
-        if buf and (time.time() - t_flush >= FLUSH_S or nrows >= MAX_ROWS):
+        if buf and not parked and (time.time() - t_flush >= FLUSH_S or nrows >= MAX_ROWS):
             n = len(buf)
             tbl = pa.table({
                 "channel_id": np.concatenate([b[0] for b in buf]),
@@ -325,23 +324,14 @@ def ingest():
 
 
 def load_layouts():
-    """Read every layout ever published on the compacted tlm.dict topic."""
-    from confluent_kafka import Consumer, TopicPartition
-    from lakecore import frames
-    cons = Consumer({"bootstrap.servers": config.KAFKA, "group.id": f"dict-{os.getpid()}", "enable.auto.commit": False})
-    lo, hi = cons.get_watermark_offsets(TopicPartition(config.TOPIC_DICT, 0), timeout=10)
+    """Read every layout ever published on the dictionary topic (compacted on Kafka; last record per key wins)."""
+    from lakecore import brokers, frames
     out = {}
-    if hi > lo:
-        cons.assign([TopicPartition(config.TOPIC_DICT, 0, lo)])
-        got = 0
-        while got < hi - lo:
-            for m in cons.consume(1000, timeout=2.0):
-                got += 1
-                if m.error() or m.value() is None or b"manifest" in m.key():
-                    continue
-                lay = frames.Layout.from_json(m.value())
-                out[lay.layout_id] = lay
-    cons.close()
+    for k, v in brokers.read_dict(config.TOPIC_DICT, kafka=config.KAFKA):
+        if v is None or (k and b"manifest" in k):
+            continue
+        lay = frames.Layout.from_json(v)
+        out[lay.layout_id] = lay
     return out
 
 

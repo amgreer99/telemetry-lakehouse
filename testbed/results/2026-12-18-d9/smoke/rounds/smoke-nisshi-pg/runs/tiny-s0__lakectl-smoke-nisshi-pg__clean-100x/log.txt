@@ -1,0 +1,22 @@
+    feeding kafka-frames profile=clean pace=speed:100
+    fed 2,754,000 rows at 12,754/s; visible after 22.944284767000227
+    query-realtime Q01 run 0: ok  0.057s 
+    query-realtime Q02 run 0: ok  0.050s 
+    query-realtime Q03 run 0: ok  0.032s 
+    query-realtime Q04 run 0: ok  0.076s 
+    query-realtime Q05 run 0: ok  0.084s 
+    query-realtime Q06 run 0: ok  0.031s 
+    query-realtime Q07 run 0: ok  0.027s 
+    query-realtime Q08 run 0: ok  0.060s 
+    query-realtime Q09 run 0: ok  0.099s 
+    query-realtime Q10 run 0: ok  0.038s 
+    query Q01 run 1: ok  0.026s 
+    query Q02 run 1: ok  0.027s 
+    query Q03 run 1: ok  0.029s 
+    query Q04 run 1: ok  0.039s 
+    query Q05 run 1: ok  0.079s 
+    query Q06 run 1: ok  0.026s 
+    query Q07 run 1: ok  0.029s 
+    query Q08 run 1: ok  0.040s 
+    query Q09 run 1: ok  0.100s 
+    query Q10 run 1: ok  0.038s 
