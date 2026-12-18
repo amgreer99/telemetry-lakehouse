@@ -153,7 +153,8 @@ def run_lakectl(args, man, total):
         os.makedirs(args.keep_logs, exist_ok=True)
         for w, txt in logs.items():
             open(os.path.join(args.keep_logs, f"{args.label}-{w}.log"), "w").write(txt)
-    for w in names:
+    for w in names:     # a normal stop first (SIGTERM), so a writer with OTel on pushes its last metrics (D6)
+        sh("docker", "stop", "-t", "15", w, check=False)
         sh("docker", "rm", "-f", w, check=False)
     ad.close()
     return res

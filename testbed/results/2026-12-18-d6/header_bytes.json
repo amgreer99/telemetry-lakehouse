@@ -1,0 +1,16 @@
+{
+ "no-headers": {
+  "frames": 183600,
+  "rows": 2754000,
+  "payload_bytes": 18057600,
+  "topic_bytes": 9389948
+ },
+ "traceparent": {
+  "frames": 183600,
+  "rows": 2754000,
+  "payload_bytes": 18057600,
+  "topic_bytes": 9774996
+ },
+ "extra_bytes_per_frame_on_disk": 2.097211328976035,
+ "extra_fraction_on_disk": 0.04100640386932919
+}
