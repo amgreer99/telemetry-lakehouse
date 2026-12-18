@@ -137,9 +137,10 @@ of our stack was stopped for the Compose run and started again afterwards.
 | arc | native `arc-server` (darwin-arm64), no Docker | 2 | 19.0 s | **20.9 s** | 10/10 | 55 | 16.8 s: download, stop, swap binary, start | 1.3 s | 10/10 |
 | greptimedb | Docker Desktop | 1 | 79.5 s | **89.6 s** | 10/10 | 413 | 71.7 s | 2.8 s | 10/10 |
 | questdb | Docker Desktop | 1 | 79.8 s | **169.0 s** | 10/10 | 597 | 79.7 s | **44.0 s** | 10/10 |
-| ours-compose | Docker Desktop, `./lake.sh d0-up` | 2 | 55.6 s (warm build cache, see below) | **63.2 s** | 10/10 | 738 (Kafka 316) | 110.3 s, Kafka 4.1.0 → 4.1.1 | 16.0 s | **9/10: Q08 fails** |
+| ours-compose, warm | Docker Desktop, `./lake.sh d0-up` | 2 | 55.6 s (build cache from earlier builds) | **63.2 s** | 10/10 | 738 (Kafka 316) | 110.3 s, Kafka 4.1.0 → 4.1.1 | 16.0 s | **9/10: Q08 fails** |
+| ours-compose, cold | `docker compose build --no-cache --pull`, then `./lake.sh d0-up` | 3 | 428.0 s (build 385.3 s) | **438.3 s** | 10/10 | 761 after load (Kafka 343) | not repeated | | |
 | ours-ansible | | | | not applicable: macOS has no systemd | | | | | |
-| kafka-kraft | | | | not run: no Java on the Mac | | | | | |
+| kafka-kraft (component) | portable Temurin 21 JDK + Apache tarball under `nohup`, 127.0.0.1 only | 6 | 106.0 s to serving (downloads 90 s) | n/a | n/a | 229 RSS | 43.9 s, almost all download; switch and restart 0.9 s | 3.3 s | n/a |
 
 [measured, one run each; outage from a probe every 0.25 s]. An earlier partial run the same day, without checks
 (the client was not yet on the Mac), gave the same picture: Arc 22.9 s, QuestDB 48.4 s and GreptimeDB 82.2 s to ready,
@@ -150,9 +151,14 @@ What the laptop adds to the cloud results:
 
 - **On a laptop the cost is the download, not the steps.** Cold image pulls are nearly all of GreptimeDB's and
   QuestDB's time (pulls of 37–77 s against 4–5 s on the cloud box); the operator commands are the same [measured].
-- **Our Compose number on the Mac is warm, not cold.** The image build reused layers from the person's own earlier
-  builds of the same Dockerfiles, and PostgreSQL 18, Versity and Kafka 4.1.0 were already pulled; 63 s to a passing
-  check is a laptop that has built the stack before, not a clean one. The cloud's 192 s is the cold figure [measured].
+- **Our stack on a laptop: about 7 minutes cold, about 1 minute warm.** A build with no cache took 385 s, nearly all
+  of it pip and npm reinstalling, then 40 s to start and 10 s for the checks: 438 s to 10/10. With the build cache
+  from earlier builds of the same Dockerfiles it was 63 s. Even the cold run downloaded no base image layers
+  (PostgreSQL 18, Versity, Kafka 4.1.0, python:3.13-slim, node:22-slim and httpd were already on the Mac), so a truly
+  fresh laptop adds those pulls. Compose also builds the shared lake image once per service, in parallel [measured].
+- **Kafka alone on a Mac** needs a JDK: a portable Temurin 21 and the Apache tarball, both downloaded (90 s), then
+  11 s to serving, 229 MB RSS idle with the default 1 GB heap, and a 3.3 s outage for the 4.1.1 upgrade. The record
+  written before the upgrade was read back after it [measured].
 - **The Q08 bug reproduces on the Mac.** The Kafka bump made Compose recreate `kafka` and also `init`, `lakectl`,
   live-edge, tile-service, jupyter and lake-mcp; `init` ran again and rewrote `ref.passes` with the simulator's 20-pass
   plan, so Q08 returned 20 rows where 1 is expected, exactly as in finding 4 [measured].
@@ -169,13 +175,18 @@ What the laptop adds to the cloud results:
   with deletes off, so the testbed loader's drop-database failed with HTTP 403 until `ARC_DELETE_ENABLED=true`
   [measured]. Gatekeeper did not block the downloaded binary.
 - **The testbed client is missing dependencies for a fresh machine.** The wheel does not declare
-  `adbc-driver-postgresql`, `requests` or `psutil`, and the check against our stack needs DuckDB's `httpfs`, `ducklake`
+  `adbc-driver-postgresql`, `requests` or `psutil`, and the check against our stack needs `boto3` and DuckDB's `httpfs`, `ducklake`
   and `postgres_scanner` extensions installed on the client. The first GreptimeDB and Compose attempts failed on those;
   both were torn down and rerun from a clean state, and only the clean reruns are in the table [measured].
-- **Restarting the person's own stack re-ran its one-shot `init`.** `docker compose start` started `init` again
-  (it found no history to load, then ran `dbt build`) and the container was killed for memory after about 3 minutes
-  (exit 137); Compose then would not start the four services that depend on it, which were started by hand. All 12
-  services came back. Whether `init` had already exited 137 before the run was not recorded [measured].
+- **Restarting the person's own stack re-ran its one-shot `init`, and `init` ran out of memory.** `docker compose
+  start` starts `init` again; it was killed after 3 min 11 s (exit 137), and Compose then would not start the four
+  services that depend on it. The containers have no memory limit (`LAKE_MEMORY_LIMIT=1500MB` caps DuckDB per
+  connection only), so this was the Docker VM (12 GB) running out: the kernel killed `init`'s Python at 4.6 GiB
+  resident while it was closing a day still marked live, most likely all of the previous day. The same kernel log
+  shows Dagster's Python killed three times in about 12 hours (5.1, 7.1 and 8.3 GB) [measured, VM kernel log]. That
+  stack ran an older branch; whether the day-close memory fix covers it was not checked. The second run restarted the
+  stack with `docker start` on the 12 services, leaving `init` and `lake-backfill` stopped. **On a laptop, restart a
+  running stack with `docker compose start <services>` or `docker start`, not a bare `docker compose start`.**
 
 Raw results and logs for the Mac run are on the Mac in `~/telemetry-lakehouse/.d5-mac/results/`, not in this
 repository.

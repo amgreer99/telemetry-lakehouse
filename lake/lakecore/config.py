@@ -18,8 +18,11 @@ SCOPE = "flight"                     # <scope> comes first in every key: permiss
 DATASET = "flight"                   # one dataset family in the demo (realtime + replay of one spacecraft)
 DATA_PATH = f"s3://{BUCKET}/{SCOPE}/"  # DuckLake data path: catalog-managed tables land under <scope>/<schema>/
 
-TOPIC_RT = "tlm.rt"
-TOPIC_DICT = "tlm.dict"
+# ADR 0021 FD1: each front door writes its own topic pair tlm.<source>.rt / tlm.<source>.dict; the C2 producer keeps
+# tlm.rt / tlm.dict. One lakectl ingest per source (LAKECTL_SOURCE); its live batch keys carry the source.
+SOURCE = os.environ.get("LAKECTL_SOURCE", "")
+TOPIC_RT = f"tlm.{SOURCE}.rt" if SOURCE else "tlm.rt"
+TOPIC_DICT = f"tlm.{SOURCE}.dict" if SOURCE else "tlm.dict"
 INGEST_PARTITION = int(os.environ.get("LAKECTL_PARTITION", "0"))   # partition of TOPIC_RT this writer owns
 FLUSH_S = float(os.environ.get("LAKECTL_FLUSH_S", "60"))          # live batch timer (ADR 0007: minute batches)
 COMMIT_RETRIES = int(os.environ.get("LAKECTL_COMMIT_RETRIES", "20"))

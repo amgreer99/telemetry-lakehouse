@@ -359,6 +359,8 @@ def write_live_batch(c, tbl, first_off, last_off, part=0):
     paths = []
     for d in days:
         bid = f"{first_off:012d}-{last_off:012d}" if part == 0 else f"p{part:03d}-{first_off:012d}-{last_off:012d}"
+        if config.SOURCE:                    # offsets restart per topic, so a front door's batches carry its source
+            bid = f"{config.SOURCE}-{bid}"
         k = keys.live_key(d, bid)
         c.execute(f"""COPY (SELECT * FROM batch WHERE scet >= '{d}'::TIMESTAMP AND scet < '{d}'::TIMESTAMP + INTERVAL 1 DAY
                       ORDER BY channel_id, scet) TO '{k}' ({PARQUET})""")
