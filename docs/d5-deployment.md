@@ -19,7 +19,7 @@ from a clean host to the first passing `testbed check`.
 | Not counted | Starting the host, trusting this session's egress CA (and, for our stack, teaching image builds and pip on the host to trust it: `harness_setup.sh`), copying the dataset in, the testbed client |
 | Raw results | [testbed/d5/results/](../testbed/d5/results/) (`result.json` and the full step log per run); `python testbed/d5/summarize.py` prints the tables below |
 
-The laptop half ran on a MacBook (Apple Silicon, macOS) through a remote session; see [Laptop](#laptop-macbook).
+The laptop half ran on a MacBook (Apple Silicon, macOS), partly; see [Laptop](#laptop-macbook).
 
 ### The stacks
 
@@ -126,9 +126,39 @@ outage is the longest stretch of failed probes, so a resolution of about 0.5 s.
 
 ## Laptop (MacBook)
 
-Pending: the MacBook run is in progress; this section gets its numbers when it reports. What is known without it:
-the systemd + Ansible path does not apply to macOS (no systemd), so a laptop means Compose (or a native binary for
-Arc, which publishes `arc-darwin-arm64`); every image used here also exists for arm64 [doc, registry manifests].
+Run on the person's MacBook through a remote session, 2026-12-18: macOS 27.0.1, Apple M1 Pro (10 cores), 16 GB RAM;
+Docker Desktop 4.24.2 with its qemu VM (8 CPUs, 11.7 GiB), Engine 24.0.6, Compose v2.22; no Java. Docker was already
+installed, so no install time is included; every image pull was cold. **Partial run:** the testbed client could not be
+installed (lakehouse-testbed is private and the Mac has no GitHub login), so no check ran and the milestone is
+**time to ready**, not time to a passing check; the containers had an empty data directory.
+
+| Stack | Runtime | Operator commands | Steps, s | Clean (Docker present) to ready | Idle memory | Upgrade | Upgrade outage |
+|---|---|---|---|---|---|---|---|
+| arc | native `arc-darwin-arm64` (116 MB), no Docker | 3 | download 21.0, start 0.0 | **22.9 s** | 45 MB RSS (no data) | 24.4 s, almost all download | 1.6 s |
+| questdb | Docker Desktop | 2 | pull 37.4, run 2.0 | **48.4 s** | 557 MB (container) | 66.4 s | **21.7 s** (18.5 s of it the new container starting) |
+| greptimedb | Docker Desktop | 2 | pull 77.3, run 3.6 | **82.2 s** | 46 MB (container, no data) | 75.3 s | 3.1 s |
+| ours-compose | | | | not run | | | |
+| ours-ansible | | | | not applicable: macOS has no systemd | | | |
+| kafka-kraft | | | | not run: no Java on the Mac | | | |
+
+[measured, one run each; outage from polling the ready URL every 0.2 s]. Our Compose stack did not run because the
+person's own copy of it was already up and held ports 8080, 5433, 7070, 8000, 8888 and 29092; the session did not stop
+it. The Docker VM's own RSS on macOS (3.0–3.5 GB, swinging by about 1 GB as qemu reclaims memory) was larger than any
+container's and too noisy to attribute.
+
+What the laptop adds to the cloud results:
+
+- **On a laptop the cost is the download, not the steps.** Pulls took 37–77 s on the Mac against 4–5 s on the cloud
+  box; the operator commands are the same [measured].
+- **The systemd + Ansible path does not exist on a Mac.** A laptop runs our stack through Compose (or native
+  processes by hand); every image used here also exists for arm64 [doc, registry manifests].
+- **Arc runs natively on macOS, but do not name the binary `arc`.** Started from its working directory with the binary
+  named `arc`, Arc read the binary itself as its config file and exited (`Failed to load config: ... toml: invalid
+  character at start of key`); renamed `arc-server` it started [measured]. The Linux package avoids this
+  (`/usr/bin/arc`, working directory `/var/lib/arc`). Gatekeeper did not block the downloaded binary.
+
+Still open for the laptop: the ten checks on each stack, and our Compose stack from a clean state. Both need the Mac to
+reach lakehouse-testbed, and the second needs the person's running stack stopped for the run.
 
 ## What this does not show
 
