@@ -1,0 +1,18 @@
+# Registers the lake's front-door data handler with F Prime GDS (entry point group "fprime_gds").
+# pip install -e lake/frontdoor/fprime_plugin   then run fprime-gds with PYTHONPATH including lake/ and FRONTDOOR_*.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lake-frontdoor-fprime"
+version = "0.1.0"
+description = "Telemetry lakehouse front-door connector for F Prime GDS (synthetic demo)"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+
+[project.entry-points.fprime_gds]
+lake_front_door = "frontdoor.fprime:LakeFrontDoor"
+
+[tool.setuptools]
+py-modules = []

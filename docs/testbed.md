@@ -1,6 +1,6 @@
 # The stack as the testbed baseline (demo D0)
 
-Other demos that use this stack as their baseline: [D2, query interfaces](testbed-d2.md), [D5, deployment effort](d5-deployment.md).
+Other demos that use this stack as their baseline: [D2, query interfaces](testbed-d2.md), [D3, parallel workers](d3-parallel-workers.md), [D4, front-door connectors](d4-front-doors.md), [D5, deployment effort](d5-deployment.md).
 
 **Synthetic data only.** This page wires the example lakehouse into
 [lakehouse-testbed](https://github.com/amgreer99/lakehouse-testbed) so that every other design can be compared with
