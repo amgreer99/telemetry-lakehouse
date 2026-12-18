@@ -1,0 +1,8 @@
+# The pin file ADR 0020 calls the deployment contract. Bump a version here, then run the playbook again.
+lake_release: lake-r1.tgz            # the release tarball (stands in for wheels from the internal mirror)
+kafka_version: "4.1.0"
+kafka_scala: "2.13"
+versitygw_version: "v1.12.0"
+openmct_version: "4.3.1"
+apache_arrow_js_version: "21.2.0"
+postgres_version: "16"               # Ubuntu 24.04's PostgreSQL; the Compose file uses 18 from Docker Hub

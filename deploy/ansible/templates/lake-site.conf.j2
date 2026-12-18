@@ -1,0 +1,42 @@
+# The lake front door as an Apache site: the same directives as images/apache/httpd.conf, services on localhost.
+<VirtualHost 127.0.0.1:8080>
+# The single front door (production: 443 + SSO). Demo: plain HTTP on 8080, no SSO.
+# Production puts mod_auth_openidc in front of these same paths.
+AddType application/javascript .mjs
+DocumentRoot "/var/www/lake"
+DirectoryIndex index.html
+<Directory "/var/www/lake">
+    Require all granted
+</Directory>
+ErrorLog ${APACHE_LOG_DIR}/lake-error.log
+LogFormat "%h %t \"%r\" %>s %b %Dus cache=%{cache-status}e" lake
+CustomLog ${APACHE_LOG_DIR}/lake-access.log lake
+LimitRequestBody 0
+AllowEncodedSlashes NoDecode
+ProxyPreserveHost On
+ProxyTimeout 300
+# --- S3: readers use http://<host>:8080/lake/... (path style); the bucket name is the first path segment
+ProxyPass        /lake http://127.0.0.1:7070/lake nocanon
+ProxyPassReverse /lake http://127.0.0.1:7070/lake
+# --- tile service, with a shared disk cache (D10). Closed tiles: s-maxage=1 day; live tiles: 2 s.
+ProxyPass        /api/v1/ http://127.0.0.1:8081/api/v1/
+ProxyPassReverse /api/v1/ http://127.0.0.1:8081/api/v1/
+CacheRoot /var/cache/apache2/tiles
+CacheEnable disk /api/v1/tile/
+CacheDirLevels 2
+CacheDirLength 1
+CacheMaxFileSize 4000000
+CacheLock on
+CacheHeader on
+AddOutputFilterByType DEFLATE application/vnd.apache.arrow.stream application/json text/html application/javascript text/css
+# --- live edge: Server-Sent Events, never buffered
+ProxyPass        /live/ http://127.0.0.1:8082/live/ flushpackets=on
+ProxyPassReverse /live/ http://127.0.0.1:8082/live/
+<Location /live/>
+    SetEnv no-gzip 1
+</Location>
+<Location /server-status>
+    SetHandler server-status
+    Require all granted
+</Location>
+</VirtualHost>

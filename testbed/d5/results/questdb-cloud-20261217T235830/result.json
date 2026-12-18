@@ -1,0 +1,164 @@
+{
+  "stack": "questdb",
+  "profile": "cloud",
+  "at": "20261217T235830",
+  "name": "QuestDB open source (container)",
+  "kind": "product",
+  "versions": {
+    "questdb": "10.1.0 -> 10.2.0",
+    "docker": "Ubuntu docker.io 29.1"
+  },
+  "notes": "One container, the path QuestDB's docs give for a single host. Copy root = the dataset directory so read_parquet() loads day files server-side; localhost only; default admin/quest credentials left as is (pgwire not used); vendor telemetry off.",
+  "config_lines": 0,
+  "config_files": [],
+  "steps": [
+    {
+      "label": "install Docker",
+      "seconds": 14.9,
+      "commands": 2,
+      "exit": 0
+    },
+    {
+      "label": "start QuestDB",
+      "seconds": 3.7,
+      "commands": 1,
+      "exit": 0
+    }
+  ],
+  "operator_commands": 3,
+  "deploy_s": 18.5,
+  "ready_wait_s": 2.3,
+  "to_ready_s": 20.8,
+  "check": {
+    "adapter": "questdb",
+    "errors": {},
+    "load_s": 0.89,
+    "query_s": {
+      "Q01": 0.085,
+      "Q02": 0.087,
+      "Q03": 0.073,
+      "Q04": 0.122,
+      "Q05": 0.475,
+      "Q06": 0.063,
+      "Q07": 0.074,
+      "Q08": 0.119,
+      "Q09": 0.176,
+      "Q10": 0.109
+    },
+    "passed": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10"
+    ],
+    "failed": [],
+    "fail_msgs": {},
+    "total_s": 2.31,
+    "wall_s": 2.7
+  },
+  "to_first_check_s": 23.5,
+  "idle": {
+    "processes": 6,
+    "rss_bytes": 914513920,
+    "host_mem_bytes": 596615168,
+    "top_processes": [
+      {
+        "comm": "java",
+        "rss_mb": 686.0
+      },
+      {
+        "comm": "dockerd",
+        "rss_mb": 104.1
+      },
+      {
+        "comm": "containerd",
+        "rss_mb": 58.4
+      },
+      {
+        "comm": "containerd-shim",
+        "rss_mb": 10.7
+      },
+      {
+        "comm": "docker-proxy",
+        "rss_mb": 5.0
+      },
+      {
+        "comm": "docker-proxy",
+        "rss_mb": 4.3
+      }
+    ],
+    "services": [
+      "containerd.service",
+      "docker.service"
+    ],
+    "containers": [
+      "questdb"
+    ],
+    "ports": [
+      "127.0.0.1:35451",
+      "127.0.0.1:8812",
+      "127.0.0.1:9000"
+    ],
+    "downloaded_bytes": 269521413,
+    "disk_bytes": 1817149440
+  },
+  "upgrade": {
+    "steps": [
+      {
+        "label": "pull the new image",
+        "seconds": 3.5,
+        "commands": 1,
+        "exit": 0
+      },
+      {
+        "label": "replace the container",
+        "seconds": 0.7,
+        "commands": 2,
+        "exit": 0
+      }
+    ],
+    "upgrade_s": 4.1,
+    "ready_wait_s": 2.2,
+    "downtime_s": 2.0,
+    "operator_commands": 3,
+    "check": {
+      "adapter": "questdb",
+      "errors": {},
+      "load_s": 0.04,
+      "query_s": {
+        "Q01": 0.096,
+        "Q02": 0.103,
+        "Q03": 0.081,
+        "Q04": 0.104,
+        "Q05": 0.44,
+        "Q06": 0.074,
+        "Q07": 0.071,
+        "Q08": 0.117,
+        "Q09": 0.159,
+        "Q10": 0.104
+      },
+      "passed": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ],
+      "failed": [],
+      "fail_msgs": {},
+      "total_s": 1.45,
+      "wall_s": 1.8
+    }
+  }
+}

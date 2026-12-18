@@ -1,0 +1,11 @@
+[stack]
+name = "Our stack under systemd, applied by Ansible (ADR 0020)"
+kind = "ours"
+versions = { lake = "this repository", kafka = "4.1.0 -> 4.1.1", postgres = "16 (Ubuntu)", versitygw = "v1.12.0", duckdb = "2.0.0", ansible = "ansible-core 2.16 (Ubuntu)" }
+notes = "deploy/ansible/site.yml in this repository, a seed of the lake-deploy repo ADR 0020 describes, run on the host itself with a local connection. Same service set as the Compose run (d0-up): PostgreSQL, Versity, Kafka KRaft, Apache with Open MCT, lake-init, lakectl ingest, live-edge, tile-service, lake-mcp, JupyterLab, each a systemd unit with MemoryMax and the live path weighted. Python packages from PyPI into one virtualenv, same pins as the image. 'Get the playbook' is a tarball, standing in for git clone of lake-deploy."
+
+[check]
+adapter = "testbed_adapter:TelemetryLakehouse"
+pythonpath = "/home/user/telemetry-lakehouse/lake"
+kwargs = { read = "catalog" }
+env = { PG_PORT = "5432", KAFKA = "127.0.0.1:9092" }

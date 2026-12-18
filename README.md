@@ -56,6 +56,7 @@ The object store is dashed amber because its location is an open decision ([D16]
 | [d1-ingest](docs/d1-ingest.md) | Demo D1: `lakectl` vs Arc vs the Iceberg Kafka Connect sink, parallel writers, fault profiles |
 | [d3-parallel-workers](docs/d3-parallel-workers.md) | Many DuckDB worker processes on one lake (demo D3): backfills, dbt slices, split scans, concurrent analysts |
 | [d4-front-doors](docs/d4-front-doors.md) | Front-door connectors (demo D4): synthetic, Yamcs and F Prime GDS through one contract (ADR 0021) |
+| [d5-deployment](docs/d5-deployment.md) | Demo D5: our stack (systemd + Ansible, and Compose) vs Arc, GreptimeDB, QuestDB and Kafka alone, from a clean host to a passing check; footprint and one upgrade. The playbook is [deploy/ansible/](deploy/ansible/) |
 
 ## Scope
 

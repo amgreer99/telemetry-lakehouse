@@ -9,6 +9,7 @@ local file access disabled and its configuration locked.
   python -m lake_mcp.server --http 8000     streamable HTTP at http://localhost:8000/mcp (the demo container)
 """
 import datetime as dt
+import os
 import sys
 import threading
 from pathlib import Path
@@ -129,7 +130,8 @@ def query(sql: str) -> dict:
 def main():
     if "--http" in sys.argv:
         port = int(sys.argv[sys.argv.index("--http") + 1])
-        server.run("streamable-http", host="0.0.0.0", port=port,
+        # 0.0.0.0 inside a container (Compose publishes it on 127.0.0.1 only); on a host, set LAKE_MCP_HOST=127.0.0.1
+        server.run("streamable-http", host=os.environ.get("LAKE_MCP_HOST", "0.0.0.0"), port=port,
                    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
     else:
         server.run("stdio")

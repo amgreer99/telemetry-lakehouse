@@ -1,0 +1,5 @@
+flight/rollups/flight/level=1h/day=2026-01-01/data.parquet: other columns identical; t_min/t_max differ in 11865 of 15432 rows; eu_avg in 3918, max abs 2.27e-13
+flight/rollups/flight/level=1h/day=2026-01-02/data.parquet: other columns identical; t_min/t_max differ in 11893 of 15432 rows; eu_avg in 3903, max abs 4.55e-13
+flight/rollups/flight/level=60s/day=2026-01-01/data.parquet: other columns identical; t_min/t_max differ in 675836 of 925920 rows; eu_avg in 334412, max abs 2.05e-12
+flight/rollups/flight/level=60s/day=2026-01-02/data.parquet: other columns identical; t_min/t_max differ in 675428 of 925920 rows; eu_avg in 334280, max abs 2.05e-12
+56 files compared; 0 differ
