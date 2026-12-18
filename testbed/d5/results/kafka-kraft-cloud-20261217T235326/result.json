@@ -1,0 +1,104 @@
+{
+  "stack": "kafka-kraft",
+  "profile": "cloud",
+  "at": "20261217T235326",
+  "name": "Kafka 4 single-process KRaft (tarball + systemd unit)",
+  "kind": "component",
+  "versions": {
+    "kafka": "4.1.0 -> 4.1.1",
+    "java": "OpenJDK 21 (Ubuntu)"
+  },
+  "notes": "The broker alone, as the Ansible playbook installs it: Apache tarball, Java from apt, broker and controller in one process, one systemd unit. No testbed check (it holds no telemetry); ready = a topic created, one record produced and consumed back.",
+  "config_lines": 27,
+  "config_files": [
+    {
+      "file": "server.properties",
+      "lines": 14
+    },
+    {
+      "file": "kafka.service",
+      "lines": 13
+    }
+  ],
+  "steps": [
+    {
+      "label": "install Java",
+      "seconds": 9.3,
+      "commands": 1,
+      "exit": 0
+    },
+    {
+      "label": "download and unpack Kafka",
+      "seconds": 8.7,
+      "commands": 2,
+      "exit": 0
+    },
+    {
+      "label": "user, directories, config",
+      "seconds": 0.1,
+      "commands": 3,
+      "exit": 0
+    },
+    {
+      "label": "format the log directory",
+      "seconds": 3.1,
+      "commands": 1,
+      "exit": 0
+    },
+    {
+      "label": "unit, start",
+      "seconds": 0.3,
+      "commands": 2,
+      "exit": 0
+    }
+  ],
+  "operator_commands": 9,
+  "deploy_s": 21.4,
+  "ready_wait_s": 11.1,
+  "to_ready_s": 32.5,
+  "check": null,
+  "to_first_check_s": 32.5,
+  "idle": {
+    "processes": 1,
+    "rss_bytes": 424947712,
+    "host_mem_bytes": 399486976,
+    "top_processes": [
+      {
+        "comm": "java",
+        "rss_mb": 406.0
+      }
+    ],
+    "services": [
+      "kafka.service"
+    ],
+    "containers": [],
+    "ports": [
+      "0.0.0.0:41445",
+      "127.0.0.1:9092",
+      "127.0.0.1:9093"
+    ],
+    "downloaded_bytes": 235475459,
+    "disk_bytes": 468582400
+  },
+  "upgrade": {
+    "steps": [
+      {
+        "label": "download and unpack",
+        "seconds": 8.3,
+        "commands": 1,
+        "exit": 0
+      },
+      {
+        "label": "switch and restart",
+        "seconds": 0.9,
+        "commands": 1,
+        "exit": 0
+      }
+    ],
+    "upgrade_s": 9.2,
+    "ready_wait_s": 7.3,
+    "downtime_s": 4.0,
+    "operator_commands": 2,
+    "check": null
+  }
+}

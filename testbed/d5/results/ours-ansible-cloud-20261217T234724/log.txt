@@ -85,3 +85,144 @@ debconf: delaying package configuration, since apt-utils is not installed
 ### step: get lake-deploy (playbook, pins, release) (0.1s, exit 0)
 
 
+
+### step: apply the playbook (178.0s, exit 0)
+] => (item={'name': 'live-edge', 'desc': 'live edge (SSE)', 'cmd': 'uvicorn live_edge.app:app --host 127.0.0.1 --port 8082 --log-level warning', 'mem': '1G', 'cpu_weight': 8192, 'io_weight': 8192})
+changed: [localhost] => (item={'name': 'tile-service', 'desc': 'tile service', 'cmd': 'uvicorn tile_service.app:app --host 127.0.0.1 --port 8081 --log-level warning', 'mem': '2G', 'cpu_weight': 8192, 'io_weight': 8192})
+changed: [localhost] => (item={'name': 'lake-mcp', 'desc': 'read-only MCP server', 'cmd': 'python -m lake_mcp.server --http 8000', 'mem': '1G'})
+changed: [localhost] => (item={'name': 'jupyter', 'desc': 'JupyterLab (localhost only, no token)', 'cmd': 'jupyter lab --ip 127.0.0.1 --port 8888 --no-browser --IdentityProvider.token= --ServerApp.password= --ServerApp.root_dir=/opt/lake/notebooks', 'mem': '4G', 'cwd': '/opt/lake/notebooks'})
+
+TASK [ansible.builtin.meta] ****************************************************
+
+RUNNING HANDLER [reload systemd] ***********************************************
+ok: [localhost]
+
+RUNNING HANDLER [restart apache] ***********************************************
+changed: [localhost]
+
+RUNNING HANDLER [restart kafka] ************************************************
+changed: [localhost]
+
+RUNNING HANDLER [restart lake units] *******************************************
+changed: [localhost] => (item={'name': 'lakectl-ingest', 'desc': 'lake writer (Kafka -> live batches)', 'cmd': 'python -m lakectl ingest', 'mem': '3G'})
+changed: [localhost] => (item={'name': 'live-edge', 'desc': 'live edge (SSE)', 'cmd': 'uvicorn live_edge.app:app --host 127.0.0.1 --port 8082 --log-level warning', 'mem': '1G', 'cpu_weight': 8192, 'io_weight': 8192})
+changed: [localhost] => (item={'name': 'tile-service', 'desc': 'tile service', 'cmd': 'uvicorn tile_service.app:app --host 127.0.0.1 --port 8081 --log-level warning', 'mem': '2G', 'cpu_weight': 8192, 'io_weight': 8192})
+changed: [localhost] => (item={'name': 'lake-mcp', 'desc': 'read-only MCP server', 'cmd': 'python -m lake_mcp.server --http 8000', 'mem': '1G'})
+changed: [localhost] => (item={'name': 'jupyter', 'desc': 'JupyterLab (localhost only, no token)', 'cmd': 'jupyter lab --ip 127.0.0.1 --port 8888 --no-browser --IdentityProvider.token= --ServerApp.password= --ServerApp.root_dir=/opt/lake/notebooks', 'mem': '4G', 'cwd': '/opt/lake/notebooks'})
+
+TASK [platform services running] ***********************************************
+ok: [localhost] => (item=postgresql)
+changed: [localhost] => (item=versitygw)
+changed: [localhost] => (item=kafka)
+ok: [localhost] => (item=apache2)
+
+TASK [lake-init done (bucket, topics, catalog, first dbt build)] ***************
+changed: [localhost]
+
+TASK [lake services running] ***************************************************
+changed: [localhost] => (item={'name': 'lakectl-ingest', 'desc': 'lake writer (Kafka -> live batches)', 'cmd': 'python -m lakectl ingest', 'mem': '3G'})
+changed: [localhost] => (item={'name': 'live-edge', 'desc': 'live edge (SSE)', 'cmd': 'uvicorn live_edge.app:app --host 127.0.0.1 --port 8082 --log-level warning', 'mem': '1G', 'cpu_weight': 8192, 'io_weight': 8192})
+changed: [localhost] => (item={'name': 'tile-service', 'desc': 'tile service', 'cmd': 'uvicorn tile_service.app:app --host 127.0.0.1 --port 8081 --log-level warning', 'mem': '2G', 'cpu_weight': 8192, 'io_weight': 8192})
+changed: [localhost] => (item={'name': 'lake-mcp', 'desc': 'read-only MCP server', 'cmd': 'python -m lake_mcp.server --http 8000', 'mem': '1G'})
+changed: [localhost] => (item={'name': 'jupyter', 'desc': 'JupyterLab (localhost only, no token)', 'cmd': 'jupyter lab --ip 127.0.0.1 --port 8888 --no-browser --IdentityProvider.token= --ServerApp.password= --ServerApp.root_dir=/opt/lake/notebooks', 'mem': '4G', 'cwd': '/opt/lake/notebooks'})
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=38   changed=32   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+[WARNING]: Module remote_tmp /var/lib/postgresql/.ansible/tmp did not exist and
+was created with a mode of 0700, this may cause issues when running as another
+user. To avoid this, create the remote_tmp dir with the correct permissions
+manually
+[WARNING]: Module remote_tmp /var/lib/lake/.ansible/tmp did not exist and was
+created with a mode of 0700, this may cause issues when running as another
+user. To avoid this, create the remote_tmp dir with the correct permissions
+manually
+[WARNING]: Module remote_tmp /var/lib/kafka-home/.ansible/tmp did not exist and
+was created with a mode of 0700, this may cause issues when running as another
+user. To avoid this, create the remote_tmp dir with the correct permissions
+manually
+
+
+### check (3.2s, exit 0)
+23:51:08 closed 2026-01-01: 2,754,000 rows in 10 files, live batches removed: 0, 1.4s
+{"adapter": "testbed_adapter:TelemetryLakehouse", "errors": {}, "load_s": 2.15, "query_s": {"Q01": 0.29, "Q02": 0.027, "Q03": 0.018, "Q04": 0.051, "Q05": 0.051, "Q06": 0.022, "Q07": 0.02, "Q08": 0.035, "Q09": 0.094, "Q10": 0.024}, "passed": ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08", "Q09", "Q10"], "failed": [], "fail_msgs": {}, "total_s": 2.87}
+
+
+
+### step: bump the pin (0.0s, exit 0)
+
+
+
+### step: apply the playbook (51.1s, exit 0)
+
+
+TASK [npm download directories] ************************************************
+ok: [localhost] => (item=openmct-4.3.1)
+ok: [localhost] => (item=apache-arrow-21.2.0)
+
+TASK [Open MCT and apache-arrow from npm (into their directories)] *************
+skipping: [localhost] => (item={'pkg': 'openmct', 'ver': '4.3.1'}) 
+skipping: [localhost] => (item={'pkg': 'apache-arrow', 'ver': '21.2.0'}) 
+skipping: [localhost]
+
+TASK [site files] **************************************************************
+ok: [localhost]
+
+TASK [Apache listens on 127.0.0.1:8080 only] ***********************************
+ok: [localhost]
+
+TASK [Apache modules] **********************************************************
+ok: [localhost]
+
+TASK [lake site] ***************************************************************
+ok: [localhost]
+
+TASK [sites enabled] ***********************************************************
+ok: [localhost]
+
+TASK [lake-init unit] **********************************************************
+ok: [localhost]
+
+TASK [lake service units] ******************************************************
+ok: [localhost] => (item={'name': 'lakectl-ingest', 'desc': 'lake writer (Kafka -> live batches)', 'cmd': 'python -m lakectl ingest', 'mem': '3G'})
+ok: [localhost] => (item={'name': 'live-edge', 'desc': 'live edge (SSE)', 'cmd': 'uvicorn live_edge.app:app --host 127.0.0.1 --port 8082 --log-level warning', 'mem': '1G', 'cpu_weight': 8192, 'io_weight': 8192})
+ok: [localhost] => (item={'name': 'tile-service', 'desc': 'tile service', 'cmd': 'uvicorn tile_service.app:app --host 127.0.0.1 --port 8081 --log-level warning', 'mem': '2G', 'cpu_weight': 8192, 'io_weight': 8192})
+ok: [localhost] => (item={'name': 'lake-mcp', 'desc': 'read-only MCP server', 'cmd': 'python -m lake_mcp.server --http 8000', 'mem': '1G'})
+ok: [localhost] => (item={'name': 'jupyter', 'desc': 'JupyterLab (localhost only, no token)', 'cmd': 'jupyter lab --ip 127.0.0.1 --port 8888 --no-browser --IdentityProvider.token= --ServerApp.password= --ServerApp.root_dir=/opt/lake/notebooks', 'mem': '4G', 'cwd': '/opt/lake/notebooks'})
+
+TASK [ansible.builtin.meta] ****************************************************
+
+RUNNING HANDLER [reload systemd] ***********************************************
+ok: [localhost]
+
+RUNNING HANDLER [restart kafka] ************************************************
+changed: [localhost]
+
+TASK [platform services running] ***********************************************
+ok: [localhost] => (item=postgresql)
+ok: [localhost] => (item=versitygw)
+ok: [localhost] => (item=kafka)
+ok: [localhost] => (item=apache2)
+
+TASK [lake-init done (bucket, topics, catalog, first dbt build)] ***************
+ok: [localhost]
+
+TASK [lake services running] ***************************************************
+ok: [localhost] => (item={'name': 'lakectl-ingest', 'desc': 'lake writer (Kafka -> live batches)', 'cmd': 'python -m lakectl ingest', 'mem': '3G'})
+ok: [localhost] => (item={'name': 'live-edge', 'desc': 'live edge (SSE)', 'cmd': 'uvicorn live_edge.app:app --host 127.0.0.1 --port 8082 --log-level warning', 'mem': '1G', 'cpu_weight': 8192, 'io_weight': 8192})
+ok: [localhost] => (item={'name': 'tile-service', 'desc': 'tile service', 'cmd': 'uvicorn tile_service.app:app --host 127.0.0.1 --port 8081 --log-level warning', 'mem': '2G', 'cpu_weight': 8192, 'io_weight': 8192})
+ok: [localhost] => (item={'name': 'lake-mcp', 'desc': 'read-only MCP server', 'cmd': 'python -m lake_mcp.server --http 8000', 'mem': '1G'})
+ok: [localhost] => (item={'name': 'jupyter', 'desc': 'JupyterLab (localhost only, no token)', 'cmd': 'jupyter lab --ip 127.0.0.1 --port 8888 --no-browser --IdentityProvider.token= --ServerApp.password= --ServerApp.root_dir=/opt/lake/notebooks', 'mem': '4G', 'cwd': '/opt/lake/notebooks'})
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=33   changed=4    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+/opt/kafka_2.13-4.1.1
+
+
+
+### check (1.5s, exit 0)
+{"adapter": "testbed_adapter:TelemetryLakehouse", "errors": {}, "load_s": 0.48, "query_s": {"Q01": 0.305, "Q02": 0.028, "Q03": 0.021, "Q04": 0.059, "Q05": 0.052, "Q06": 0.022, "Q07": 0.021, "Q08": 0.033, "Q09": 0.064, "Q10": 0.028}, "passed": ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08", "Q09", "Q10"], "failed": [], "fail_msgs": {}, "total_s": 1.18}
+
+
