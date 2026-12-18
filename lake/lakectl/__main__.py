@@ -19,7 +19,7 @@ import time
 import boto3
 from botocore.config import Config
 
-from lakecore import catalog, config, duck, keys, sim
+from lakecore import catalog, config, duck, keys, otel, sim
 
 AUTHOR = "lakectl"
 PARQUET = "FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 122880, PARQUET_VERSION v2"
@@ -92,6 +92,18 @@ def set_day_state(c, day, state, files, rows):
 
 
 def close_day(c, day, force=False, replay_sql=None, window=None):
+    """Replay closes the day; one span per close with a child per stage (D6). See _close_day."""
+    t = otel.Timer()
+    with otel.span("close day", **{"lake.day": str(day), "lake.force": force, "lake.partial": window is not None}) as sp:
+        n = _close_day(c, day, force, replay_sql, window, sp)
+    if n is not None:
+        a = {"lake.reprocess": force, "lake.partial": window is not None}
+        otel.histogram("lake.close_day.duration", "s", "Close-day wall time", [1, 5, 10, 30, 60, 120, 300, 600]).record(t(), a)
+        otel.counter("lake.close_day.rows", "{row}", "Rows written by close-day").add(n, a)
+        otel.counter("lake.close_day.days", "{day}", "Days closed").add(1, a)
+
+
+def _close_day(c, day, force, replay_sql, window, sp):
     """Replay closes the day (D7).
 
     replay_sql: SQL returning the replay's rows in the telemetry schema (src = 2). The default is the deterministic
@@ -110,7 +122,8 @@ def close_day(c, day, force=False, replay_sql=None, window=None):
     st = c.execute("SELECT state FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, day]).fetchall()
     if st and st[0][0] in ("promoted", "verified") and not force:
         log(f"{day} already {st[0][0]}; skip (use --force to reprocess in place)")
-        return
+        sp.set_attribute("lake.skipped", True)
+        return None
     t = time.time()
     t0 = day_ms(day)
     load_dict_from_lake(c)
@@ -119,8 +132,10 @@ def close_day(c, day, force=False, replay_sql=None, window=None):
     else:           # whole-day replay: keep the realtime and C2-file rows; the dedup below lets replay win
         keep, kp = "AND src < 2", [day, day]
     stage = tempfile.mkdtemp(prefix=f"close-{day}-", dir=config.CLOSE_STAGE_DIR)
+    stage_span = tx = None
     try:
         # 1. replay (src 2) plus whatever realtime/C2-file rows are in live/ for the day, split by packet
+        stage_span = otel.Stage("stage replay and live rows")
         c.execute(f"""COPY (
           SELECT u.*, d.packet FROM (
             SELECT * EXCLUDE (packet) FROM ({replay_sql or sim.rows_sql(t0, t0 + 86_400_000, src=2)})
@@ -128,9 +143,11 @@ def close_day(c, day, force=False, replay_sql=None, window=None):
             SELECT * FROM lake.tlm.telemetry WHERE scet >= ?::TIMESTAMP AND scet < ?::TIMESTAMP + INTERVAL 1 DAY {keep}) u
           JOIN sim_dict d USING (channel_id))
           TO '{stage}' (FORMAT parquet, COMPRESSION zstd, PARTITION_BY (packet), WRITE_PARTITION_COLUMNS false)""", kp)
+        stage_span.end()
         packets = sorted(int(e.split("=", 1)[1]) for e in os.listdir(stage) if e.startswith("packet="))
         live_files = [r[0] for r in c.execute(f"""SELECT path FROM __ducklake_metadata_lake.ducklake_data_file
                        WHERE end_snapshot IS NULL AND path LIKE '%/live/{config.DATASET}/day={day}/%'""").fetchall()]
+        tx = otel.Stage("write day files and commit", **{"lake.packets": len(packets), "lake.live_files": len(live_files)})
         c.execute("BEGIN")
         # End the day's current files first (DuckLake ends whole files; no delete files). This must run before the
         # files below are written: on a reprocess they overwrite the same keys, and the catalog still holds the old sizes.
@@ -152,16 +169,25 @@ def close_day(c, day, force=False, replay_sql=None, window=None):
         catalog.register(c, k60, "rollup_60s")
         catalog.register(c, k1h, "rollup_1h")
         set_day_state(c, day, "promoted", len(paths), n)
-        c.execute("COMMIT")
+        with otel.span("catalog commit", **{"lake.files": len(paths) + 2, "db.system.name": "postgresql"}):
+            c.execute("COMMIT")
+        tx.end()
     finally:
+        for st_ in (stage_span, tx):
+            if st_ is not None:
+                st_.end(sys.exc_info()[1])
         shutil.rmtree(stage, ignore_errors=True)
     # only after the commit: remove the live batches from the store (never catalog cleanup on telemetry)
     if live_files:
-        cl = s3()
-        for f in live_files:
-            cl.delete_object(Bucket=config.BUCKET, Key=f.split(f"s3://{config.BUCKET}/", 1)[1])
-    verify_day(c, day, n)
+        with otel.span("remove live batches", **{"lake.files": len(live_files)}):
+            cl = s3()
+            for f in live_files:
+                cl.delete_object(Bucket=config.BUCKET, Key=f.split(f"s3://{config.BUCKET}/", 1)[1])
+    with otel.span("verify static keys", **{"lake.rows": n}):
+        verify_day(c, day, n)
+    sp.set_attributes({"lake.rows": n, "lake.files": len(paths), "lake.live_files_removed": len(live_files)})
     log(f"closed {day}: {n:,} rows in {len(paths)} files, live batches removed: {len(live_files)}, {time.time() - t:.1f}s")
+    return n
 
 
 def verify_day(c, day, expect):
@@ -274,6 +300,7 @@ def ingest():
     from confluent_kafka import Consumer, TopicPartition
     from lakecore import frames
     wait_for_services()
+    otel.setup("lakectl")
     c = writer()
     load_dict_from_lake(c)
     layouts = load_layouts()
@@ -286,14 +313,43 @@ def ingest():
     buf, first_off, last_off, t_flush, parked = [], None, None, time.time(), []
     FLUSH_S, MAX_ROWS = config.FLUSH_S, config.MAX_ROWS
     nrows = 0
+    # D6: telemetry about the writer (no-ops unless OTEL_EXPORTER_OTLP_ENDPOINT is set). "received, written, parked, behind"
+    on = otel.ENABLED
+    a = {"messaging.destination.name": config.TOPIC_RT, "messaging.destination.partition.id": str(part)}
+    m_frames = otel.counter("lake.ingest.frames_received", "{frame}", "Frames consumed from Kafka")
+    m_rows_in = otel.counter("lake.ingest.rows_received", "{row}", "Samples decoded from consumed frames")
+    m_parked = otel.counter("lake.ingest.frames_parked", "{frame}", "Frames held back because their layout is unknown")
+    state = {"next": start, "hwm": None, "last_commit": time.time(), "parked": 0}
+
+    def _lag():             # read by the SDK's export thread: state only, never the consumer (see below)
+        return [] if state["hwm"] is None else [(max(0, state["hwm"] - state["next"]), a)]
+    otel.gauge("lake.ingest.lag", _lag, "{message}", "Messages between the last committed offset and the topic end")
+    otel.gauge("lake.ingest.since_commit", lambda: [(time.time() - state["last_commit"], a)], "s",
+               "Seconds since this writer's last catalog commit")
+    otel.gauge("lake.ingest.parked", lambda: [(state["parked"], a)], "{frame}", "Frames held for an unknown layout now")
+    if on:    # D6: push the last metric interval on a normal stop (SIGTERM); a kill -9 still loses it
+        import signal
+        def _stop(*_):
+            otel.flush()
+            sys.exit(0)        # the open batch is not committed; its offsets are re-read on restart
+        signal.signal(signal.SIGTERM, _stop)
+    kafka_commit = os.environ.get("LAKECTL_KAFKA_COMMIT", "0") == "1"   # D6: copy offsets to Kafka, for monitoring only
+    ctxs = {}
     while True:
         msgs = cons.consume(config.POLL_MAX, timeout=1.0)
         for m in msgs:
             if m.error():
                 log("kafka error", m.error()); continue
+            if on and len(ctxs) < 64:
+                h = m.headers()
+                if h:
+                    tp = dict(h).get("traceparent")
+                    if tp is not None and tp not in ctxs:
+                        ctxs[tp] = otel.extract(h)
             d = frames.decode(m.value(), layouts)
             if d is None:                       # unknown layout: park it and reload the dictionary, never guess
-                parked.append(m); layouts = load_layouts(); load_dict_from_lake(c); continue   # new layouts may mean a new dictionary
+                parked.append(m); m_parked.add(1, a)
+                layouts = load_layouts(); load_dict_from_lake(c); continue   # new layouts may mean a new dictionary
             lay, scet, dn, eu = d
             ert = m.timestamp()[1]
             buf.append((lay.cids, scet, ert, dn, eu, lay.dict_version))
@@ -310,6 +366,17 @@ def ingest():
                 lay, scet, dn, eu = d
                 buf.append((lay.cids, scet, m.timestamp()[1], dn, eu, lay.dict_version)); nrows += len(dn)
             parked = still
+        if on and msgs:
+            m_frames.add(len(msgs), a)
+            state["parked"] = len(parked)
+        if on and time.time() - state.get("hwm_at", 0) >= 5:
+            # The topic end, for the lag gauge, read here in the consuming thread. D6 first read it from the gauge
+            # callback on the SDK's thread: librdkafka blocked that call behind consume(), which hung metric export.
+            try:
+                state["hwm"] = cons.get_watermark_offsets(TopicPartition(config.TOPIC_RT, part), timeout=1)[1]
+            except Exception:
+                pass
+            state["hwm_at"] = time.time()
         if buf and (time.time() - t_flush >= FLUSH_S or nrows >= MAX_ROWS):
             n = len(buf)
             tbl = pa.table({
@@ -319,8 +386,19 @@ def ingest():
                 "dn": np.concatenate([b[3] for b in buf]),
                 "eu": pa.array(np.concatenate([b[4] for b in buf]), from_pandas=True),
                 "dict_version": np.concatenate([np.full(len(b[0]), b[5], dtype=np.int16) for b in buf])})
-            write_live_batch(c, tbl, first_off, last_off, part)
-            buf, first_off, nrows, t_flush = [], None, 0, time.time()
+            m_rows_in.add(tbl.num_rows, a)
+            cl = list(ctxs.values())        # the batch span continues the first producer trace and links the rest
+            parent = cl[0] if cl else None
+            links = [otel.span_context(x) for x in cl[1:]] if cl else None
+            with otel.span(f"process {config.TOPIC_RT}", kind="CONSUMER", parent=parent, links=links,
+                           **{"messaging.system": "kafka", "messaging.operation.type": "process",
+                              "messaging.batch.message_count": n, "lake.rows": tbl.num_rows,
+                              "lake.offsets": f"{first_off}-{last_off}", **a}):
+                write_live_batch(c, tbl, first_off, last_off, part)
+            state["next"], state["last_commit"] = last_off + 1, time.time()
+            if kafka_commit:
+                cons.commit(offsets=[TopicPartition(config.TOPIC_RT, part, last_off + 1)], asynchronous=True)
+            buf, first_off, nrows, t_flush, ctxs = [], None, 0, time.time(), {}
             log(f"batch: {n} frames, {tbl.num_rows} rows, offsets to {last_off}")
 
 
@@ -345,42 +423,70 @@ def load_layouts():
     return out
 
 
+_M = {}
+
+
+def _m():
+    if not _M:
+        _M.update(rows=otel.counter("lake.ingest.rows_written", "{row}", "Samples committed to live/"),
+                  files=otel.counter("lake.ingest.files_written", "{file}", "Live batch files committed"),
+                  batches=otel.counter("lake.ingest.batches", "{batch}", "Live batches committed"),
+                  conflicts=otel.counter("lake.catalog.commit_conflicts", "{conflict}", "Catalog commits retried"),
+                  write=otel.histogram("lake.ingest.write.duration", "s", "Batch to Parquet in the store",
+                                       [0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30]),
+                  commit=otel.histogram("lake.catalog.commit.duration", "s", "One catalog commit, retries included",
+                                        [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10]),
+                  batch_rows=otel.histogram("lake.ingest.batch.rows", "{row}", "Samples per live batch",
+                                            [1e3, 1e4, 5e4, 1e5, 2.5e5, 5e5, 1e6, 2e6]))
+    return _M
+
+
 def write_live_batch(c, tbl, first_off, last_off, part=0):
-    c.register("batch_in", tbl)
-    c.execute(f"""CREATE OR REPLACE TEMP TABLE batch AS
-      SELECT b.channel_id::INTEGER AS channel_id, make_timestamp_ms(scet_ms) AS scet, make_timestamp_ms(ert_ms) AS ert,
-             b.dn, CASE WHEN d.type = 'FLOAT' THEN round(b.eu, 6) WHEN d.type = 'STATUS' THEN NULL ELSE b.dn::DOUBLE END AS eu,
-             0::UTINYINT AS status,
-             {sim.alarm_case('b.dn', "CASE WHEN d.type = 'FLOAT' THEN b.eu ELSE b.dn::DOUBLE END")} AS alarm,
-             0::UTINYINT AS src, b.dict_version::SMALLINT AS dict_version, now()::TIMESTAMP AS loaded_at
-      FROM batch_in b JOIN sim_dict d ON d.channel_id = b.channel_id""")
-    c.unregister("batch_in")
-    days = [r[0] for r in c.execute("SELECT DISTINCT scet::DATE FROM batch ORDER BY 1").fetchall()]
-    paths = []
-    for d in days:
-        bid = f"{first_off:012d}-{last_off:012d}" if part == 0 else f"p{part:03d}-{first_off:012d}-{last_off:012d}"
-        if config.SOURCE:                    # offsets restart per topic, so a front door's batches carry its source
-            bid = f"{config.SOURCE}-{bid}"
-        k = keys.live_key(d, bid)
-        c.execute(f"""COPY (SELECT * FROM batch WHERE scet >= '{d}'::TIMESTAMP AND scet < '{d}'::TIMESTAMP + INTERVAL 1 DAY
-                      ORDER BY channel_id, scet) TO '{k}' ({PARQUET})""")
-        paths.append((d, k))
+    M, a = _m(), {"messaging.destination.name": config.TOPIC_RT, "messaging.destination.partition.id": str(part)}
+    tw = otel.Timer()
+    with otel.span("write live batch", **{"lake.rows": tbl.num_rows}):
+        c.register("batch_in", tbl)
+        c.execute(f"""CREATE OR REPLACE TEMP TABLE batch AS
+          SELECT b.channel_id::INTEGER AS channel_id, make_timestamp_ms(scet_ms) AS scet, make_timestamp_ms(ert_ms) AS ert,
+                 b.dn, CASE WHEN d.type = 'FLOAT' THEN round(b.eu, 6) WHEN d.type = 'STATUS' THEN NULL ELSE b.dn::DOUBLE END AS eu,
+                 0::UTINYINT AS status,
+                 {sim.alarm_case('b.dn', "CASE WHEN d.type = 'FLOAT' THEN b.eu ELSE b.dn::DOUBLE END")} AS alarm,
+                 0::UTINYINT AS src, b.dict_version::SMALLINT AS dict_version, now()::TIMESTAMP AS loaded_at
+          FROM batch_in b JOIN sim_dict d ON d.channel_id = b.channel_id""")
+        c.unregister("batch_in")
+        days = [r[0] for r in c.execute("SELECT DISTINCT scet::DATE FROM batch ORDER BY 1").fetchall()]
+        paths = []
+        for d in days:
+            bid = f"{first_off:012d}-{last_off:012d}" if part == 0 else f"p{part:03d}-{first_off:012d}-{last_off:012d}"
+            if config.SOURCE:                    # offsets restart per topic, so a front door's batches carry its source
+                bid = f"{config.SOURCE}-{bid}"
+            k = keys.live_key(d, bid)
+            c.execute(f"""COPY (SELECT * FROM batch WHERE scet >= '{d}'::TIMESTAMP AND scet < '{d}'::TIMESTAMP + INTERVAL 1 DAY
+                          ORDER BY channel_id, scet) TO '{k}' ({PARQUET})""")
+            paths.append((d, k))
+    M["write"].record(tw(), a)
+    tc = otel.Timer()
     for attempt in range(config.COMMIT_RETRIES + 1):    # parallel writers (D1) can conflict in the catalog
         t_commit = time.time()
         try:
-            c.execute("BEGIN")
-            catalog.commit_message(c, AUTHOR, f"live batch {config.TOPIC_RT}[{part}] offsets {first_off}-{last_off}")
-            for d, k in paths:
-                catalog.register(c, k)
-                if not c.execute("SELECT 1 FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, d]).fetchall():
-                    set_day_state(c, d, "live", 0, 0)
-            # append-only: a DELETE here made every concurrent writer's commit conflict (D1 commit storm), because
-            # DuckLake refuses an insert into a table another transaction deleted from. Readers take max(next_offset).
-            c.execute("INSERT INTO lake.ops.kafka_offsets VALUES (?, ?, ?, now())", [config.TOPIC_RT, part, last_off + 1])
-            c.execute("COMMIT")
+            with otel.span("catalog commit", **{"lake.attempt": attempt + 1, "lake.files": len(paths),
+                                                "db.system.name": "postgresql"}):
+                c.execute("BEGIN")
+                catalog.commit_message(c, AUTHOR, f"live batch {config.TOPIC_RT}[{part}] offsets {first_off}-{last_off}")
+                for d, k in paths:
+                    catalog.register(c, k)
+                    if not c.execute("SELECT 1 FROM lake.ops.day_state WHERE dataset = ? AND day = ?", [config.DATASET, d]).fetchall():
+                        set_day_state(c, d, "live", 0, 0)
+                # append-only: a DELETE here made every concurrent writer's commit conflict (D1 commit storm), because
+                # DuckLake refuses an insert into a table another transaction deleted from. Readers take max(next_offset).
+                c.execute("INSERT INTO lake.ops.kafka_offsets VALUES (?, ?, ?, now())", [config.TOPIC_RT, part, last_off + 1])
+                c.execute("COMMIT")
             log(f"commit: partition {part}, {time.time() - t_commit:.3f} s, attempt {attempt + 1}")
+            M["commit"].record(tc(), a); M["rows"].add(tbl.num_rows, a); M["files"].add(len(paths), a)
+            M["batches"].add(1, a); M["batch_rows"].record(tbl.num_rows, a)
             return
         except Exception as e:
+            M["conflicts"].add(1, a)
             try:
                 c.execute("ROLLBACK")
             except Exception:

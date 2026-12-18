@@ -1,0 +1,128 @@
+{
+ "victoriametrics": {
+  "received_rows": {
+   "value": 49570543.0,
+   "ms": 7.9,
+   "query": "sum(max_over_time(lake_ingest_rows_received_total[25m]))"
+  },
+  "written_rows": {
+   "value": 49570543.0,
+   "ms": 1.0,
+   "query": "sum(max_over_time(lake_ingest_rows_written_total[25m]))"
+  },
+  "sent_rows_by_feeder": {
+   "value": 49570543.0,
+   "ms": 0.9,
+   "query": "sum(max_over_time(testbed_feed_rows_sent_total[25m]))"
+  },
+  "parked_frames": {
+   "value": 3.0,
+   "ms": 0.7,
+   "query": "sum(max_over_time(lake_ingest_frames_parked_total[25m]))"
+  },
+  "feeder_delivery_errors": {
+   "value": 0.0,
+   "ms": 0.7,
+   "query": "sum(max_over_time(testbed_feed_delivery_errors_total[25m]))"
+  },
+  "commit_conflicts": {
+   "value": 0.0,
+   "ms": 1.3,
+   "query": "sum(max_over_time(lake_catalog_commit_conflicts_total[25m]))"
+  },
+  "max_messages_behind": {
+   "value": 329400.0,
+   "ms": 1.0,
+   "query": "max(max_over_time(lake_ingest_lag[25m]))"
+  },
+  "max_seconds_since_commit": {
+   "value": 98.39189744,
+   "ms": 0.8,
+   "query": "max(max_over_time(lake_ingest_since_commit_seconds[25m]))"
+  }
+ },
+ "openobserve": {
+  "received_rows": {
+   "value": 49570543.0,
+   "ms": 11.7,
+   "query": "sum(max_over_time(lake_ingest_rows_received[25m]))"
+  },
+  "written_rows": {
+   "value": 49570543.0,
+   "ms": 9.5,
+   "query": "sum(max_over_time(lake_ingest_rows_written[25m]))"
+  },
+  "sent_rows_by_feeder": {
+   "value": 49570543.0,
+   "ms": 9.7,
+   "query": "sum(max_over_time(testbed_feed_rows_sent[25m]))"
+  },
+  "parked_frames": {
+   "value": 3.0,
+   "ms": 9.5,
+   "query": "sum(max_over_time(lake_ingest_frames_parked[25m]))"
+  },
+  "feeder_delivery_errors": {
+   "value": 0.0,
+   "ms": 2.9,
+   "query": "sum(max_over_time(testbed_feed_delivery_errors[25m]))"
+  },
+  "commit_conflicts": {
+   "value": 0.0,
+   "ms": 2.5,
+   "query": "sum(max_over_time(lake_catalog_commit_conflicts[25m]))"
+  },
+  "max_messages_behind": {
+   "value": 329400.0,
+   "ms": 9.4,
+   "query": "max(max_over_time(lake_ingest_lag[25m]))"
+  },
+  "max_seconds_since_commit": {
+   "value": 98.39189743995667,
+   "ms": 9.1,
+   "query": "max(max_over_time(lake_ingest_since_commit[25m]))"
+  }
+ },
+ "duckdb-otlp": {
+  "received_rows": {
+   "value": 49570543.0,
+   "ms": 29.3,
+   "query": "SELECT coalesce(sum(v), 0) FROM (SELECT service_instance_id, metric_attributes, max(coalesce(double_value, int_value)) AS v FROM otel.main.otlp_metrics_sum WHERE name = 'lake.ingest.rows_received' AND time_unix_nano > to_timestamp(1797571660)::TIMESTAMP AND time_unix_nano <= to_timestamp(1797573160)::TIMESTAMP GROUP BY ALL)"
+  },
+  "written_rows": {
+   "value": 49570543.0,
+   "ms": 18.2,
+   "query": "SELECT coalesce(sum(v), 0) FROM (SELECT service_instance_id, metric_attributes, max(coalesce(double_value, int_value)) AS v FROM otel.main.otlp_metrics_sum WHERE name = 'lake.ingest.rows_written' AND time_unix_nano > to_timestamp(1797571660)::TIMESTAMP AND time_unix_nano <= to_timestamp(1797573160)::TIMESTAMP GROUP BY ALL)"
+  },
+  "sent_rows_by_feeder": {
+   "value": 49570543.0,
+   "ms": 20.2,
+   "query": "SELECT coalesce(sum(v), 0) FROM (SELECT service_instance_id, metric_attributes, max(coalesce(double_value, int_value)) AS v FROM otel.main.otlp_metrics_sum WHERE name = 'testbed.feed.rows_sent' AND time_unix_nano > to_timestamp(1797571660)::TIMESTAMP AND time_unix_nano <= to_timestamp(1797573160)::TIMESTAMP GROUP BY ALL)"
+  },
+  "parked_frames": {
+   "value": 3.0,
+   "ms": 19.7,
+   "query": "SELECT coalesce(sum(v), 0) FROM (SELECT service_instance_id, metric_attributes, max(coalesce(double_value, int_value)) AS v FROM otel.main.otlp_metrics_sum WHERE name = 'lake.ingest.frames_parked' AND time_unix_nano > to_timestamp(1797571660)::TIMESTAMP AND time_unix_nano <= to_timestamp(1797573160)::TIMESTAMP GROUP BY ALL)"
+  },
+  "feeder_delivery_errors": {
+   "value": 0.0,
+   "ms": 20.8,
+   "query": "SELECT coalesce(sum(v), 0) FROM (SELECT service_instance_id, metric_attributes, max(coalesce(double_value, int_value)) AS v FROM otel.main.otlp_metrics_sum WHERE name = 'testbed.feed.delivery_errors' AND time_unix_nano > to_timestamp(1797571660)::TIMESTAMP AND time_unix_nano <= to_timestamp(1797573160)::TIMESTAMP GROUP BY ALL)"
+  },
+  "commit_conflicts": {
+   "value": 0.0,
+   "ms": 21.9,
+   "query": "SELECT coalesce(sum(v), 0) FROM (SELECT service_instance_id, metric_attributes, max(coalesce(double_value, int_value)) AS v FROM otel.main.otlp_metrics_sum WHERE name = 'lake.catalog.commit_conflicts' AND time_unix_nano > to_timestamp(1797571660)::TIMESTAMP AND time_unix_nano <= to_timestamp(1797573160)::TIMESTAMP GROUP BY ALL)"
+  },
+  "max_messages_behind": {
+   "value": 329400.0,
+   "ms": 20.4,
+   "query": "SELECT coalesce(max(v), 0) FROM (SELECT service_instance_id, metric_attributes, max(coalesce(double_value, int_value)) AS v FROM otel.main.otlp_metrics_gauge WHERE name = 'lake.ingest.lag' AND time_unix_nano > to_timestamp(1797571660)::TIMESTAMP AND time_unix_nano <= to_timestamp(1797573160)::TIMESTAMP GROUP BY ALL)"
+  },
+  "max_seconds_since_commit": {
+   "value": 98.39189743995667,
+   "ms": 21.1,
+   "query": "SELECT coalesce(max(v), 0) FROM (SELECT service_instance_id, metric_attributes, max(coalesce(double_value, int_value)) AS v FROM otel.main.otlp_metrics_gauge WHERE name = 'lake.ingest.since_commit' AND time_unix_nano > to_timestamp(1797571660)::TIMESTAMP AND time_unix_nano <= to_timestamp(1797573160)::TIMESTAMP GROUP BY ALL)"
+  }
+ }
+}

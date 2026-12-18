@@ -11,6 +11,11 @@ from dagster import (AssetExecutionContext, DefaultScheduleStatus, Definitions, 
                      define_asset_job, job, op)
 from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
 
+try:      # D6: finished runs as OTel spans and metrics when OTEL_EXPORTER_OTLP_ENDPOINT is set
+    from orchestration.otel_runs import otel_runs_failure, otel_runs_success
+except ImportError:   # `dagster dev -f orchestration/defs.py` puts this file's folder on sys.path
+    from otel_runs import otel_runs_failure, otel_runs_success
+
 PROJECT = DbtProject(project_dir=Path(__file__).parent.parent, profiles_dir=Path(__file__).parent.parent)
 
 
@@ -41,5 +46,6 @@ defs = Definitions(
         ScheduleDefinition(job=dbt_build, cron_schedule="*/10 * * * *", default_status=DefaultScheduleStatus.RUNNING),
         ScheduleDefinition(job=close_due_days, cron_schedule="5 * * * *", default_status=DefaultScheduleStatus.RUNNING),
     ],
+    sensors=[otel_runs_success, otel_runs_failure],
     resources={"dbt": DbtCliResource(project_dir=PROJECT)},
 )

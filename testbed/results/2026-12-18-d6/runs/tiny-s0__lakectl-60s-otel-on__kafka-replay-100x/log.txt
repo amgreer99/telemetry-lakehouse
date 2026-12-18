@@ -1,0 +1,32 @@
+    feeding kafka-frames profile=replay pace=speed:100
+    fed 2,523,043 rows at 11,685/s; visible after 26.355068948000735
+    query-realtime Q01 run 0: ok  0.039s 
+    query-realtime Q02 run 0: ok  0.037s 
+    query-realtime Q03 run 0: ok  0.024s 
+    query-realtime Q04 run 0: ok  0.054s 
+    query-realtime Q05 run 0: ok  0.049s 
+    query-realtime Q06 run 0: ok  0.023s 
+    query-realtime Q07 run 0: ok  0.020s 
+    query-realtime Q08 run 0: ok  0.030s 
+    query-realtime Q09 run 0: ok  0.062s 
+    query-realtime Q10 run 0: ok  0.028s 
+    query Q01 run 0: ok  0.025s 
+    query Q02 run 0: ok  0.023s 
+    query Q03 run 0: ok  0.018s 
+    query Q04 run 0: ok  0.058s 
+    query Q05 run 0: ok  0.054s 
+    query Q06 run 0: ok  0.020s 
+    query Q07 run 0: ok  0.019s 
+    query Q08 run 0: ok  0.031s 
+    query Q09 run 0: ok  0.069s 
+    query Q10 run 0: ok  0.032s 
+    query Q01 run 1: ok  0.017s 
+    query Q02 run 1: ok  0.020s 
+    query Q03 run 1: ok  0.017s 
+    query Q04 run 1: ok  0.033s 
+    query Q05 run 1: ok  0.051s 
+    query Q06 run 1: ok  0.021s 
+    query Q07 run 1: ok  0.021s 
+    query Q08 run 1: ok  0.032s 
+    query Q09 run 1: ok  0.061s 
+    query Q10 run 1: ok  0.024s 

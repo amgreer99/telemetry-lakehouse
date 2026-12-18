@@ -31,3 +31,5 @@ polars==2.2.0
 pytest==9.2.0
 # marimo's AI panel talks to any OpenAI-compatible endpoint through pydantic-ai (no model or key is bundled).
 pydantic-ai-slim[openai]==2.80.0
+opentelemetry-sdk==1.46.2
+opentelemetry-exporter-otlp-proto-http==1.46.2

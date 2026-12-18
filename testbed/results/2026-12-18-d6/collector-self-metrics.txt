@@ -1,0 +1,12 @@
+otelcol_exporter_sent_metric_points{exporter="otlp_http/duckdb",server_address="localhost",server_port="14318",url_path="/v1/metrics"} 8206
+otelcol_exporter_sent_metric_points{exporter="otlp_http/openobserve",server_address="localhost",server_port="5080",url_path="/api/default/v1/metrics"} 8206
+otelcol_exporter_sent_metric_points{exporter="otlp_http/victoria",server_address="localhost",server_port="8428",url_path="/opentelemetry/v1/metrics"} 8206
+otelcol_exporter_sent_spans{exporter="otlp_http/duckdb",server_address="localhost",server_port="14318",url_path="/v1/traces"} 24132
+otelcol_exporter_sent_spans{exporter="otlp_http/openobserve",server_address="localhost",server_port="5080",url_path="/api/default/v1/traces"} 24132
+otelcol_exporter_sent_spans{exporter="otlp_http/victoria",server_address="localhost",server_port="10428",url_path="/insert/opentelemetry/v1/traces"} 24132
+otelcol_receiver_accepted_metric_points{receiver="kafka_metrics",transport=""} 5268
+otelcol_receiver_accepted_metric_points{receiver="otlp",transport="http"} 2938
+otelcol_receiver_accepted_spans{receiver="otlp",transport="http"} 24132
+otelcol_receiver_refused_metric_points{receiver="kafka_metrics",transport=""} 0
+otelcol_receiver_refused_metric_points{receiver="otlp",transport="http"} 0
+otelcol_receiver_refused_spans{receiver="otlp",transport="http"} 0

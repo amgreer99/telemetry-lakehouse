@@ -1,0 +1,13 @@
+# D6 overlay: turn OpenTelemetry on in the lake's writer. Use with COMPOSE_FILE=docker-compose.yml:testbed/d6/compose.lake-otel.yml
+# so every `docker compose` call (lake.sh, drain.py workers) sees it. Without this file lakectl emits nothing.
+services:
+  lakectl:
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://host.docker.internal:4318
+      OTEL_METRIC_EXPORT_INTERVAL: ${OTEL_METRIC_EXPORT_INTERVAL:-10000}
+      LAKECTL_KAFKA_COMMIT: ${LAKECTL_KAFKA_COMMIT:-0}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  dagster:                   # pipelines/orchestration/otel_runs.py: each finished run as a span plus lake.pipeline.* metrics
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://host.docker.internal:4318
+    extra_hosts: ["host.docker.internal:host-gateway"]
