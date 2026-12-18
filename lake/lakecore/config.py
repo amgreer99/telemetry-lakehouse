@@ -11,6 +11,7 @@ KAFKA = os.environ.get("KAFKA", "127.0.0.1:29092")
 HISTORY_DAYS = int(os.environ.get("HISTORY_DAYS", "7"))
 MEMORY_LIMIT = os.environ.get("LAKE_MEMORY_LIMIT", "2GB")    # per lakekit connection; beyond it DuckDB spills to TEMP_DIR
 TEMP_DIR = os.environ.get("LAKE_TEMP_DIR", "/tmp/lakekit_spill")
+CLOSE_STAGE_DIR = os.environ.get("LAKECTL_STAGE_DIR") or None   # close-day splits a day by packet here (local disk; None = system temp)
 
 BUCKET = "lake"
 SCOPE = "flight"                     # <scope> comes first in every key: permissions are granted by prefix

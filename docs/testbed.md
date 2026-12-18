@@ -101,8 +101,10 @@ Replay files closing a day went through `ingest_file` at 1.0–1.4 M rows/s [mea
 | dense-day (643 channels, 5× rate) | 210.6 M | 117 | 1.80 M | 26 | 234.5 | **11.5 GB** |
 
 [measured]. Each closed day also gets 2 rollup files. **Finding: close-day holds a whole day in memory.** At
-mission density one day peaked at 11.5 GB of the box's 15.7 GB [measured]. Closing a day packet by packet (the files
-are per packet anyway) would bound memory by the largest packet [inference]; worth doing before the real rate.
+mission density one day peaked at 11.5 GB of the box's 15.7 GB [measured]. **Fixed:** close-day now builds the day
+one packet at a time; two dense days peak at 1.7 GB instead of 11.9 GB, with files identical row by row
+([d3-parallel-workers.md § 7](d3-parallel-workers.md#7-memory-per-worker-at-mission-density)). The table above is
+the old close-day.
 
 ### Query times, warm median of 3 runs after a cold run
 
