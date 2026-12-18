@@ -1,0 +1,25 @@
+{
+  "round": "d8",
+  "data_dir": "data/dense-day-s0",
+  "stack": {
+    "name": "questdb-parquet",
+    "adapter": "questdb",
+    "kwargs": {
+      "copy_root_host": "/home/user/data",
+      "reload": true,
+      "partition_by": "HOUR",
+      "parquet": true,
+      "db_dir_host": "/home/user/d8/questdb/db"
+    }
+  },
+  "scenario": {
+    "name": "history",
+    "kind": "history",
+    "repeats": 4
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d8/runs/dense-day-s0__questdb-parquet__history",
+  "out": "results/d8/rows/dense-day-s0__questdb-parquet__history.parquet"
+}
