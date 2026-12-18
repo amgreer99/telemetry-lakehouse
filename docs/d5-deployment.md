@@ -19,7 +19,7 @@ from a clean host to the first passing `testbed check`.
 | Not counted | Starting the host, trusting this session's egress CA (and, for our stack, teaching image builds and pip on the host to trust it: `harness_setup.sh`), copying the dataset in, the testbed client |
 | Raw results | [testbed/d5/results/](../testbed/d5/results/) (`result.json` and the full step log per run); `python testbed/d5/summarize.py` prints the tables below |
 
-The laptop half ran on a MacBook (Apple Silicon, macOS), partly; see [Laptop](#laptop-macbook).
+The laptop half ran on a MacBook (Apple Silicon, macOS, Docker Desktop), with the same checks; see [Laptop](#laptop-macbook).
 
 ### The stacks
 
@@ -128,37 +128,57 @@ outage is the longest stretch of failed probes, so a resolution of about 0.5 s.
 
 Run on the person's MacBook through a remote session, 2026-12-18: macOS 27.0.1, Apple M1 Pro (10 cores), 16 GB RAM;
 Docker Desktop 4.24.2 with its qemu VM (8 CPUs, 11.7 GiB), Engine 24.0.6, Compose v2.22; no Java. Docker was already
-installed, so no install time is included; every image pull was cold. **Partial run:** the testbed client could not be
-installed (lakehouse-testbed is private and the Mac has no GitHub login), so no check ran and the milestone is
-**time to ready**, not time to a passing check; the containers had an empty data directory.
+installed, so no install time is included. Same dataset as the cloud runs (tiny, seed 0, `content_sha256` verified on
+the Mac), same ten checks through the same adapters, client run natively on the Mac. The person's own running copy
+of our stack was stopped for the Compose run and started again afterwards.
 
-| Stack | Runtime | Operator commands | Steps, s | Clean (Docker present) to ready | Idle memory | Upgrade | Upgrade outage |
-|---|---|---|---|---|---|---|---|
-| arc | native `arc-darwin-arm64` (116 MB), no Docker | 3 | download 21.0, start 0.0 | **22.9 s** | 45 MB RSS (no data) | 24.4 s, almost all download | 1.6 s |
-| questdb | Docker Desktop | 2 | pull 37.4, run 2.0 | **48.4 s** | 557 MB (container) | 66.4 s | **21.7 s** (18.5 s of it the new container starting) |
-| greptimedb | Docker Desktop | 2 | pull 77.3, run 3.6 | **82.2 s** | 46 MB (container, no data) | 75.3 s | 3.1 s |
-| ours-compose | | | | not run | | | |
-| ours-ansible | | | | not applicable: macOS has no systemd | | | |
-| kafka-kraft | | | | not run: no Java on the Mac | | | |
+| Stack | Runtime | Operator commands | Clean (Docker present) to ready | **To first passing check** | Checks | Idle memory, MB | Upgrade | Upgrade outage | Checks after |
+|---|---|---|---|---|---|---|---|---|---|
+| arc | native `arc-server` (darwin-arm64), no Docker | 2 | 19.0 s | **20.9 s** | 10/10 | 55 | 16.8 s: download, stop, swap binary, start | 1.3 s | 10/10 |
+| greptimedb | Docker Desktop | 1 | 79.5 s | **89.6 s** | 10/10 | 413 | 71.7 s | 2.8 s | 10/10 |
+| questdb | Docker Desktop | 1 | 79.8 s | **169.0 s** | 10/10 | 597 | 79.7 s | **44.0 s** | 10/10 |
+| ours-compose | Docker Desktop, `./lake.sh d0-up` | 2 | 55.6 s (warm build cache, see below) | **63.2 s** | 10/10 | 738 (Kafka 316) | 110.3 s, Kafka 4.1.0 → 4.1.1 | 16.0 s | **9/10: Q08 fails** |
+| ours-ansible | | | | not applicable: macOS has no systemd | | | | | |
+| kafka-kraft | | | | not run: no Java on the Mac | | | | | |
 
-[measured, one run each; outage from polling the ready URL every 0.2 s]. Our Compose stack did not run because the
-person's own copy of it was already up and held ports 8080, 5433, 7070, 8000, 8888 and 29092; the session did not stop
-it. The Docker VM's own RSS on macOS (3.0–3.5 GB, swinging by about 1 GB as qemu reclaims memory) was larger than any
-container's and too noisy to attribute.
+[measured, one run each; outage from a probe every 0.25 s]. An earlier partial run the same day, without checks
+(the client was not yet on the Mac), gave the same picture: Arc 22.9 s, QuestDB 48.4 s and GreptimeDB 82.2 s to ready,
+outages 1.6, 21.7 and 3.1 s. The Docker VM's own RSS on macOS (3.0–3.5 GB, swinging by about 1 GB as qemu reclaims
+memory) was larger than any container's and is not in the memory column.
 
 What the laptop adds to the cloud results:
 
-- **On a laptop the cost is the download, not the steps.** Pulls took 37–77 s on the Mac against 4–5 s on the cloud
-  box; the operator commands are the same [measured].
+- **On a laptop the cost is the download, not the steps.** Cold image pulls are nearly all of GreptimeDB's and
+  QuestDB's time (pulls of 37–77 s against 4–5 s on the cloud box); the operator commands are the same [measured].
+- **Our Compose number on the Mac is warm, not cold.** The image build reused layers from the person's own earlier
+  builds of the same Dockerfiles, and PostgreSQL 18, Versity and Kafka 4.1.0 were already pulled; 63 s to a passing
+  check is a laptop that has built the stack before, not a clean one. The cloud's 192 s is the cold figure [measured].
+- **The Q08 bug reproduces on the Mac.** The Kafka bump made Compose recreate `kafka` and also `init`, `lakectl`,
+  live-edge, tile-service, jupyter and lake-mcp; `init` ran again and rewrote `ref.passes` with the simulator's 20-pass
+  plan, so Q08 returned 20 rows where 1 is expected, exactly as in finding 4 [measured].
+- **QuestDB is slow on Docker Desktop.** About 42 s from container start to answering, 84 s to load the dataset
+  (0.9 s on the cloud box), and a 44 s upgrade outage, most of it the new container starting. The likely cause is that
+  its data directory was a macOS folder shared into the VM, which Docker Desktop's file sharing serves slowly; a
+  Docker-managed volume would probably be faster [inference, not tested].
+- **GreptimeDB needs published ports on Docker Desktop.** `--network host` does not reach the Mac, so the run published
+  4000–4003 on 127.0.0.1 instead [measured].
 - **The systemd + Ansible path does not exist on a Mac.** A laptop runs our stack through Compose (or native
   processes by hand); every image used here also exists for arm64 [doc, registry manifests].
-- **Arc runs natively on macOS, but do not name the binary `arc`.** Started from its working directory with the binary
-  named `arc`, Arc read the binary itself as its config file and exited (`Failed to load config: ... toml: invalid
-  character at start of key`); renamed `arc-server` it started [measured]. The Linux package avoids this
-  (`/usr/bin/arc`, working directory `/var/lib/arc`). Gatekeeper did not block the downloaded binary.
+- **Arc runs natively on macOS, with two traps.** Started from its working directory with the binary named `arc`, Arc
+  read the binary itself as its config file and exited; renamed `arc-server` it started. The macOS build also ships
+  with deletes off, so the testbed loader's drop-database failed with HTTP 403 until `ARC_DELETE_ENABLED=true`
+  [measured]. Gatekeeper did not block the downloaded binary.
+- **The testbed client is missing dependencies for a fresh machine.** The wheel does not declare
+  `adbc-driver-postgresql`, `requests` or `psutil`, and the check against our stack needs DuckDB's `httpfs`, `ducklake`
+  and `postgres_scanner` extensions installed on the client. The first GreptimeDB and Compose attempts failed on those;
+  both were torn down and rerun from a clean state, and only the clean reruns are in the table [measured].
+- **Restarting the person's own stack re-ran its one-shot `init`.** `docker compose start` started `init` again
+  (it found no history to load, then ran `dbt build`) and the container was killed for memory after about 3 minutes
+  (exit 137); Compose then would not start the four services that depend on it, which were started by hand. All 12
+  services came back. Whether `init` had already exited 137 before the run was not recorded [measured].
 
-Still open for the laptop: the ten checks on each stack, and our Compose stack from a clean state. Both need the Mac to
-reach lakehouse-testbed, and the second needs the person's running stack stopped for the run.
+Raw results and logs for the Mac run are on the Mac in `~/telemetry-lakehouse/.d5-mac/results/`, not in this
+repository.
 
 ## What this does not show
 
