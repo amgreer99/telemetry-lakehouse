@@ -1,0 +1,30 @@
+{
+  "round": "d6",
+  "data_dir": "data/tiny-s0",
+  "stack": {
+    "name": "lakectl-60s-otel-on",
+    "adapter": "testbed_adapter:TelemetryLakehouse",
+    "kwargs": {
+      "read": "catalog"
+    }
+  },
+  "scenario": {
+    "name": "kafka-replay-100x",
+    "kind": "stream",
+    "path": "kafka-frames",
+    "profile": "replay",
+    "pace": "speed:100",
+    "visible_timeout_s": 900,
+    "repeats": 2,
+    "sink": {
+      "bootstrap": "localhost:29092",
+      "rt_topic": "tlm.rt",
+      "dict_topic": "tlm.dict"
+    }
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d6/runs/tiny-s0__lakectl-60s-otel-on__kafka-replay-100x",
+  "out": "results/d6/rows/tiny-s0__lakectl-60s-otel-on__kafka-replay-100x.parquet"
+}
