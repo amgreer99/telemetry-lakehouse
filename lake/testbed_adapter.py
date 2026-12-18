@@ -170,6 +170,32 @@ class TelemetryLakehouse:
                       window=None if whole else (lo, hi))
             day += dt.timedelta(days=1)
 
+    def ingest_fd4(self, path, registry):
+        """A front door's FD4 batch file (ADR 0021): narrow rows named by the front door, mapped to channel_id
+        through its registry (native name -> channel_id), then closed in like any replay file over the interval in
+        its manifest. A stand-in for the landing endpoint the ADR asks for; rows whose name the registry does not
+        map are counted and left out, never guessed."""
+        import tempfile
+        c = self._writer()
+        with open(path + ".json") as f:
+            man = json.load(f)
+        reg = registry.map if hasattr(registry, "map") else registry
+        c.execute("CREATE OR REPLACE TEMP TABLE fd4_reg (native VARCHAR, channel_id INTEGER)")
+        c.executemany("INSERT INTO fd4_reg VALUES (?, ?)", list(reg.items()))
+        unmapped = c.execute(f"""SELECT count(*) FROM read_parquet('{os.path.abspath(path)}') f
+                                 ANTI JOIN fd4_reg r ON r.native = f.channel""").fetchall()[0][0]
+        tmp = tempfile.NamedTemporaryFile(suffix=".parquet", delete=False).name
+        c.execute(f"""COPY (SELECT r.channel_id, d.packet::SMALLINT AS packet, f.scet, f.ert, f.dn, f.eu
+                          FROM read_parquet('{os.path.abspath(path)}') f
+                          JOIN fd4_reg r ON r.native = f.channel
+                          JOIN (SELECT DISTINCT channel_id, packet FROM lake.ref.channels) d USING (channel_id)
+                          ORDER BY channel_id, scet) TO '{tmp}' (FORMAT parquet)""")
+        try:
+            self.ingest_file(tmp, man)
+        finally:
+            os.unlink(tmp)
+        return dict(rows=man["rows"], unmapped_rows=int(unmapped))
+
     # ------------------------------------------------------------------------------------------- reader side
     def _reader(self):
         if self._r is None:
