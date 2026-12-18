@@ -73,7 +73,7 @@ def replay_sql(files, t0=None, t1=None):
 
 class TelemetryLakehouse:
     name = "telemetry-lakehouse"
-    feeds = ("history", "files", "kafka-frames")
+    feeds = ("history", "files", "kafka-frames", "nats-frames", "iggy-frames")   # nats/iggy: lakectl with LAKE_BROKER (D9)
 
     def __init__(self, read="catalog", threads=None, memory_limit=None, reload=False):
         if read not in ("catalog", "keys"):

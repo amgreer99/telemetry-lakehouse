@@ -1,0 +1,29 @@
+{
+  "round": "d9",
+  "data_dir": "data/tiny-s0",
+  "stack": {
+    "name": "lakectl-smoke-iggy",
+    "adapter": "testbed_adapter:TelemetryLakehouse",
+    "kwargs": {
+      "read": "catalog"
+    }
+  },
+  "scenario": {
+    "name": "clean-100x",
+    "kind": "stream",
+    "path": "iggy-frames",
+    "profile": "clean",
+    "pace": "speed:100",
+    "visible_timeout_s": 900,
+    "repeats": 2,
+    "sink": {
+      "url": "iggy://iggy:iggy@127.0.0.1:8090",
+      "stamp": true
+    }
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d9/rounds/smoke-iggy/runs/tiny-s0__lakectl-smoke-iggy__clean-100x",
+  "out": "results/d9/rounds/smoke-iggy/rows/tiny-s0__lakectl-smoke-iggy__clean-100x.parquet"
+}

@@ -1,0 +1,55 @@
+{
+  "config": {
+    "round": "d9",
+    "out": "results/d9/rounds/smoke-nats",
+    "timeout_s": 3600,
+    "limits": {
+      "threads": 4
+    },
+    "datasets": [
+      {
+        "tier": "tiny",
+        "seed": 0,
+        "dir": "data/tiny-s0"
+      }
+    ],
+    "stacks": [
+      {
+        "name": "lakectl-smoke-nats",
+        "adapter": "testbed_adapter:TelemetryLakehouse",
+        "kwargs": {
+          "read": "catalog"
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "name": "clean-100x",
+        "kind": "stream",
+        "path": "nats-frames",
+        "profile": "clean",
+        "pace": "speed:100",
+        "visible_timeout_s": 900,
+        "repeats": 2,
+        "sink": {
+          "url": "nats://127.0.0.1:4222",
+          "stamp": true,
+          "msg_id": false
+        }
+      }
+    ]
+  },
+  "environment": {
+    "host": "vm",
+    "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cpus": 4,
+    "testbed_version": "0.2.0",
+    "mem_total_gb": 15.7,
+    "duckdb": "2.0.0",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "confluent_kafka": "2.16.2"
+  },
+  "started": "2026-12-18T05:00:39.493596+00:00"
+}

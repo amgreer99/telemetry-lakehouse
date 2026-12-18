@@ -1,0 +1,5 @@
+{"broker": "nats", "t": 1797570034.015962, "start_s": 0.18}
+{"broker": "iggy", "t": 1797570319.2818751, "start_s": 1.33}
+{"broker": "nisshi-sqlite", "t": 1797570599.638851, "start_s": 0.35}
+{"broker": "nisshi-sqlite", "t": 1797571042.3034124, "start_s": 0.37}
+{"broker": "nisshi-pg", "t": 1797571323.702692, "start_s": 0.37}
