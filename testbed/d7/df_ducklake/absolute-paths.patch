@@ -1,0 +1,18 @@
+diff --git a/src/path_resolver.rs b/src/path_resolver.rs
+index 337b854..1c9d5de 100644
+--- a/src/path_resolver.rs
++++ b/src/path_resolver.rs
+@@ -254,6 +254,13 @@ pub fn resolve_path(base_path: &str, path: &str, is_relative: bool) -> Result<St
+         join_paths(base_path, path)
+     } else {
+         validate_path(path)?;
++        // D7 local patch: an absolute `scheme://bucket/key` file path (DuckDB's ducklake_add_data_files writes these)
++        // is resolved to its key within the bucket's object store, as relative paths are.
++        if has_url_scheme(path) && !path.to_ascii_lowercase().starts_with("file://") {
++            if let Ok((_, key)) = parse_bucket_url(path) {
++                return Ok(key);
++            }
++        }
+         Ok(path.to_string())
+     }
+ }

@@ -1,0 +1,15 @@
+{"engine": "duckdb-ducklake", "qid": "Q01", "plan_ms": 3.93}
+{"engine": "duckdb-ducklake", "qid": "Q04", "plan_ms": 4.32}
+{"engine": "duckdb-ducklake", "qid": "Q09", "plan_ms": 4.16}
+{"engine": "duckdb-iceberg", "qid": "Q01", "plan_ms": 5.3}
+{"engine": "duckdb-iceberg", "qid": "Q04", "plan_ms": 5.19}
+{"engine": "duckdb-iceberg", "qid": "Q09", "plan_ms": 5.22}
+{"engine": "pyiceberg", "qid": "Q01", "plan_ms": 24.8, "files": 10}
+{"engine": "pyiceberg", "qid": "Q04", "plan_ms": 37.64, "files": 60}
+{"engine": "pyiceberg", "qid": "Q09", "plan_ms": 35.72, "files": 70}
+{"engine": "datafusion-ducklake", "qid": "Q01", "plan_ms": 20.23}
+{"engine": "datafusion-ducklake", "qid": "Q04", "plan_ms": 26.48}
+{"engine": "datafusion-ducklake", "qid": "Q09", "plan_ms": 24.64}
+{"engine": "trino-iceberg", "qid": "Q01", "plan_ms": 114.2}
+{"engine": "trino-iceberg", "qid": "Q04", "plan_ms": 116.83}
+{"engine": "trino-iceberg", "qid": "Q09", "plan_ms": 110.97}

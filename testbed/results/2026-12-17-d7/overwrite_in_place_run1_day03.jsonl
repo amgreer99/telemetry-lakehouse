@@ -1,0 +1,21 @@
+{"event": "check", "phase": "before", "engine": "telemetry-lakehouse-catalog", "passed": 9, "of": 10, "failures": {"Q08": "row count 20 != expected 35"}}
+{"event": "check", "phase": "before", "engine": "iceberg-duckdb", "passed": 10, "of": 10, "failures": {}}
+{"event": "check", "phase": "before", "engine": "trino-iceberg", "passed": 10, "of": 10, "failures": {}}
+{"event": "check", "phase": "before", "engine": "datafusion-ducklake", "passed": 9, "of": 10, "failures": {"Q08": "row count 20 != expected 35"}}
+00:41:12 closed 2026-01-03: 11,016,000 rows in 10 files, live batches removed: 0, 5.2s
+{"event": "lakectl_late_hour", "day": "2026-01-03", "hour": 13, "rows": 459000, "s": 5.51}
+{"event": "sizes", "same_path": 10, "iceberg_size_matches_object": 0, "files": 10, "example": ["packet=001", 1464949, 1465417, 691200]}
+{"event": "check", "phase": "after-overwrite, same sessions", "engine": "telemetry-lakehouse-catalog", "passed": 9, "of": 10, "failures": {"Q08": "row count 20 != expected 35"}}
+{"event": "check", "phase": "after-overwrite, same sessions", "engine": "iceberg-duckdb", "passed": 10, "of": 10, "failures": {}}
+{"event": "check", "phase": "after-overwrite, same sessions", "engine": "trino-iceberg", "passed": 10, "of": 10, "failures": {}}
+{"event": "check", "phase": "after-overwrite, same sessions", "engine": "datafusion-ducklake", "passed": 9, "of": 10, "failures": {"Q08": "row count 20 != expected 35"}}
+{"event": "check", "phase": "after-overwrite, new sessions", "engine": "telemetry-lakehouse-catalog", "passed": 9, "of": 10, "failures": {"Q08": "row count 20 != expected 35"}}
+{"event": "check", "phase": "after-overwrite, new sessions", "engine": "iceberg-duckdb", "passed": 2, "of": 10, "failures": {"Q03": "error: InvalidInputException: Invalid Input Error: No magic bytes found at end of file 's3://lake/flight/telemetry/flight/day=2026-01-03/packet=001/data.parquet'", "Q04": "error: InvalidInputException: Invalid Input Error: No magic bytes found at end of file 's3://lake/flight/telemetry/flight/day=2026-01-03/packet=001/data.parquet'", "Q05": "error: InvalidInputException: Invalid Input Error: No magic bytes found at end of file 's3://lake/flight/telemetry/flight/day=2026-01-03/packet=001/data.parquet'", "Q06": "error: InvalidInputException: Invalid Input Error: No magic bytes found at end of file 's3://lake/flight/telemetry/flight/day=2026-01-03/packet=006/data.parquet'", "Q07": "error: InvalidInputException: Invalid Input Error: No magic bytes found at end of file 's3://lake/flight/telemetry/flight/day=2026-01-03/packet=001/data.parquet'", "Q08": "error: InvalidInputException: Invalid Input Error: No magic bytes found at end of file 's3://lake/flight/telemetry/flight/day=2026-01-03/packet=004/data.parquet'", "Q09": "error: InvalidInputException: Invalid Input Error: No magic bytes found at end of file 's3://lake/flight/telemetry/flight/day=2026-01-03/packet=002/data.parquet'", "Q10": "error: InvalidInputException: Invalid Input Error: No magic bytes found at end of file 's3://lake/flight/telemetry/flight/day=2026-01-03/packet=001/data.parquet'"}}
+{"event": "check", "phase": "after-overwrite, new sessions", "engine": "trino-iceberg", "passed": 10, "of": 10, "failures": {}}
+{"event": "check", "phase": "after-overwrite, new sessions", "engine": "datafusion-ducklake", "passed": 9, "of": 10, "failures": {"Q08": "row count 20 != expected 35"}}
+{"event": "iceberg_reregister_day", "files": 10, "s": 0.137}
+{"event": "sizes", "iceberg_size_matches_object": 10, "files": 10}
+{"event": "check", "phase": "after-reregister", "engine": "telemetry-lakehouse-catalog", "passed": 9, "of": 10, "failures": {"Q08": "row count 20 != expected 35"}}
+{"event": "check", "phase": "after-reregister", "engine": "iceberg-duckdb", "passed": 10, "of": 10, "failures": {}}
+{"event": "check", "phase": "after-reregister", "engine": "trino-iceberg", "passed": 10, "of": 10, "failures": {}}
+{"event": "check", "phase": "after-reregister", "engine": "datafusion-ducklake", "passed": 9, "of": 10, "failures": {"Q08": "row count 20 != expected 35"}}

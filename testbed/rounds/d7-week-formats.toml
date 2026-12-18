@@ -1,0 +1,48 @@
+# D7: the same week, the same 70 files at the lake's static keys, through two table formats and four engines.
+# SYNTHETIC DATA ONLY. Needs: d7-week-baseline loaded (close-day into DuckLake), testbed/d7/register_iceberg.py run,
+# testbed/d7/trino.sh up, testbed/d7/df_ducklake/build.sh. Run with PYTHONPATH=lake:testbed/d7.
+round = "d7"
+out = "results/d7"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "week"
+seed = 0
+dir = "data/week-s0"
+
+[[stacks]]
+name = "duckdb-parquet"
+adapter = "duckdb-parquet"
+
+[[stacks]]
+name = "duckdb-ducklake"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "catalog" }
+
+[[stacks]]
+name = "duckdb-keys"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "keys" }
+
+[[stacks]]
+name = "datafusion-ducklake"
+adapter = "d7_adapters:DataFusionDuckLake"
+
+[[stacks]]
+name = "duckdb-iceberg"
+adapter = "d7_adapters:IcebergDuckDB"
+
+[[stacks]]
+name = "pyiceberg-duckdb"
+adapter = "d7_adapters:IcebergPyIcebergDuckDB"
+
+[[stacks]]
+name = "trino-iceberg"
+adapter = "d7_adapters:TrinoIceberg"
+
+[[scenarios]]
+name = "history"
+kind = "history"
+repeats = 4

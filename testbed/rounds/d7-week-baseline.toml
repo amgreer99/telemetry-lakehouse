@@ -1,0 +1,32 @@
+# D7 baseline: the week loaded through lakectl's close-day (DuckLake on PostgreSQL, static keys), read by DuckDB, and
+# the testbed's duckdb-parquet reference. SYNTHETIC DATA ONLY. Then testbed/d7/register_iceberg.py registers the same
+# files in Iceberg and testbed/rounds/d7-week-formats.toml reads them through every engine.
+round = "d7"
+out = "results/d7"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "week"
+seed = 0
+dir = "data/week-s0"
+
+[[stacks]]
+name = "duckdb-parquet"
+adapter = "duckdb-parquet"
+
+[[stacks]]
+name = "duckdb-ducklake"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "catalog" }
+
+[[stacks]]
+name = "duckdb-keys"
+adapter = "testbed_adapter:TelemetryLakehouse"
+kwargs = { read = "keys" }
+
+[[scenarios]]
+name = "history"
+kind = "history"
+repeats = 4

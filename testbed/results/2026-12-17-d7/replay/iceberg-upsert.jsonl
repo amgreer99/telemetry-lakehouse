@@ -1,0 +1,10 @@
+{"event": "start", "arm": "iceberg-upsert", "profile": "messy", "data": "data/day-s0", "rows": 11016000}
+{"event": "progress", "batch": 0, "commit_s": 0.7447}
+{"event": "progress", "batch": 10, "commit_s": 20.3158}
+{"event": "progress", "batch": 20, "commit_s": 19.5042}
+{"event": "realtime", "batches": 30, "rows_delivered": 209328, "rows_written": 206529, "wall_s": 431.17, "commit_s_total": 430.69, "commit_s_p50": 16.5307, "commit_s_p95": 20.8158, "commit_s_max": 21.4269, "commit_s_first_60": 16.5307, "commit_s_last_60": 16.5307}
+{"event": "state", "phase": "realtime", "data_files": 28, "delete_files": 0, "snapshots": 28}
+{"event": "close", "t0": "2026-01-01T00:00:00+00:00", "rows": 11016000, "commit_s": 1.714, "stage_s": 0.0}
+{"event": "state", "phase": "close", "data_files": 1, "delete_files": 0, "snapshots": 30}
+{"event": "late", "t0": "2026-01-01T13:00:00+00:00", "rows": 459000, "commit_s": 1.888, "stage_s": 0.0}
+{"event": "raw_view", "phase": "late", "data_files": 2, "delete_files": 0, "snapshots": 32, "rows_format": 459000, "rows_data_files_only": 459000}
