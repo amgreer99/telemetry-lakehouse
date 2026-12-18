@@ -1,0 +1,40 @@
+    query Q01 run 0: ok  0.800s 
+    query Q02 run 0: ok  1.295s 
+    query Q03 run 0: ok  0.573s 
+    query Q04 run 0: ok  78.522s 
+    query Q05 run 0: ok  104.811s 
+    query Q06 run 0: ok  4.588s 
+    query Q07 run 0: ok  4.561s 
+    query Q08 run 0: BAD 0.402s StatementExecutionException: 719: There is not enough memory for Query 20261218_063654_01987_1, the contextHolder is org.apache.iotdb.db.queryengine.execution.fragment.FragmentInstanceContext,current remaining free memory is 420739B, already reserved memory for this context in total is 150030328B, the memory requested this time is 1156736B
+    query Q09 run 0: ok  47.696s 
+    query Q10 run 0: ok  1.339s 
+    query Q01 run 1: ok  0.346s 
+    query Q02 run 1: ok  0.841s 
+    query Q03 run 1: ok  0.303s 
+    query Q04 run 1: ok  94.829s 
+    query Q05 run 1: ok  111.210s 
+    query Q06 run 1: ok  4.361s 
+    query Q07 run 1: ok  4.435s 
+    query Q08 run 1: BAD 0.343s StatementExecutionException: 719: There is not enough memory for Query 20261218_064119_02041_1, the contextHolder is org.apache.iotdb.db.queryengine.execution.fragment.FragmentInstanceContext,current remaining free memory is 328019B, already reserved memory for this context in total is 148965728B, the memory requested this time is 1064600B
+    query Q09 run 1: ok  47.581s 
+    query Q10 run 1: BAD 340.633s StatementExecutionException: 715: Query was killed by others
+    query Q01 run 2: ok  1.445s 
+    query Q02 run 2: ok  1.036s 
+    query Q03 run 2: ok  0.326s 
+    query Q04 run 2: ok  91.710s 
+    query Q05 run 2: ok  113.732s 
+    query Q06 run 2: ok  4.300s 
+    query Q07 run 2: ok  4.541s 
+    query Q08 run 2: BAD 0.346s StatementExecutionException: 719: There is not enough memory for Query 20261218_065125_02099_1, the contextHolder is org.apache.iotdb.db.queryengine.execution.fragment.FragmentInstanceContext,current remaining free memory is 591611B, already reserved memory for this context in total is 103688296B, the memory requested this time is 1156736B
+    query Q09 run 2: ok  51.117s 
+    query Q10 run 2: BAD 235.838s StatementExecutionException: 715: Query was killed by others
+    query Q01 run 3: ok  1.513s 
+    query Q02 run 3: ok  0.911s 
+    query Q03 run 3: ok  0.346s 
+    query Q04 run 3: ok  95.020s 
+    query Q05 run 3: ok  111.253s 
+    query Q06 run 3: ok  4.456s 
+    query Q07 run 3: ok  4.514s 
+    query Q08 run 3: BAD 0.349s StatementExecutionException: 719: There is not enough memory for Query 20261218_065950_02157_1, the contextHolder is org.apache.iotdb.db.queryengine.execution.fragment.FragmentInstanceContext,current remaining free memory is 533907B, already reserved memory for this context in total is 143463392B, the memory requested this time is 1064600B
+    query Q09 run 3: ok  45.426s 
+    query Q10 run 3: ok  1.270s 

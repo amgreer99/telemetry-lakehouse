@@ -1,0 +1,18 @@
+{
+  "round": "d8",
+  "data_dir": "data/dense-day-s0",
+  "stack": {
+    "name": "duckdb-parquet",
+    "adapter": "duckdb-parquet"
+  },
+  "scenario": {
+    "name": "history",
+    "kind": "history",
+    "repeats": 4
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d8/runs/dense-day-s0__duckdb-parquet__history",
+  "out": "results/d8/rows/dense-day-s0__duckdb-parquet__history.parquet"
+}
