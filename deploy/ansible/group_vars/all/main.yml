@@ -1,0 +1,11 @@
+# Demo values only (the same throwaway passwords as docker-compose.yml). A real lake-deploy keeps these in a vault.
+lake_root: /opt/lake
+lake_venv: /opt/lake/venv
+lake_user: lake
+s3_key: rootkey
+s3_secret: rootsecret123
+s3_data: /srv/lake-s3                # the data volume behind Versity (XFS on a real host, see deployment.md)
+kafka_data: /srv/kafka
+pg_port: 5432
+history_days: 0                      # D0/D5: an empty lake; the testbed adapter loads the dataset
+lakectl_flush_s: 60

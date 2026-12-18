@@ -1,0 +1,5 @@
+[stack]
+name = "Kafka 4 single-process KRaft (tarball + systemd unit)"
+kind = "component"
+versions = { kafka = "4.1.0 -> 4.1.1", java = "OpenJDK 21 (Ubuntu)" }
+notes = "The broker alone, as the Ansible playbook installs it: Apache tarball, Java from apt, broker and controller in one process, one systemd unit. No testbed check (it holds no telemetry); ready = a topic created, one record produced and consumed back."

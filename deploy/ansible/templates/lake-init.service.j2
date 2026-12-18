@@ -1,0 +1,17 @@
+[Unit]
+Description=lake: one-shot init (bucket, topics, catalog, dictionary, contact plan) and the first dbt build
+After=network-online.target postgresql.service versitygw.service kafka.service
+Wants=postgresql.service versitygw.service kafka.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User={{ lake_user }}
+EnvironmentFile=/etc/lake/lake.env
+WorkingDirectory={{ lake_root }}/lake
+ExecStart={{ lake_venv }}/bin/python -m lakectl init
+ExecStart=/bin/sh -c 'cd {{ lake_root }}/pipelines && {{ lake_venv }}/bin/dbt build --profiles-dir . --quiet'
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target

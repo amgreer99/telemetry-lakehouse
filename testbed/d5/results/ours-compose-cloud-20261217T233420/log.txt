@@ -1,0 +1,434 @@
+
+### step: install Docker and Compose (21.4s, exit 0)
+untu0.24.04.1_all.deb ...
+Unpacking dns-root-data (2024071801~ubuntu0.24.04.1) ...
+Selecting previously unselected package dnsmasq-base.
+Preparing to unpack .../18-dnsmasq-base_2.91-0ubuntu0.24.04.2_amd64.deb ...
+Unpacking dnsmasq-base (2.91-0ubuntu0.24.04.2) ...
+Selecting previously unselected package docker.io.
+Preparing to unpack .../19-docker.io_29.1.3-0ubuntu3~24.04.2_amd64.deb ...
+Unpacking docker.io (29.1.3-0ubuntu3~24.04.2) ...
+Selecting previously unselected package docker-buildx.
+Preparing to unpack .../20-docker-buildx_0.30.1-0ubuntu1~24.04.1_amd64.deb ...
+Unpacking docker-buildx (0.30.1-0ubuntu1~24.04.1) ...
+Selecting previously unselected package docker-compose-v2.
+Preparing to unpack .../21-docker-compose-v2_2.40.3+ds1-0ubuntu1~24.04.1_amd64.deb ...
+Unpacking docker-compose-v2 (2.40.3+ds1-0ubuntu1~24.04.1) ...
+Selecting previously unselected package ubuntu-fan.
+Preparing to unpack .../22-ubuntu-fan_0.12.16+24.04.1_all.deb ...
+Unpacking ubuntu-fan (0.12.16+24.04.1) ...
+Setting up libip4tc2:amd64 (1.8.10-3ubuntu2) ...
+Setting up docker-compose-v2 (2.40.3+ds1-0ubuntu1~24.04.1) ...
+Setting up libip6tc2:amd64 (1.8.10-3ubuntu2) ...
+Setting up libnftnl11:amd64 (1.2.6-2build1) ...
+Setting up runc (1.3.4-0ubuntu1~24.04.1) ...
+Setting up libjansson4:amd64 (2.14-2build2) ...
+Setting up dns-root-data (2024071801~ubuntu0.24.04.1) ...
+Setting up apparmor (4.0.1really4.0.1-0ubuntu0.24.04.9) ...
+Created symlink /etc/systemd/system/sysinit.target.wants/apparmor.service → /usr/lib/systemd/system/apparmor.service.
+
+Setting up bridge-utils (1.7.1-1ubuntu2) ...
+Setting up pigz (2.8-1) ...
+Setting up libnfnetlink0:amd64 (1.0.2-2build1) ...
+Setting up containerd (2.2.1-0ubuntu1~24.04.4) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/containerd.service → /usr/lib/systemd/system/containerd.service.
+
+Setting up libbsd0:amd64 (0.12.1-1build1.1) ...
+Setting up libnftables1:amd64 (1.0.9-1ubuntu0.2) ...
+Setting up libedit2:amd64 (3.1-20230828-1build1) ...
+Setting up netcat-openbsd (1.226-1ubuntu2) ...
+update-alternatives: using /bin/nc.openbsd to provide /bin/nc (nc) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/nc.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/man1/netcat.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+Setting up libnetfilter-conntrack3:amd64 (1.0.9-6build1) ...
+Setting up nftables (1.0.9-1ubuntu0.2) ...
+Setting up iptables (1.8.10-3ubuntu2) ...
+update-alternatives: using /usr/sbin/iptables-legacy to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-legacy to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/iptables-nft to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-nft to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/arptables-nft to provide /usr/sbin/arptables (arptables) in auto mode
+update-alternatives: using /usr/sbin/ebtables-nft to provide /usr/sbin/ebtables (ebtables) in auto mode
+Setting up docker.io (29.1.3-0ubuntu3~24.04.2) ...
+info: Selecting GID from range 100 to 999 ...
+info: Adding group `docker' (GID 102) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+
+Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /usr/lib/systemd/system/docker.socket.
+
+Setting up dnsmasq-base (2.91-0ubuntu0.24.04.2) ...
+Setting up docker-buildx (0.30.1-0ubuntu1~24.04.1) ...
+Setting up ubuntu-fan (0.12.16+24.04.1) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/ubuntu-fan.service → /usr/lib/systemd/system/ubuntu-fan.service.
+
+Processing triggers for dbus (1.14.10-4ubuntu4.2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+
+debconf: delaying package configuration, since apt-utils is not installed
+
+
+### step: get the code (0.1s, exit 0)
+
+
+
+### step: build and start (D0 service set, empty lake) (166.9s, exit 0)
+ge-0 5/6] RUN pip install --no-cache-dir -r /tmp/requirements.txt  && python - <<'PY'
+#61 CACHED
+
+#62 [jupyter stage-0 2/6] COPY --from=egress d5-egress.crt /usr/local/share/ca-certificates/d5-egress.crt
+#62 CACHED
+
+#63 [jupyter stage-0 4/6] COPY requirements.txt /tmp/requirements.txt
+#63 CACHED
+
+#64 [live-edge stage-0 6/6] WORKDIR /opt/lake/lake
+#64 CACHED
+
+#65 [lake-mcp] exporting to image
+#65 exporting layers done
+#65 exporting manifest sha256:260b3305b008f3b2d2fb4150b216e78aad0aa3f4d8f292ced99fcbb47dc26d7f done
+#65 exporting config sha256:11d9524214c26fad1f2cd5f3e9d83dcf389511e34ee07673f02ff0dd1c4ab674 0.0s done
+#65 exporting attestation manifest sha256:09e8c5a369a6622221bd51475ba68251f71d53f0319f6637de0c1dea08812147
+#65 exporting attestation manifest sha256:09e8c5a369a6622221bd51475ba68251f71d53f0319f6637de0c1dea08812147 0.0s done
+#65 exporting manifest list sha256:380f4a678f1ccc9e88de13f696bbaae84c297e378237006606c78dd91ca348b9 done
+#65 naming to docker.io/telemetry-lakehouse/lake:dev done
+#65 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#65 DONE 0.1s
+
+#66 [jupyter] exporting to image
+#66 exporting layers done
+#66 exporting manifest sha256:4e131bd845c6f2b092b34a66aa8b8b8c87d095adaea97dc8be5f556b802920c8 done
+#66 exporting config sha256:20c6be510692625cd972fe0aa58134b6b100abf932237de6d705b18a44e4238d done
+#66 exporting attestation manifest sha256:6906b7459aa66d7e0c70742439b696efeeb351f8e0bf14e6e955776631f9c418 0.0s done
+#66 exporting manifest list sha256:dad5dc19d75dad602a43250bbcc26e290df1bd4e9acfb4cdcc5efc45adda5cb7 0.0s done
+#66 naming to docker.io/telemetry-lakehouse/lake:dev done
+#66 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#66 DONE 0.1s
+
+#67 [lakectl] exporting to image
+#67 exporting layers done
+#67 exporting manifest sha256:f258ed0553e99480cd8df06fb6d88a82bfca0ee73b56f57284b38c98bde52ff7 done
+#67 exporting config sha256:5c64b603df3309b23c0083361a3435e69afa3e13ac773038196399086dba34fd done
+#67 exporting attestation manifest sha256:74722d43ee5f303ac5a5387e1281f555b5d7add6509822ceb5248f9107f84b16 0.0s done
+#67 exporting manifest list sha256:532f5dece108205242947625e2e6658bc836b4f8b167a18ad1ae209082d33d12 done
+#67 naming to docker.io/telemetry-lakehouse/lake:dev done
+#67 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#67 DONE 0.1s
+
+#68 [tile-service] exporting to image
+#68 exporting layers done
+#68 exporting manifest sha256:1fd38bf9d4bfbd2d9914fe4d0110faa710699e24fd5aaebef54a577fd5cc7b53 done
+#68 exporting config sha256:fadcf7a682015831f71c38a8c1786c3d772ab1286ac93ba8c6f4f6883ef839f8 0.0s done
+#68 exporting attestation manifest sha256:d72c8dba3d8dcb2a825e6ad1f636348a9457220ae6714ea9fb5f8c15b0dd585b 0.0s done
+#68 exporting manifest list sha256:6361de94d3b45fb8bfd9513353781ca6812804b23d7356950375f1c804289393 done
+#68 naming to docker.io/telemetry-lakehouse/lake:dev done
+#68 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#68 DONE 0.1s
+
+#69 [live-edge] exporting to image
+#69 exporting layers done
+#69 exporting manifest sha256:2601ee3e3c9e6abd75600dbb380a07dc11223af5ccc0503b8014ef947eec164c done
+#69 exporting config sha256:ae2a298737afaa25a99602d7a3b69c738b56417faeb2baa4945812498f4d108c 0.0s done
+#69 exporting attestation manifest sha256:bf7e998118104c2b55fa2dc8c9b7002f79108d78c53f3dba3ddd65e89d12b480 0.0s done
+#69 exporting manifest list sha256:c0495d954037bb7262f8c277d0fc17d4897917f5f8d724734a8eb154bcab994c done
+#69 naming to docker.io/telemetry-lakehouse/lake:dev done
+#69 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#69 DONE 0.1s
+
+#70 [jupyter] resolving provenance for metadata file
+#70 DONE 0.1s
+
+#71 [lake-mcp] resolving provenance for metadata file
+#71 DONE 0.0s
+
+#72 [tile-service] resolving provenance for metadata file
+#72 DONE 0.0s
+
+#73 [lakectl] resolving provenance for metadata file
+#73 DONE 0.1s
+
+#74 [live-edge] resolving provenance for metadata file
+#74 DONE 0.0s
+D0 stack up (empty lake). Load a dataset with the testbed adapter.
+
+4b Pull complete 
+ 56f63c25ccc7 Extracting 1 s
+ f5746fcc910a Pull complete 
+ 54f8fbab6faf Extracting 1 s
+ 54f8fbab6faf Extracting 1 s
+ 56f63c25ccc7 Extracting 1 s
+ 56f63c25ccc7 Extracting 1 s
+ 54f8fbab6faf Extracting 1 s
+ 56f63c25ccc7 Pull complete 
+ 54f8fbab6faf Extracting 2 s
+ 5acb7b35446c Extracting 1 s
+ 54f8fbab6faf Extracting 2 s
+ 5621607a4a73 Pull complete 
+ 1e7ff3c422db Pull complete 
+ 5acb7b35446c Pull complete 
+ kafka Pulled 
+ 54f8fbab6faf Extracting 2 s
+ 54f8fbab6faf Extracting 2 s
+ 54f8fbab6faf Extracting 2 s
+ 54f8fbab6faf Extracting 2 s
+ 54f8fbab6faf Extracting 2 s
+ 54f8fbab6faf Extracting 2 s
+ 54f8fbab6faf Extracting 2 s
+ cea1c879d483 Pull complete 
+ ca6530c991d0 Pull complete 
+ 1e9131ba2f15 Pull complete 
+ 54f8fbab6faf Pull complete 
+ postgres Pulled 
+time="2026-12-17T23:34:50Z" level=warning msg="COMPOSE_BAKE=false is deprecated, support for internal compose builder will be removed in next release"
+ apache  Built
+ init  Built
+ jupyter  Built
+ lake-mcp  Built
+ lakectl  Built
+ live-edge  Built
+ tile-service  Built
+ Network telemetry-lakehouse_lab  Creating
+ Network telemetry-lakehouse_lab  Created
+ Volume telemetry-lakehouse_kafkadata  Creating
+ Volume telemetry-lakehouse_kafkadata  Created
+ Volume telemetry-lakehouse_s3data  Creating
+ Volume telemetry-lakehouse_s3data  Created
+ Volume telemetry-lakehouse_pgdata  Creating
+ Volume telemetry-lakehouse_pgdata  Created
+ Container telemetry-lakehouse-kafka-1  Creating
+ Container telemetry-lakehouse-versity-1  Creating
+ Container telemetry-lakehouse-postgres-1  Creating
+ Container telemetry-lakehouse-versity-1  Created
+ Container telemetry-lakehouse-postgres-1  Created
+ Container telemetry-lakehouse-apache-1  Creating
+ Container telemetry-lakehouse-kafka-1  Created
+ Container telemetry-lakehouse-init-1  Creating
+ Container telemetry-lakehouse-init-1  Created
+ Container telemetry-lakehouse-live-edge-1  Creating
+ Container telemetry-lakehouse-lakectl-1  Creating
+ Container telemetry-lakehouse-apache-1  Created
+ Container telemetry-lakehouse-lake-mcp-1  Creating
+ Container telemetry-lakehouse-jupyter-1  Creating
+ Container telemetry-lakehouse-tile-service-1  Creating
+ Container telemetry-lakehouse-live-edge-1  Created
+ Container telemetry-lakehouse-tile-service-1  Created
+ Container telemetry-lakehouse-lake-mcp-1  Created
+ Container telemetry-lakehouse-lakectl-1  Created
+ Container telemetry-lakehouse-jupyter-1  Created
+ Container telemetry-lakehouse-kafka-1  Starting
+ Container telemetry-lakehouse-versity-1  Starting
+ Container telemetry-lakehouse-postgres-1  Starting
+ Container telemetry-lakehouse-kafka-1  Started
+ Container telemetry-lakehouse-postgres-1  Started
+ Container telemetry-lakehouse-versity-1  Started
+ Container telemetry-lakehouse-apache-1  Starting
+ Container telemetry-lakehouse-postgres-1  Waiting
+ Container telemetry-lakehouse-apache-1  Started
+ Container telemetry-lakehouse-postgres-1  Healthy
+ Container telemetry-lakehouse-init-1  Starting
+ Container telemetry-lakehouse-init-1  Started
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-lake-mcp-1  Starting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-jupyter-1  Starting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-live-edge-1  Starting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-lakectl-1  Starting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-tile-service-1  Starting
+ Container telemetry-lakehouse-lakectl-1  Started
+ Container telemetry-lakehouse-live-edge-1  Started
+ Container telemetry-lakehouse-tile-service-1  Started
+ Container telemetry-lakehouse-lake-mcp-1  Started
+ Container telemetry-lakehouse-jupyter-1  Started
+
+
+### check (3.5s, exit 0)
+23:37:35 closed 2026-01-01: 2,754,000 rows in 10 files, live batches removed: 0, 1.4s
+{"adapter": "testbed_adapter:TelemetryLakehouse", "errors": {}, "load_s": 2.33, "query_s": {"Q01": 0.298, "Q02": 0.029, "Q03": 0.022, "Q04": 0.079, "Q05": 0.06, "Q06": 0.024, "Q07": 0.022, "Q08": 0.034, "Q09": 0.078, "Q10": 0.029}, "passed": ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q08", "Q09", "Q10"], "failed": [], "fail_msgs": {}, "total_s": 3.09}
+
+
+
+### step: get the new release (0.1s, exit 0)
+
+
+
+### step: apply it (27.7s, exit 0)
+ments.txt  && python - <<'PY'
+#63 CACHED
+
+#64 [live-edge stage-0 6/6] WORKDIR /opt/lake/lake
+#64 CACHED
+
+#65 [lakectl] exporting to image
+#65 exporting layers done
+#65 exporting manifest sha256:f258ed0553e99480cd8df06fb6d88a82bfca0ee73b56f57284b38c98bde52ff7 done
+#65 exporting config sha256:5c64b603df3309b23c0083361a3435e69afa3e13ac773038196399086dba34fd done
+#65 exporting attestation manifest sha256:465269a2cc8478bc23dcb9d330ac1dd24adb1b0b8341e1ab40a7ac0d127e1193 0.0s done
+#65 exporting manifest list sha256:fadc823cbd450b1e51b0ec0a3c76cf8869c4608d79e99b7b307b67608cfdedae
+#65 exporting manifest list sha256:fadc823cbd450b1e51b0ec0a3c76cf8869c4608d79e99b7b307b67608cfdedae done
+#65 naming to docker.io/telemetry-lakehouse/lake:dev done
+#65 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#65 DONE 0.1s
+
+#66 [lake-mcp] exporting to image
+#66 exporting layers done
+#66 exporting manifest sha256:260b3305b008f3b2d2fb4150b216e78aad0aa3f4d8f292ced99fcbb47dc26d7f done
+#66 exporting config sha256:11d9524214c26fad1f2cd5f3e9d83dcf389511e34ee07673f02ff0dd1c4ab674 done
+#66 exporting attestation manifest sha256:8abca2bd31d4ca77266194c4f8918ba28133c05025374f779207e271c9c71f74 0.0s done
+#66 exporting manifest list sha256:9d875f6c67758dfb220db0e683211e3f54f5c493399b6d4f4d3c14f675183cab done
+#66 naming to docker.io/telemetry-lakehouse/lake:dev done
+#66 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#66 DONE 0.1s
+
+#67 [live-edge] exporting to image
+#67 exporting layers done
+#67 exporting manifest sha256:2601ee3e3c9e6abd75600dbb380a07dc11223af5ccc0503b8014ef947eec164c done
+#67 exporting config sha256:ae2a298737afaa25a99602d7a3b69c738b56417faeb2baa4945812498f4d108c done
+#67 exporting attestation manifest sha256:233776dcea6d72b29893f1e6d1f576ff5d6716b38b8c9e2b08f8825e1ae6cf49 0.0s done
+#67 exporting manifest list sha256:9989b9f2489ca61e6575e3b2bd35eefc6559c875bb2937d1100b65cb8d4ce5bc done
+#67 naming to docker.io/telemetry-lakehouse/lake:dev done
+#67 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#67 DONE 0.1s
+
+#68 [jupyter] exporting to image
+#68 exporting layers done
+#68 exporting manifest sha256:4e131bd845c6f2b092b34a66aa8b8b8c87d095adaea97dc8be5f556b802920c8 done
+#68 exporting config sha256:20c6be510692625cd972fe0aa58134b6b100abf932237de6d705b18a44e4238d done
+#68 exporting attestation manifest sha256:762deaa48e84c58e5b7bd00ccd58a70a01120962a34d28bbc2f51c95fa0c0ad0 0.0s done
+#68 exporting manifest list sha256:2a4a42928f9935fd5e467e710c4be0606aba06ca03f1ae95c0a6be90a9391a13 done
+#68 naming to docker.io/telemetry-lakehouse/lake:dev done
+#68 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#68 DONE 0.1s
+
+#69 [tile-service] exporting to image
+#69 exporting layers done
+#69 exporting manifest sha256:1fd38bf9d4bfbd2d9914fe4d0110faa710699e24fd5aaebef54a577fd5cc7b53 done
+#69 exporting config sha256:fadcf7a682015831f71c38a8c1786c3d772ab1286ac93ba8c6f4f6883ef839f8 done
+#69 exporting attestation manifest sha256:acfe288ec6516bd0dd6298fa5e6e28d31baf56637a1be7c7f0e459323ff5d691 0.0s done
+#69 exporting manifest list sha256:533e2b5ef70fa218910deedbc9d6cb68a5cb7087abcaa29b77c614e0bf856d66 done
+#69 naming to docker.io/telemetry-lakehouse/lake:dev done
+#69 unpacking to docker.io/telemetry-lakehouse/lake:dev 0.0s done
+#69 DONE 0.1s
+
+#70 [lake-mcp] resolving provenance for metadata file
+#70 DONE 0.1s
+
+#71 [live-edge] resolving provenance for metadata file
+#71 DONE 0.1s
+
+#72 [jupyter] resolving provenance for metadata file
+#72 DONE 0.0s
+
+#73 [lakectl] resolving provenance for metadata file
+#73 DONE 0.0s
+
+#74 [tile-service] resolving provenance for metadata file
+#74 DONE 0.0s
+D0 stack up (empty lake). Load a dataset with the testbed adapter.
+CONTAINER                     REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+telemetry-lakehouse-kafka-1   apache/kafka        4.1.1               linux/amd64         0bc1bb2478f4        232MB               24 seconds ago
+
+=============>                              ]  55.57MB/137MB
+ 34074eb54496 Extracting 1 s
+ 0c148fd1a481 Downloading [=========================>                         ]  70.25MB/137MB
+ 34074eb54496 Pull complete 
+ 1efb71aa46e6 Extracting 1 s
+ 0c148fd1a481 Downloading [==============================>                    ]  84.93MB/137MB
+ 1efb71aa46e6 Extracting 1 s
+ 0c148fd1a481 Downloading [====================================>              ]  100.7MB/137MB
+ 1efb71aa46e6 Extracting 1 s
+ 0c148fd1a481 Downloading [==========================================>        ]  115.3MB/137MB
+ 1efb71aa46e6 Extracting 1 s
+ 0c148fd1a481 Downloading [===============================================>   ]  131.1MB/137MB
+ 1efb71aa46e6 Extracting 1 s
+ 0c148fd1a481 Download complete 
+ 1efb71aa46e6 Extracting 1 s
+ 1efb71aa46e6 Extracting 1 s
+ 1efb71aa46e6 Extracting 1 s
+ e0d459441fab Pull complete 
+ c12c21783ef0 Pull complete 
+ 1efb71aa46e6 Pull complete 
+ 0c148fd1a481 Extracting 1 s
+ 0c148fd1a481 Extracting 1 s
+ 0c148fd1a481 Extracting 1 s
+ 0c148fd1a481 Extracting 1 s
+ 0c148fd1a481 Extracting 1 s
+ 0c148fd1a481 Extracting 1 s
+ 0c148fd1a481 Extracting 1 s
+ 4be6c1affd0e Pull complete 
+ ebab522082c7 Extracting 1 s
+ 0c148fd1a481 Pull complete 
+ ebab522082c7 Extracting 1 s
+ ebab522082c7 Pull complete 
+ f8b484aae80d Extracting 1 s
+ b69a77a99b62 Pull complete 
+ e4b07b2631b1 Pull complete 
+ f8b484aae80d Pull complete 
+ kafka Pulled 
+time="2026-12-17T23:38:51Z" level=warning msg="COMPOSE_BAKE=false is deprecated, support for internal compose builder will be removed in next release"
+ apache  Built
+ init  Built
+ jupyter  Built
+ lake-mcp  Built
+ lakectl  Built
+ live-edge  Built
+ tile-service  Built
+ Container telemetry-lakehouse-versity-1  Running
+ Container telemetry-lakehouse-apache-1  Recreate
+ Container telemetry-lakehouse-kafka-1  Recreate
+ Container telemetry-lakehouse-postgres-1  Running
+ Container telemetry-lakehouse-kafka-1  Recreated
+ Container telemetry-lakehouse-init-1  Recreate
+ Container telemetry-lakehouse-init-1  Recreated
+ Container telemetry-lakehouse-live-edge-1  Recreate
+ Container telemetry-lakehouse-lakectl-1  Recreate
+ Container telemetry-lakehouse-live-edge-1  Recreated
+ Container telemetry-lakehouse-apache-1  Recreated
+ Container telemetry-lakehouse-tile-service-1  Recreate
+ Container telemetry-lakehouse-lake-mcp-1  Recreate
+ Container telemetry-lakehouse-jupyter-1  Recreate
+ Container telemetry-lakehouse-tile-service-1  Recreated
+ Container telemetry-lakehouse-lake-mcp-1  Recreated
+ Container telemetry-lakehouse-jupyter-1  Recreated
+ Container telemetry-lakehouse-lakectl-1  Recreated
+ Container telemetry-lakehouse-kafka-1  Starting
+ Container telemetry-lakehouse-apache-1  Starting
+ Container telemetry-lakehouse-apache-1  Started
+ Container telemetry-lakehouse-kafka-1  Started
+ Container telemetry-lakehouse-postgres-1  Waiting
+ Container telemetry-lakehouse-postgres-1  Healthy
+ Container telemetry-lakehouse-init-1  Starting
+ Container telemetry-lakehouse-init-1  Started
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Waiting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-lakectl-1  Starting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-jupyter-1  Starting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-tile-service-1  Starting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-live-edge-1  Starting
+ Container telemetry-lakehouse-init-1  Exited
+ Container telemetry-lakehouse-lake-mcp-1  Starting
+ Container telemetry-lakehouse-tile-service-1  Started
+ Container telemetry-lakehouse-lake-mcp-1  Started
+ Container telemetry-lakehouse-jupyter-1  Started
+ Container telemetry-lakehouse-live-edge-1  Started
+ Container telemetry-lakehouse-lakectl-1  Started
+
+
+### check (1.5s, exit 0)
+{"adapter": "testbed_adapter:TelemetryLakehouse", "errors": {}, "load_s": 0.49, "query_s": {"Q01": 0.311, "Q02": 0.033, "Q03": 0.028, "Q04": 0.072, "Q05": 0.06, "Q06": 0.023, "Q07": 0.02, "Q08": 0.023, "Q09": 0.061, "Q10": 0.026}, "passed": ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07", "Q09", "Q10"], "failed": ["Q08"], "fail_msgs": {"Q08": "row count 20 != expected 1"}, "total_s": 1.21}
+
+

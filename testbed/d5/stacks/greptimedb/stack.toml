@@ -1,0 +1,9 @@
+[stack]
+name = "GreptimeDB standalone (container)"
+kind = "product"
+versions = { greptimedb = "v1.3.1 -> v1.3.2", docker = "Ubuntu docker.io 29.1" }
+notes = "One container. The single-VM path from GreptimeDB's docs; Helm needs Kubernetes and is measured separately if at all. Same settings as the D2 run (stacks/greptimedb/run.sh in lakehouse-testbed): 6 GB query pool, copy root = the dataset directory, localhost only, no auth, vendor telemetry off."
+
+[check]
+adapter = "greptimedb"
+kwargs = { copy_root_host = "/home/user/data" }

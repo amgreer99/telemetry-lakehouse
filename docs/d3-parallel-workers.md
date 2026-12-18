@@ -160,6 +160,28 @@ samples at its min or max value; two runs of the *same* code gave different valu
 either way, but rollup files are not byte-reproducible. `arg_min(scet, (v, scet))` would pick the earliest
 [inference; not changed here].
 
+**In lakectl (after D3).** `lakectl close-day` now builds the day one packet at a time. Unlike the prototype it
+also handles a day the lake already holds (realtime rows, a reprocess, a partial replay), so it keeps the DELETE and
+the file writes in one transaction. It runs in two steps: before the transaction, one streaming pass splits the replay
+and the lake's own rows for the day into local zstd Parquet staging files by packet (the lake rows must be read
+before the DELETE ends them); inside it, each packet is deduped from its staging files and written to its static key,
+and the rollups are read back from those files. Same two dense days, same host, one process × 4 threads:
+
+| Close | Wall s | Peak RSS | Host used, peak |
+|---|---|---|---|
+| lakectl before | 281.5 | 11.9 GB | 13.2 GB |
+| **lakectl now** | **174.5** | **1.7 GB** | **2.7 GB** |
+| lakectl now, reprocessing both days in place (`--force`) | 254.8 | 3.0 GB | 4.2 GB |
+
+[measured, [testbed/results/close-day-per-packet/](../testbed/results/close-day-per-packet/)]. All 52 day × packet
+files are identical row by row and in order to the old close-day's, both after the first close and after the
+reprocess; the rollups match in every column except `t_min`/`t_max` (the side finding above) and `eu_avg`, which
+differs by at most 2e-12, consistent with a different summation order [measured; the cause is inference]. The
+staging pass took 32 s and 1.2 GB of local disk for one dense day [measured], which is why this is slower than the
+prototype (it read the replay straight from the testbed's files). Staging goes to the system temp dir, or
+`LAKECTL_STAGE_DIR`. The Kafka `replay` and `messy` stream rounds still pass 20 of 20 checks after the replay closes
+the day [measured, tiny tier].
+
 ### 8. Trino as the reference
 
 Trino 484, one node (coordinator also worker, 8 GB container, image defaults), Hive connector with a file metastore,
@@ -197,7 +219,8 @@ All [inference] from the measurements above:
    committer.
 2. **Change close-day before the real rate**, in two independent steps: build the day packet by packet (memory and
    speed, even with one worker), and move file writing before the transaction with an append-only day state (lets
-   several workers backfill). Both are prototyped in `testbed/d3/d3.py`; neither is in `lakectl` yet.
+   several workers backfill). Both are prototyped in `testbed/d3/d3.py`. The first is now in `lakectl` (§ 7, "In
+   lakectl"); the short, append-only commit is not.
 3. **Slice dbt backfills by month or smaller** for memory, and give a first backfill an `append` path. Partitioned
    Dagster backfills would do this; concurrency should be limited per model table.
 4. **On one machine, more processes do not help** CPU-bound scans or closes: a single DuckDB process already uses

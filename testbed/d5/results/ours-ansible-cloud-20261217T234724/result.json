@@ -1,0 +1,211 @@
+{
+  "stack": "ours-ansible",
+  "profile": "cloud",
+  "at": "20261217T234724",
+  "name": "Our stack under systemd, applied by Ansible (ADR 0020)",
+  "kind": "ours",
+  "versions": {
+    "lake": "this repository",
+    "kafka": "4.1.0 -> 4.1.1",
+    "postgres": "16 (Ubuntu)",
+    "versitygw": "v1.12.0",
+    "duckdb": "2.0.0",
+    "ansible": "ansible-core 2.16 (Ubuntu)"
+  },
+  "notes": "deploy/ansible/site.yml in this repository, a seed of the lake-deploy repo ADR 0020 describes, run on the host itself with a local connection. Same service set as the Compose run (d0-up): PostgreSQL, Versity, Kafka KRaft, Apache with Open MCT, lake-init, lakectl ingest, live-edge, tile-service, lake-mcp, JupyterLab, each a systemd unit with MemoryMax and the live path weighted. Python packages from PyPI into one virtualenv, same pins as the image. 'Get the playbook' is a tarball, standing in for git clone of lake-deploy.",
+  "config_lines": 0,
+  "config_files": [],
+  "steps": [
+    {
+      "label": "install Ansible",
+      "seconds": 40.9,
+      "commands": 1,
+      "exit": 0
+    },
+    {
+      "label": "get lake-deploy (playbook, pins, release)",
+      "seconds": 0.1,
+      "commands": 1,
+      "exit": 0
+    },
+    {
+      "label": "apply the playbook",
+      "seconds": 178.0,
+      "commands": 1,
+      "exit": 0
+    }
+  ],
+  "operator_commands": 3,
+  "deploy_s": 219.0,
+  "ready_wait_s": 0.1,
+  "to_ready_s": 219.1,
+  "check": {
+    "adapter": "testbed_adapter:TelemetryLakehouse",
+    "errors": {},
+    "load_s": 2.15,
+    "query_s": {
+      "Q01": 0.29,
+      "Q02": 0.027,
+      "Q03": 0.018,
+      "Q04": 0.051,
+      "Q05": 0.051,
+      "Q06": 0.022,
+      "Q07": 0.02,
+      "Q08": 0.035,
+      "Q09": 0.094,
+      "Q10": 0.024
+    },
+    "passed": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10"
+    ],
+    "failed": [],
+    "fail_msgs": {},
+    "total_s": 2.87,
+    "wall_s": 3.2
+  },
+  "to_first_check_s": 222.3,
+  "idle": {
+    "processes": 19,
+    "rss_bytes": 1290502144,
+    "host_mem_bytes": 790765568,
+    "top_processes": [
+      {
+        "comm": "java",
+        "rss_mb": 403.0
+      },
+      {
+        "comm": "python",
+        "rss_mb": 185.1
+      },
+      {
+        "comm": "python",
+        "rss_mb": 168.5
+      },
+      {
+        "comm": "uvicorn",
+        "rss_mb": 157.4
+      },
+      {
+        "comm": "jupyter-lab",
+        "rss_mb": 86.8
+      },
+      {
+        "comm": "uvicorn",
+        "rss_mb": 51.4
+      },
+      {
+        "comm": "versitygw",
+        "rss_mb": 39.9
+      },
+      {
+        "comm": "postgres",
+        "rss_mb": 30.0
+      },
+      {
+        "comm": "postgres",
+        "rss_mb": 23.9
+      },
+      {
+        "comm": "postgres",
+        "rss_mb": 23.2
+      },
+      {
+        "comm": "postgres",
+        "rss_mb": 10.1
+      },
+      {
+        "comm": "postgres",
+        "rss_mb": 9.0
+      }
+    ],
+    "services": [
+      "apache-htcacheclean.service",
+      "apache2.service",
+      "jupyter.service",
+      "kafka.service",
+      "lake-mcp.service",
+      "lakectl-ingest.service",
+      "live-edge.service",
+      "postgresql@16-main.service",
+      "tile-service.service",
+      "versitygw.service"
+    ],
+    "containers": [],
+    "ports": [
+      "0.0.0.0:46751",
+      "127.0.0.1:5432",
+      "127.0.0.1:7070",
+      "127.0.0.1:8000",
+      "127.0.0.1:8080",
+      "127.0.0.1:8081",
+      "127.0.0.1:8082",
+      "127.0.0.1:8888",
+      "127.0.0.1:9092",
+      "127.0.0.1:9093"
+    ],
+    "downloaded_bytes": 883750240,
+    "disk_bytes": 4169748480
+  },
+  "upgrade": {
+    "steps": [
+      {
+        "label": "bump the pin",
+        "seconds": 0.0,
+        "commands": 1,
+        "exit": 0
+      },
+      {
+        "label": "apply the playbook",
+        "seconds": 51.1,
+        "commands": 1,
+        "exit": 0
+      }
+    ],
+    "upgrade_s": 51.1,
+    "ready_wait_s": 0.1,
+    "downtime_s": 3.5,
+    "operator_commands": 2,
+    "check": {
+      "adapter": "testbed_adapter:TelemetryLakehouse",
+      "errors": {},
+      "load_s": 0.48,
+      "query_s": {
+        "Q01": 0.305,
+        "Q02": 0.028,
+        "Q03": 0.021,
+        "Q04": 0.059,
+        "Q05": 0.052,
+        "Q06": 0.022,
+        "Q07": 0.021,
+        "Q08": 0.033,
+        "Q09": 0.064,
+        "Q10": 0.028
+      },
+      "passed": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ],
+      "failed": [],
+      "fail_msgs": {},
+      "total_s": 1.18,
+      "wall_s": 1.5
+    }
+  }
+}

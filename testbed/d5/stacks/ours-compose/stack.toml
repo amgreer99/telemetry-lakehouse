@@ -1,0 +1,10 @@
+[stack]
+name = "Our stack as OCI images in Compose (./lake.sh d0-up)"
+kind = "ours"
+versions = { lake = "this repository", kafka = "4.1.0 -> 4.1.1", postgres = "18", versitygw = "v1.12.0", duckdb = "2.0.0", docker = "Ubuntu docker.io 29.1 + compose v2.40" }
+notes = "The repository's own Compose file and driver, D0 service set: PostgreSQL (catalog), Versity (S3), Kafka (KRaft, one process), Apache front door, lakectl ingest, live-edge, tile-service, JupyterLab, lake-mcp, plus the one-shot init. Images are built on the host (Python image from PyPI, Apache image with Open MCT from npm). 'Get the code' is a tarball of the working tree, standing in for git clone."
+
+[check]
+adapter = "testbed_adapter:TelemetryLakehouse"
+pythonpath = "/home/user/telemetry-lakehouse/lake"
+kwargs = { read = "catalog" }

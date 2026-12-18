@@ -1,0 +1,62 @@
+{
+ "job": "reprocess",
+ "label": "",
+ "dataset": "dense2-s0",
+ "dataset_rows": 421200000,
+ "workers": 1,
+ "threads": 4,
+ "memory_limit": null,
+ "host": "vm",
+ "cpus": 4,
+ "ram_gb": 15.7,
+ "duckdb": "2.0.0",
+ "started": "2026-12-17T23:27:28+00:00",
+ "pinned_cpus": null,
+ "synthetic": true,
+ "days": 2,
+ "rows": 421200000,
+ "wall_s": 254.76,
+ "rows_per_s": 1653321,
+ "correct": true,
+ "conflicts": 0,
+ "wasted_s": 0.0,
+ "workers_out": [
+  {
+   "worker": 0,
+   "days": 2,
+   "seconds": 253.925,
+   "conflicts": 0,
+   "wasted_s": 0.0,
+   "conflict_samples": [],
+   "per_day": [
+    {
+     "day": "2026-01-01",
+     "s": 133.575,
+     "attempts": 1
+    },
+    {
+     "day": "2026-01-02",
+     "s": 120.349,
+     "attempts": 1
+    }
+   ]
+  }
+ ],
+ "lake_rows": 421200000,
+ "telemetry_files": 52,
+ "snapshots": 38,
+ "day_states": {
+  "verified": 2
+ },
+ "rss_peak_mb": {
+  "w0": 2979
+ },
+ "host_used_peak_gb": 4.17,
+ "host_cpu_pct_mean": 70.4,
+ "postgres_cpu_pct_max": 6.45,
+ "postgres_cpu_pct_mean": 1.9,
+ "versity_cpu_pct_max": 74.87,
+ "versity_cpu_pct_mean": 5.9,
+ "apache_cpu_pct_max": 0.22,
+ "apache_cpu_pct_mean": 0.1
+}
