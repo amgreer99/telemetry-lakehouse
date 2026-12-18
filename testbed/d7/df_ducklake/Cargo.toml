@@ -1,0 +1,14 @@
+# Demo D7: DataFusion reading our DuckLake catalog (PostgreSQL) through datafusion-ducklake.  SYNTHETIC DATA ONLY.
+[package]
+name = "d7-df-ducklake"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+datafusion-ducklake = { version = "0.10", default-features = false, features = ["metadata-postgres"] }
+datafusion = "56"
+object_store = { version = "0.14.2", features = ["aws", "fs"] }
+url = "2"
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"

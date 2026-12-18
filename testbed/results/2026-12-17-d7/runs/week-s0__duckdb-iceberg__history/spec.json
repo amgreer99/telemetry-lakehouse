@@ -1,0 +1,18 @@
+{
+  "round": "d7",
+  "data_dir": "data/week-s0",
+  "stack": {
+    "name": "duckdb-iceberg",
+    "adapter": "d7_adapters:IcebergDuckDB"
+  },
+  "scenario": {
+    "name": "history",
+    "kind": "history",
+    "repeats": 4
+  },
+  "limits": {
+    "threads": 4
+  },
+  "run_dir": "results/d7/runs/week-s0__duckdb-iceberg__history",
+  "out": "results/d7/rows/week-s0__duckdb-iceberg__history.parquet"
+}

@@ -1,0 +1,16 @@
+{"event": "start", "arm": "ducklake-append", "profile": "messy", "data": "data/day-s0", "rows": 11016000}
+{"event": "progress", "batch": 0, "commit_s": 0.0648}
+{"event": "progress", "batch": 240, "commit_s": 0.019}
+{"event": "progress", "batch": 480, "commit_s": 0.0258}
+{"event": "progress", "batch": 720, "commit_s": 0.0212}
+{"event": "progress", "batch": 960, "commit_s": 0.0217}
+{"event": "progress", "batch": 1200, "commit_s": 0.0186}
+{"event": "realtime", "batches": 1298, "rows_delivered": 10184539, "rows_written": 10184539, "wall_s": 58.96, "commit_s_total": 28.48, "commit_s_p50": 0.0214, "commit_s_p95": 0.0263, "commit_s_max": 0.0648, "commit_s_first_60": 0.0208, "commit_s_last_60": 0.0212}
+{"event": "state", "phase": "realtime", "data_files": 1298, "delete_files": 0, "snapshots": 1316}
+{"event": "check", "phase": "realtime", "expect": "realtime:messy", "passed": 2, "of": 10, "failures": {"Q01": "row count 20,695 != expected 20,287", "Q02": "row count 18,339 != expected 18,000", "Q03": "column n: sorted row 0: 61 != expected 60", "Q05": "column n_warn: sorted row 0: 24538 != expected 24043", "Q07": "column n_samples: sorted row 0: 75 != expected 73", "Q08": "column n_lock: sorted row 0: 524 != expected 514", "Q09": "column n: sorted row 0: 79907 != expected 78306", "Q10": "column n: sorted row 0: 2686 != expected 2555"}, "rows": 10184539, "duplicate_rows": 200629}
+{"event": "close", "t0": "2026-01-01T00:00:00+00:00", "rows": 11016000, "commit_s": 2.754, "stage_s": 0.0}
+{"event": "state", "phase": "close", "data_files": 1, "delete_files": 0, "snapshots": 1317}
+{"event": "check", "phase": "close", "expect": "clean", "passed": 10, "of": 10, "failures": {}, "rows": 11016000, "duplicate_rows": 0}
+{"event": "late", "t0": "2026-01-01T13:00:00+00:00", "rows": 459000, "commit_s": 0.447, "stage_s": 0.0}
+{"event": "raw_view", "phase": "late", "data_files": 2, "delete_files": 1, "snapshots": 1318, "rows_format": 459000, "rows_data_files_only": 918000}
+{"event": "check", "phase": "late", "expect": "clean", "passed": 10, "of": 10, "failures": {}, "rows": 11016000, "duplicate_rows": 0}

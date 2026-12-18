@@ -1,0 +1,10 @@
+Q01 ok    2.710s 21,600 rows match
+Q02 ok    0.772s 18,000 rows match
+Q03 ok    1.451s 10,080 rows match
+Q04 ok    5.084s 163 rows match
+Q05 ok    5.510s 20 rows match
+Q06 ok    0.892s 84 rows match
+Q07 ok    0.641s 21 rows match
+Q08 ok    1.229s 35 rows match
+Q09 ok    2.688s 511 rows match
+Q10 ok    0.779s 168 rows match

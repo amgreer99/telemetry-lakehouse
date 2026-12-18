@@ -1,0 +1,16 @@
+{"event": "start", "arm": "iceberg-append-merge", "profile": "messy", "data": "data/day-s0", "rows": 11016000}
+{"event": "progress", "batch": 0, "commit_s": 0.1023}
+{"event": "progress", "batch": 240, "commit_s": 0.1707}
+{"event": "progress", "batch": 480, "commit_s": 0.3037}
+{"event": "progress", "batch": 720, "commit_s": 0.4061}
+{"event": "progress", "batch": 960, "commit_s": 0.5865}
+{"event": "progress", "batch": 1200, "commit_s": 0.7546}
+{"event": "realtime", "batches": 1298, "rows_delivered": 10184539, "rows_written": 10184539, "wall_s": 572.06, "commit_s_total": 545.17, "commit_s_p50": 0.4197, "commit_s_p95": 0.7493, "commit_s_max": 0.845, "commit_s_first_60": 0.0669, "commit_s_last_60": 0.76}
+{"event": "state", "phase": "realtime", "data_files": 1298, "delete_files": 0, "snapshots": 1298}
+{"event": "check", "phase": "realtime", "expect": "realtime:messy", "passed": 2, "of": 10, "failures": {"Q01": "row count 20,695 != expected 20,287", "Q02": "row count 18,339 != expected 18,000", "Q03": "column n: sorted row 0: 61 != expected 60", "Q05": "column n_warn: sorted row 0: 24538 != expected 24043", "Q07": "column n_samples: sorted row 0: 75 != expected 73", "Q08": "column n_lock: sorted row 0: 524 != expected 514", "Q09": "column n: sorted row 0: 79907 != expected 78306", "Q10": "column n: sorted row 0: 2686 != expected 2555"}, "rows": 10184539, "duplicate_rows": 200629}
+{"event": "close", "t0": "2026-01-01T00:00:00+00:00", "rows": 11016000, "commit_s": 34.802, "stage_s": 1.308}
+{"event": "state", "phase": "close", "data_files": 1299, "delete_files": 1298, "snapshots": 1299}
+{"event": "check", "phase": "close", "expect": "clean", "passed": 2, "of": 10, "failures": {"Q01": "row count 22,008 != expected 21,600", "Q02": "row count 18,339 != expected 18,000", "Q03": "column n: sorted row 0: 61 != expected 60", "Q05": "column n_warn: sorted row 0: 25017 != expected 24522", "Q07": "column n_samples: sorted row 0: 75 != expected 73", "Q08": "column n_lock: sorted row 0: 524 != expected 514", "Q09": "column n: sorted row 0: 88001 != expected 86400", "Q10": "column n: sorted row 0: 3731 != expected 3600"}, "rows": 11216629, "duplicate_rows": 200629}
+{"event": "late", "t0": "2026-01-01T13:00:00+00:00", "rows": 459000, "commit_s": 3.231, "stage_s": 0.12}
+{"event": "raw_view", "phase": "late", "data_files": 1300, "delete_files": 1299, "snapshots": 1300, "rows_format": 467728, "rows_data_files_only": 1341013}
+{"event": "check", "phase": "late", "expect": "clean", "passed": 2, "of": 10, "failures": {"Q01": "row count 22,008 != expected 21,600", "Q02": "row count 18,339 != expected 18,000", "Q03": "column n: sorted row 0: 61 != expected 60", "Q05": "column n_warn: sorted row 0: 25017 != expected 24522", "Q07": "column n_samples: sorted row 0: 75 != expected 73", "Q08": "column n_lock: sorted row 0: 524 != expected 514", "Q09": "column n: sorted row 0: 88001 != expected 86400", "Q10": "column n: sorted row 0: 3731 != expected 3600"}, "rows": 11216629, "duplicate_rows": 200629}

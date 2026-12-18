@@ -1,0 +1,16 @@
+{"event": "start", "arm": "ducklake-merge", "profile": "messy", "data": "data/day-s0", "rows": 11016000}
+{"event": "progress", "batch": 0, "commit_s": 0.0606}
+{"event": "progress", "batch": 240, "commit_s": 0.2562}
+{"event": "progress", "batch": 480, "commit_s": 0.0333}
+{"event": "progress", "batch": 720, "commit_s": 0.0352}
+{"event": "progress", "batch": 960, "commit_s": 0.0394}
+{"event": "progress", "batch": 1200, "commit_s": 0.0539}
+{"event": "realtime", "batches": 1298, "rows_delivered": 10184539, "rows_written": 10059095, "wall_s": 115.52, "commit_s_total": 83.2, "commit_s_p50": 0.043, "commit_s_p95": 0.2141, "commit_s_max": 0.2933, "commit_s_first_60": 0.0536, "commit_s_last_60": 0.0471}
+{"event": "state", "phase": "realtime", "data_files": 1272, "delete_files": 0, "snapshots": 2592}
+{"event": "check", "phase": "realtime", "expect": "realtime:messy", "passed": 10, "of": 10, "failures": {}, "rows": 9983910, "duplicate_rows": 0}
+{"event": "close", "t0": "2026-01-01T00:00:00+00:00", "rows": 11016000, "commit_s": 2.584, "stage_s": 0.0}
+{"event": "state", "phase": "close", "data_files": 1, "delete_files": 0, "snapshots": 2593}
+{"event": "check", "phase": "close", "expect": "clean", "passed": 10, "of": 10, "failures": {}, "rows": 11016000, "duplicate_rows": 0}
+{"event": "late", "t0": "2026-01-01T13:00:00+00:00", "rows": 459000, "commit_s": 0.57, "stage_s": 0.0}
+{"event": "raw_view", "phase": "late", "data_files": 2, "delete_files": 1, "snapshots": 2594, "rows_format": 459000, "rows_data_files_only": 918000}
+{"event": "check", "phase": "late", "expect": "clean", "passed": 10, "of": 10, "failures": {}, "rows": 11016000, "duplicate_rows": 0}
