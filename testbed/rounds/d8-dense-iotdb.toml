@@ -1,0 +1,22 @@
+# D8 (database or files): Apache IoTDB 2.0.12 (table model, standalone container) holding the dense day as TsFile.
+# SYNTHETIC DATA ONLY. Needs the IoTDB container and no other server running: testbed/d8/run_d8.sh iotdb.
+round = "d8"
+out = "results/d8"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "dense-day"
+seed = 0
+dir = "data/dense-day-s0"
+
+[[stacks]]
+name = "iotdb"
+adapter = "iotdb"
+kwargs = { reload = true, data_dir_host = "/home/user/d8/iotdb/data" }
+
+[[scenarios]]
+name = "history"
+kind = "history"
+repeats = 4

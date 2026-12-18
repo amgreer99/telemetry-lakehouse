@@ -1,0 +1,13 @@
+". executeStatement failed because There is not enough memory for Query 20261218_063654_01987_1, the contextHolder is org.apache.iotdb.db.queryengine.execution.fragment.FragmentInstanceContext,current remaining free memory is 420739B, already reserved memory for this context in total is 150030328B, 
+2026-12-18 06:36:54,466 [pool-41-IoTDB-Fragment-Instance-Notification-4$20261218_063654_01987_1.7.0] ERROR o.a.i.d.q.e.f.FragmentInstanceExecution:368 - Errors occurred while attempting to release memory, potentially leading to resource leakage. 
+2026-12-18 06:41:20,221 [pool-41-IoTDB-Fragment-Instance-Notification-3$20261218_064119_02041_1.7.0] ERROR o.a.i.d.q.e.f.FragmentInstanceExecution:368 - Errors occurred while attempting to release memory, potentially leading to resource leakage. 
+". executeStatement failed because There is not enough memory for Query 20261218_064119_02041_1, the contextHolder is org.apache.iotdb.db.queryengine.execution.fragment.FragmentInstanceContext,current remaining free memory is 328019B, already reserved memory for this context in total is 148965728B, 
+". executeStatement failed because Query was killed by others 
+org.apache.iotdb.commons.exception.IoTDBException: Query was killed by others
+2026-12-18 06:51:25,948 [pool-41-IoTDB-Fragment-Instance-Notification-1$20261218_065125_02099_1.18.0] ERROR o.a.i.d.q.e.f.FragmentInstanceExecution:368 - Errors occurred while attempting to release memory, potentially leading to resource leakage. 
+". executeStatement failed because There is not enough memory for Query 20261218_065125_02099_1, the contextHolder is org.apache.iotdb.db.queryengine.execution.fragment.FragmentInstanceContext,current remaining free memory is 591611B, already reserved memory for this context in total is 103688296B, 
+". executeStatement failed because Query was killed by others 
+org.apache.iotdb.commons.exception.IoTDBException: Query was killed by others
+". executeStatement failed because There is not enough memory for Query 20261218_065950_02157_1, the contextHolder is org.apache.iotdb.db.queryengine.execution.fragment.FragmentInstanceContext,current remaining free memory is 533907B, already reserved memory for this context in total is 143463392B, 
+2026-12-18 06:59:51,334 [pool-41-IoTDB-Fragment-Instance-Notification-2$20261218_065950_02157_1.7.0] ERROR o.a.i.d.q.e.f.FragmentInstanceExecution:368 - Errors occurred while attempting to release memory, potentially leading to resource leakage. 
+2026-12-18 06:59:51,334 [pool-41-IoTDB-Fragment-Instance-Notification-3$20261218_065950_02157_1.18.0] ERROR o.a.i.d.q.e.f.FragmentInstanceExecution:368 - Errors occurred while attempting to release memory, potentially leading to resource leakage. 

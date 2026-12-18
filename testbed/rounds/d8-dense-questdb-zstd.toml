@@ -1,0 +1,23 @@
+# D8 (database or files): QuestDB 10.2.0 with hourly partitions converted to Parquet, the encoder's codec set to ZSTD
+# (QDB_CAIRO_PARTITION_ENCODER_PARQUET_COMPRESSION_CODEC, default LZ4_RAW). SYNTHETIC DATA ONLY.
+# Needs the QuestDB container started with that setting and no other server: testbed/d8/run_d8.sh questdb-zstd.
+round = "d8"
+out = "results/d8"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "dense-day"
+seed = 0
+dir = "data/dense-day-s0"
+
+[[stacks]]
+name = "questdb-parquet-zstd"
+adapter = "questdb"
+kwargs = { copy_root_host = "/home/user/data", reload = true, partition_by = "HOUR", parquet = true, db_dir_host = "/home/user/d8/questdb/db", visible_timeout_s = 3600 }
+
+[[scenarios]]
+name = "history"
+kind = "history"
+repeats = 4

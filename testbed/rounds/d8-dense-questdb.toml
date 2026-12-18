@@ -1,0 +1,28 @@
+# D8 (database or files): QuestDB 10.2.0 holding the dense day, in its native format (daily partitions) and with
+# hourly partitions converted to QuestDB's Parquet partition format. SYNTHETIC DATA ONLY.
+# Needs the QuestDB container and no other server running: testbed/d8/run_d8.sh questdb.
+round = "d8"
+out = "results/d8"
+
+[limits]
+threads = 4
+
+[[datasets]]
+tier = "dense-day"
+seed = 0
+dir = "data/dense-day-s0"
+
+[[stacks]]
+name = "questdb-native"
+adapter = "questdb"
+kwargs = { copy_root_host = "/home/user/data", reload = true, db_dir_host = "/home/user/d8/questdb/db", visible_timeout_s = 3600 }
+
+[[stacks]]
+name = "questdb-parquet"
+adapter = "questdb"
+kwargs = { copy_root_host = "/home/user/data", reload = true, partition_by = "HOUR", parquet = true, db_dir_host = "/home/user/d8/questdb/db", visible_timeout_s = 3600 }
+
+[[scenarios]]
+name = "history"
+kind = "history"
+repeats = 4
