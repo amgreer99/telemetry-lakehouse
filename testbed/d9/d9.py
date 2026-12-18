@@ -506,7 +506,7 @@ def bare_drain(name, frames_expected):
     while n < frames_expected and idle < 20:
         got = src.poll(5000, timeout=1.0)
         idle = 0 if got else idle + 1
-        for v, off, ert in got:
+        for v, off, ert, _ in got:
             d = frames.decode(v, lays)
             rows += len(d[2])
         n += len(got)

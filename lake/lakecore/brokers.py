@@ -5,7 +5,7 @@ Iggy (demo D9). The frames are the same ADR 0008 bytes on every broker; only the
     LAKE_BROKER=nats              NATS JetStream; NATS_URL. Stream TLM_RT (subject tlm.rt), TLM_DICT (tlm.dict.<key>)
     LAKE_BROKER=iggy              Apache Iggy; IGGY_URL. Stream tlm, topics rt and dict, partition 0
 
-A source gives (value, offset, ert_ms) in offset order, starting at an offset the lake stored, so `lakectl` keeps
+A source gives (value, offset, ert_ms, headers) in offset order, starting at an offset the lake stored, so `lakectl` keeps
 its offsets in the same catalog commit as its files whatever the broker (exactly-once by construction, ADR 0007).
 Kafka's offset and timestamp map to the JetStream stream sequence minus one and an `ert` header, and to Iggy's
 partition offset and an `ert` header.
@@ -26,6 +26,7 @@ class KafkaSource:
         self.c = Consumer({"bootstrap.servers": bootstrap, "group.id": "lakectl", "enable.auto.commit": False,
                            "auto.offset.reset": "earliest"})
         self.c.assign([TopicPartition(topic, part, start)])
+        self.topic, self.part = topic, part
 
     def poll(self, n, timeout=1.0):
         out = []
@@ -33,8 +34,17 @@ class KafkaSource:
             if m.error():
                 print("kafka error", m.error(), flush=True)
                 continue
-            out.append((m.value(), m.offset(), m.timestamp()[1]))
+            out.append((m.value(), m.offset(), m.timestamp()[1], m.headers()))
         return out
+
+    def end_offset(self):
+        from confluent_kafka import TopicPartition
+        return self.c.get_watermark_offsets(TopicPartition(self.topic, self.part), timeout=1)[1]
+
+    def commit(self, next_offset):
+        """D6: copy the lake's offset to Kafka for monitoring tools; the lake's copy stays the one that counts."""
+        from confluent_kafka import TopicPartition
+        self.c.commit(offsets=[TopicPartition(self.topic, self.part, next_offset)], asynchronous=True)
 
     def close(self):
         self.c.close()
@@ -92,10 +102,16 @@ class NatsSource:
             msgs = await self.sub.fetch(batch=n, timeout=timeout)
         except (asyncio.TimeoutError, nats.errors.TimeoutError):
             return []
-        return [(m.data, m.metadata.sequence.stream - 1, int(m.headers["ert"])) for m in msgs]
+        return [(m.data, m.metadata.sequence.stream - 1, int(m.headers["ert"]), None) for m in msgs]
 
     def poll(self, n, timeout=1.0):
         return self.loop.run_until_complete(self._poll(n, timeout))
+
+    def end_offset(self):                   # D6 lag gauge: not wired for NATS
+        return None
+
+    def commit(self, next_offset):
+        pass
 
     def close(self):
         self.loop.run_until_complete(self.nc.close())
@@ -165,13 +181,19 @@ class IggySource:
         out = []
         for m in p.messages:
             h = {(_hval(k)): _hval(v) for k, v in (m.user_headers() or {}).items()}
-            out.append((m.payload(), m.offset(), int(h["ert"])))
+            out.append((m.payload(), m.offset(), int(h["ert"]), None))
         if out:
             self.next = out[-1][1] + 1
         return out
 
     def poll(self, n, timeout=1.0):
         return self.loop.run_until_complete(self._poll(n, timeout))
+
+    def end_offset(self):                   # D6 lag gauge: not wired for Iggy
+        return None
+
+    def commit(self, next_offset):
+        pass
 
     def close(self):
         async def go():                       # the SDK makes its awaitables eagerly: they need a running loop

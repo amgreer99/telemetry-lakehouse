@@ -1,0 +1,47 @@
+# D6: the one Collector. Services send OTLP here; the exporters decide where it is stored. Swapping a backend is an
+# edit to this file only. SYNTHETIC DATA ONLY; the credentials below are throwaway demo values.
+receivers:
+  otlp:
+    protocols:
+      grpc: {endpoint: 0.0.0.0:4317}
+      http: {endpoint: 0.0.0.0:4318}
+  kafka_metrics:                       # consumer-group lag and partition offsets with no code in any service
+    brokers: [localhost:29092]
+    scrapers: [brokers, topics, consumers]
+    collection_interval: 10s
+    topic_match: "^tlm\\..*"
+    group_match: ".*"
+
+processors:
+  memory_limiter: {check_interval: 1s, limit_mib: 256}
+  batch: {timeout: 2s}
+
+exporters:
+  otlp_http/victoria:
+    metrics_endpoint: http://localhost:8428/opentelemetry/v1/metrics
+    logs_endpoint: http://localhost:9428/insert/opentelemetry/v1/logs
+    traces_endpoint: http://localhost:10428/insert/opentelemetry/v1/traces
+  otlp_http/duckdb:
+    endpoint: http://localhost:14318
+  otlp_http/openobserve:
+    endpoint: http://localhost:5080/api/default
+    headers: {Authorization: "Basic ZDZAZXhhbXBsZS5jb206RDYtZGVtby1wYXNzITE="}   # d6@example.com:D6-demo-pass!1
+
+service:
+  telemetry:
+    metrics:
+      readers:
+        - pull: {exporter: {prometheus: {host: 0.0.0.0, port: 18888}}}
+  pipelines:
+    metrics:
+      receivers: [otlp, kafka_metrics]
+      processors: [memory_limiter, batch]
+      exporters: [otlp_http/victoria, otlp_http/duckdb, otlp_http/openobserve]
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp_http/victoria, otlp_http/duckdb, otlp_http/openobserve]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp_http/victoria, otlp_http/duckdb, otlp_http/openobserve]

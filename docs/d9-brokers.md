@@ -75,6 +75,11 @@ How each broker carries a frame (the frame bytes are identical on all of them, o
 Because `lakectl` stores its offset in the same catalog commit as its files, it needs nothing from the broker but
 "read from offset N", which all three have. Neither consumer groups nor broker-side offsets were used.
 
+After the runs, `lakectl` was merged with demo D6's OpenTelemetry changes (which landed meanwhile; the broker
+source now also carries Kafka headers, the topic end for the lag gauge and D6's optional offset copy). The merged
+writer was checked again on Kafka and NATS at 100×: 10 of 10 on both (`merge-check-*` rows); D6's telemetry itself
+was not re-run.
+
 Only one broker ran at a time; the stack was reset (empty lake, empty topics) before every run. Raw rows:
 `testbed/results/2026-12-18-d9/` (`rounds.jsonl`, `backlog.jsonl`, `idle.jsonl`, `summary.md`, and each run's testbed round under `rounds/`; `smoke/` holds the first end-to-end check of each broker).
 

@@ -157,10 +157,18 @@ class TelemetryLakehouse:
     def ingest_file(self, path, meta):
         """A batch file (replay) that overwrites [meta t0_ms, t1_ms): closes each day it touches through lakectl's
         close-day path, keeping lake rows outside the interval. Whole-day files are the designed case (D7)."""
+        from lakecore import otel
         from lakectl.__main__ import close_day, load_dict_from_lake
+        otel.setup("testbed-adapter")
         c = self._writer()
         load_dict_from_lake(c)
         t0, t1 = _ms(meta["t0_ms"]), _ms(meta["t1_ms"])
+        with otel.span("replay file", **{"lake.replay.path": os.path.basename(path), "lake.replay.t0": str(t0),
+                                         "lake.replay.t1": str(t1)}):
+            self._close_days(c, path, t0, t1, close_day)
+
+    @staticmethod
+    def _close_days(c, path, t0, t1, close_day):
         day = t0.date()
         while day <= (t1 - dt.timedelta(microseconds=1)).date():
             d0 = dt.datetime.combine(day, dt.time())

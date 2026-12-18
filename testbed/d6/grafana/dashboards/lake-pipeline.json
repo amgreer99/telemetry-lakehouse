@@ -1,0 +1,225 @@
+{
+ "title": "Lake pipeline (D6)",
+ "uid": "lake-d6",
+ "schemaVersion": 39,
+ "time": {
+  "from": "now-3h",
+  "to": "now"
+ },
+ "refresh": "10s",
+ "panels": [
+  {
+   "type": "timeseries",
+   "title": "Received vs written (rows/s)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vm"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (messaging_destination_partition_id) (rate(lake_ingest_rows_received_total[1m]))",
+     "legendFormat": "received p{{messaging_destination_partition_id}}"
+    },
+    {
+     "refId": "B",
+     "expr": "sum by (messaging_destination_partition_id) (rate(lake_ingest_rows_written_total[1m]))",
+     "legendFormat": "written p{{messaging_destination_partition_id}}"
+    },
+    {
+     "refId": "C",
+     "expr": "sum(rate(testbed_feed_rows_sent_total[1m]))",
+     "legendFormat": "sent by producer"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Behind: messages and seconds since commit",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vm"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "max by (messaging_destination_partition_id) (lake_ingest_lag)",
+     "legendFormat": "messages behind p{{messaging_destination_partition_id}}"
+    },
+    {
+     "refId": "B",
+     "expr": "max by (messaging_destination_partition_id) (lake_ingest_since_commit_seconds)",
+     "legendFormat": "s since commit p{{messaging_destination_partition_id}}"
+    },
+    {
+     "refId": "C",
+     "expr": "sum by (group, partition) (kafka_consumer_group_lag)",
+     "legendFormat": "kafkametrics lag {{group}} p{{partition}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Dropped or held",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vm"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (messaging_destination_partition_id) (increase(lake_ingest_frames_parked_total[5m]))",
+     "legendFormat": "parked p{{messaging_destination_partition_id}}"
+    },
+    {
+     "refId": "B",
+     "expr": "sum(increase(testbed_feed_delivery_errors_total[5m]))",
+     "legendFormat": "producer delivery errors"
+    },
+    {
+     "refId": "C",
+     "expr": "sum by (messaging_destination_partition_id) (increase(lake_catalog_commit_conflicts_total[5m]))",
+     "legendFormat": "commit conflicts p{{messaging_destination_partition_id}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Catalog commit and batch write time",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vm"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 8,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.5, sum by (le) (rate(lake_catalog_commit_duration_seconds_bucket[5m])))",
+     "legendFormat": "commit p50"
+    },
+    {
+     "refId": "B",
+     "expr": "histogram_quantile(0.99, sum by (le) (rate(lake_catalog_commit_duration_seconds_bucket[5m])))",
+     "legendFormat": "commit p99"
+    },
+    {
+     "refId": "C",
+     "expr": "histogram_quantile(0.5, sum by (le) (rate(lake_ingest_write_duration_seconds_bucket[5m])))",
+     "legendFormat": "write p50"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Close-day and pipeline runs",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vm"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(increase(lake_close_day_days_total[1h]))",
+     "legendFormat": "days closed"
+    },
+    {
+     "refId": "B",
+     "expr": "histogram_quantile(0.9, sum by (le) (rate(lake_close_day_duration_seconds_bucket[1h])))",
+     "legendFormat": "close-day p90 s"
+    },
+    {
+     "refId": "C",
+     "expr": "sum by (dagster_status) (increase(lake_pipeline_runs_total[1h]))",
+     "legendFormat": "Dagster runs {{dagster_status}}"
+    }
+   ]
+  },
+  {
+   "type": "timeseries",
+   "title": "Kafka topic end offsets (kafkametrics)",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "vm"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 16,
+    "w": 12,
+    "h": 8
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (topic, partition) (kafka_partition_current_offset_ratio)",
+     "legendFormat": "{{topic}} p{{partition}}"
+    }
+   ]
+  }
+ ],
+ "description": "Received, written, dropped and behind for the lake's writer. SYNTHETIC DATA ONLY."
+}

@@ -1,0 +1,3 @@
+apiVersion: 1
+providers:
+  - {name: d6, folder: Lake, type: file, options: {path: /var/lib/grafana/dashboards}}

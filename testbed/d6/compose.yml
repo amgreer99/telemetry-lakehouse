@@ -1,0 +1,67 @@
+# D6 observability side-stack: one OpenTelemetry Collector fanning out to three backends.   SYNTHETIC DATA ONLY.
+# A separate compose project (d6obs), so ./lake.sh reset never touches it. The Collector uses the host network: it
+# reads Kafka on localhost:29092 like the testbed harness, and services reach it on host port 4318 (containers via
+# host.docker.internal, see compose.lake-otel.yml). Each backend stores only telemetry about the lake, never telemetry.
+#   docker compose -p d6obs -f testbed/d6/compose.yml up -d
+name: d6obs
+
+volumes: {vm: {}, vl: {}, vt: {}, grafana: {}, oo: {}, duck: {}}
+
+services:
+  collector:                 # the one Collector unit (L10): OTLP in, kafkametrics, three exporters
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ["--config=/etc/otelcol/collector.yaml"]
+    volumes: ["./collector.yaml:/etc/otelcol/collector.yaml:ro"]
+    network_mode: host
+    restart: unless-stopped
+
+  # backend A: VictoriaMetrics (metrics) + VictoriaLogs + VictoriaTraces, Grafana in front
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.132.0
+    command: ["-storageDataPath=/data", "-retentionPeriod=30d", "-opentelemetry.usePrometheusNaming", "-search.latencyOffset=5s"]
+    volumes: ["vm:/data"]
+    ports: ["127.0.0.1:8428:8428"]
+  victorialogs:
+    image: victoriametrics/victoria-logs:v1.56.0
+    command: ["-storageDataPath=/data", "-retentionPeriod=30d"]
+    volumes: ["vl:/data"]
+    ports: ["127.0.0.1:9428:9428"]
+  victoriatraces:
+    image: victoriametrics/victoria-traces:v0.13.0
+    command: ["-storageDataPath=/data", "-retentionPeriod=30d"]
+    volumes: ["vt:/data"]
+    ports: ["127.0.0.1:10428:10428"]
+  grafana:
+    image: grafana/grafana:12.3.1
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./grafana/datasources.yml:/etc/grafana/provisioning/datasources/d6.yml:ro
+      - ./grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/d6.yml:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro    # a directory: a file mount keeps the old inode after an edit
+    ports: ["127.0.0.1:3001:3000"]
+    depends_on: [victoriametrics, victoriatraces]
+
+  # backend B: duckdb-otlp writing a DuckLake of its own (never the lake's catalog: lake contract rules 3 and 5)
+  duckdb-otlp:
+    image: d6/duckdb-otlp:0.10.0          # built by testbed/d6/build_duckdb_otlp.sh from the v0.10.0 release binary
+    command: ["serve", "--mode", "local-ducklake", "--no-auth", "--http", "4318", "--grpc", "0",
+              "--quack", "9494", "--quack-token", "d6-demo-quack-token"]
+    volumes: ["duck:/data"]
+    ports: ["127.0.0.1:14318:4318", "127.0.0.1:9494:9494"]
+
+  # backend C: OpenObserve (AGPL-3.0), logs + metrics + traces as Parquet on local disk, SQL and PromQL
+  openobserve:
+    image: openobserve/openobserve:v1.2.0
+    environment:
+      ZO_ROOT_USER_EMAIL: d6@example.com
+      ZO_ROOT_USER_PASSWORD: D6-demo-pass!1
+      ZO_DATA_DIR: /data
+      ZO_TELEMETRY: "false"             # vendor phone-home off (demo ground rules)
+    volumes: ["oo:/data"]
+    ports: ["127.0.0.1:5080:5080"]
